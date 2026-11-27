@@ -230,6 +230,22 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
             self.send_json(200, stats)
             return
 
+        # Registrations stats
+        if path == '/api/registrations/stats':
+            reg_stats = db.get_registration_stats()
+            self.send_json(200, reg_stats)
+            return
+
+        # Registrations list (Admin only)
+        if path == '/api/registrations':
+            session = self.get_auth_session()
+            if not session or session.get('role') != 'superadmin':
+                self.send_error_json(403, "Access denied. Only Superadmin can view registrations.")
+                return
+            regs = db.list_registrations()
+            self.send_json(200, {"registrations": regs, "count": len(regs)})
+            return
+
         # Superadmin: List users / roster
         if path == '/api/admin/users':
             session = self.get_auth_session()
@@ -328,6 +344,42 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
         if body is None:
             self.send_error_json(400, "Invalid JSON payload.")
             return
+
+        # Event registration submission
+        if path == '/api/registrations':
+            team_name = (body.get('team_name') or body.get('teamName', '')).strip()[:100]
+            leader_name = (body.get('leader_name') or body.get('leaderName', '')).strip()[:100]
+            leader_email = (body.get('leader_email') or body.get('leaderEmail', '')).strip()[:100]
+            leader_phone = (body.get('leader_phone') or body.get('leaderPhone', '')).strip()[:30]
+            leader_roll = (body.get('leader_roll') or body.get('leaderRoll', '')).strip()[:50]
+            track = (body.get('track', 'Open Innovation')).strip()[:100]
+            category = (body.get('category', 'Software')).strip()[:50]
+            problem_statement = (body.get('problem_statement') or body.get('problemStatement', '')).strip()[:1000]
+            members = body.get('members', [])
+            member_count = 1 + len(members)
+
+            if not team_name or not leader_name or not leader_email or not leader_phone:
+                self.send_error_json(400, "Team Name, Leader Name, Email, and Phone Number are required.")
+                return
+
+            try:
+                reg = db.create_registration(
+                    team_name=team_name,
+                    leader_name=leader_name,
+                    leader_email=leader_email,
+                    leader_phone=leader_phone,
+                    leader_roll=leader_roll,
+                    member_count=member_count,
+                    members_json=json.dumps(members),
+                    track=track,
+                    category=category,
+                    problem_statement=problem_statement
+                )
+                self.send_json(201, {"success": True, "registration": reg})
+                return
+            except Exception as e:
+                self.send_error_json(500, f"Failed to record registration: {str(e)}")
+                return
 
         # Public complaint submission
         if path == '/api/tickets':

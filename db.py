@@ -143,6 +143,27 @@ def init_db():
             );
         """)
 
+        # Event Registrations table
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS event_registrations (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                reg_id TEXT UNIQUE NOT NULL,
+                team_name TEXT NOT NULL,
+                leader_name TEXT NOT NULL,
+                leader_email TEXT NOT NULL,
+                leader_phone TEXT NOT NULL,
+                leader_roll TEXT NOT NULL,
+                member_count INTEGER NOT NULL,
+                members_json TEXT NOT NULL,
+                track TEXT NOT NULL,
+                category TEXT NOT NULL,
+                problem_statement TEXT NOT NULL,
+                timestamp TEXT NOT NULL
+            );
+        """)
+        cursor.execute("CREATE INDEX IF NOT EXISTS idx_reg_id ON event_registrations(reg_id);")
+        cursor.execute("CREATE INDEX IF NOT EXISTS idx_reg_team_name ON event_registrations(team_name);")
+
         conn.commit()
 
     # Seed default users and migrate legacy JSON if needed
@@ -678,6 +699,63 @@ def get_stats() -> Dict[str, Any]:
             "by_category": by_category,
             "by_venue": by_venue,
             "leaderboard": leaderboard
+        }
+
+def get_next_reg_id() -> str:
+    """Generate incremental registration ID like SIH26-REG-0101."""
+    with get_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute("SELECT id FROM event_registrations ORDER BY id DESC LIMIT 1;")
+        row = cursor.fetchone()
+        next_id = (row['id'] + 1) if row else 1
+        return f"SIH26-TEAM-{next_id:04d}"
+
+def create_registration(team_name: str, leader_name: str, leader_email: str, leader_phone: str,
+                        leader_roll: str, member_count: int, members_json: str,
+                        track: str, category: str, problem_statement: str) -> Dict[str, Any]:
+    """Store new hackathon team registration."""
+    reg_id = get_next_reg_id()
+    now = datetime.now(timezone.utc).isoformat()
+    with get_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute("""
+            INSERT INTO event_registrations (
+                reg_id, team_name, leader_name, leader_email, leader_phone,
+                leader_roll, member_count, members_json, track, category,
+                problem_statement, timestamp
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, (
+            reg_id, team_name.strip(), leader_name.strip(), leader_email.strip(),
+            leader_phone.strip(), leader_roll.strip(), member_count, members_json,
+            track.strip(), category.strip(), problem_statement.strip(), now
+        ))
+        conn.commit()
+
+    return {
+        "reg_id": reg_id,
+        "team_name": team_name,
+        "leader_name": leader_name,
+        "track": track,
+        "category": category,
+        "timestamp": now
+    }
+
+def list_registrations() -> List[Dict[str, Any]]:
+    """List all registered teams for organizers."""
+    with get_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute("SELECT * FROM event_registrations ORDER BY id DESC;")
+        return [dict(r) for r in cursor.fetchall()]
+
+def get_registration_stats() -> Dict[str, Any]:
+    """Retrieve counts for registrations."""
+    with get_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute("SELECT COUNT(*) as total_teams, COALESCE(SUM(member_count), 0) as total_participants FROM event_registrations;")
+        row = cursor.fetchone()
+        return {
+            "total_teams": row['total_teams'] if row else 0,
+            "total_participants": row['total_participants'] if row else 0
         }
 
 if __name__ == '__main__':

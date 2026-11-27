@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#007366">
+  <link rel="icon" type="image/png" href="images/sih_logo_transparent.png">
+  <title>SIH Support Desk — Smart India Hackathon 2026</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div class="app-shell portal-hub">
+
+    <!-- Modern Top Navigation Bar -->
+    <header class="portal-navbar">
+      <div class="portal-brand">
+        <img src="images/sih_logo_transparent.png" alt="SIH" class="portal-brand-logo" onerror="this.style.display='none'">
+        <div class="portal-brand-text">
+          <h1>SIH Support Desk</h1>
+          <p>Smart India Hackathon 2026 &bull; GITAM Bengaluru</p>
+        </div>
+      </div>
+      <div class="portal-nav-actions">
+        <div style="display: flex; align-items: center; gap: 6px; background: var(--bg-subtle); padding: 5px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); font-size: 0.82rem;">
+          <span style="color: var(--text-muted); font-size: 0.76rem; text-transform: uppercase; font-weight: 600;">Wi-Fi:</span>
+          <code style="font-family: var(--font-mono); font-weight: 600;">[Arena Wi-Fi SSID]</code>
+          <button class="btn btn-outline btn-sm" id="copyWifiNavBtn" style="padding: 2px 8px; font-size: 0.72rem; min-height: 26px;">Copy</button>
+        </div>
+        <a href="admin.html" class="btn btn-outline btn-sm" style="font-weight: 600;">Command Center</a>
+        <a href="report.html" class="btn btn-primary btn-sm" style="font-weight: 600;">Report Issue &rarr;</a>
+      </div>
+    </header>
+
+    <!-- Asymmetric Split Hero Section -->
+    <section class="portal-hero-split">
+      <!-- Left Column: Primary Hook & Action -->
+      <div class="hero-content">
+        <div class="hero-pill-badge">
+          <span class="hero-pill-dot"></span>
+          Live Floor Support Operational
+        </div>
+        <h1 class="hero-main-title">
+          Rapid Floor Resolution for <span>Smart India Hackathon</span>
+        </h1>
+        <p class="hero-main-desc">
+          Facing power socket trips, Wi-Fi connectivity dropouts, broken dev boards, or waiting for mentor evaluation? Submit your table request and on-ground floor volunteers are dispatched right to your table.
+        </p>
+        <div class="hero-actions-group">
+          <a href="report.html" class="btn-hero-primary" id="btnReportIssue">
+            Report an Issue Now &rarr;
+          </a>
+          <a href="#timelineSection" class="btn-hero-secondary">
+            Event Milestones &darr;
+          </a>
+        </div>
+        <div class="hero-feature-tags">
+          <div class="hero-feature-tag-item">
+            <span style="color: var(--primary-green); font-weight: bold;">&bull;</span>
+            <span>~2 Min Avg. Dispatch</span>
+          </div>
+          <div class="hero-feature-tag-item">
+            <span style="color: var(--primary-green); font-weight: bold;">&bull;</span>
+            <span>52 Arena Tables Covered</span>
+          </div>
+          <div class="hero-feature-tag-item">
+            <span style="color: var(--primary-green); font-weight: bold;">&bull;</span>
+            <span>24/7 Ground Floor Helpdesk</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Floating Live Operations Card -->
+      <div class="hero-live-card">
+        <div class="live-card-header">
+          <div>
+            <span style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary-green); display: block;">Arena Overview</span>
+            <div class="live-card-title">Floor Operations Desk</div>
+          </div>
+          <div class="live-card-badge">
+            <span style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--primary-green);"></span>
+            Active Now
+          </div>
+        </div>
+
+        <div class="live-metrics-grid">
+          <div class="live-metric-box">
+            <div class="live-metric-value">&lt; 3m</div>
+            <div class="live-metric-label">Avg. Dispatch</div>
+          </div>
+          <div class="live-metric-box">
+            <div class="live-metric-value">52</div>
+            <div class="live-metric-label">Tables Active</div>
+          </div>
+          <div class="live-metric-box">
+            <div class="live-metric-value">100%</div>
+            <div class="live-metric-label">Resolution Focus</div>
+          </div>
+          <div class="live-metric-box">
+            <div class="live-metric-value">24/7</div>
+            <div class="live-metric-label">Support Coverage</div>
+          </div>
+        </div>
+
+        <div class="live-card-wifi">
+          <div>
+            <span style="font-size: 0.76rem; color: var(--text-muted); display: block;">Arena 5GHz Wi-Fi:</span>
+            <span style="font-family: var(--font-mono); font-weight: 600; font-size: 0.88rem; color: var(--text-main);">[Arena Wi-Fi SSID]</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <code style="font-family: var(--font-mono); font-size: 0.82rem; background: #FFFFFF; padding: 4px 8px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">[Password]</code>
+            <button class="btn btn-outline btn-sm" id="copyWifiBtn" style="padding: 4px 10px; font-size: 0.76rem;">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Issue Categories Feature Section -->
+    <section class="portal-section">
+      <div class="section-head-center">
+        <span style="font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary-green); background: var(--primary-green-light); padding: 4px 12px; border-radius: var(--radius-full);">
+          Floor Triage
+        </span>
+        <h2 class="section-head-title">
+          How Can Our Floor Team Help You?
+        </h2>
+        <p class="section-head-subtitle">
+          Select a category to quickly report a problem directly to the specialized volunteer or mentor squad.
+        </p>
+      </div>
+
+      <div class="categories-grid">
+        <!-- 1. Wi-Fi & Network -->
+        <div class="category-card">
+          <div>
+            <div class="category-icon-wrap">🌐</div>
+            <h4>Internet &amp; Wi-Fi</h4>
+            <p>Access point restarts, 5GHz credentials, DNS configuration, and GitHub push network troubleshooting.</p>
+          </div>
+          <a href="report.html?cat=wifi" class="category-link">Report Wi-Fi Issue &rarr;</a>
+        </div>
+
+        <!-- 2. Power & Electrical -->
+        <div class="category-card">
+          <div>
+            <div class="category-icon-wrap">⚡</div>
+            <h4>Power &amp; Spike Guards</h4>
+            <p>Tripped circuit breakers, loose sockets, spark hazards, and replacement heavy-duty spike guards.</p>
+          </div>
+          <a href="report.html?cat=power" class="category-link">Report Power Issue &rarr;</a>
+        </div>
+
+        <!-- 3. Hardware & Components -->
+        <div class="category-card">
+          <div>
+            <div class="category-icon-wrap">🔌</div>
+            <h4>Hardware &amp; Spares</h4>
+            <p>ESP32, Arduino boards, sensor modules, jumper cables, multimeters, and soldering station in Room 104.</p>
+          </div>
+          <a href="report.html?cat=hardware" class="category-link">Request Hardware &rarr;</a>
+        </div>
+
+        <!-- 4. Mentorship & Judging -->
+        <div class="category-card">
+          <div>
+            <div class="category-icon-wrap">👥</div>
+            <h4>Mentors &amp; Support</h4>
+            <p>Technical architecture review, Docker/cloud debugging, and table evaluation queue clarification.</p>
+          </div>
+          <a href="report.html?cat=tech" class="category-link">Request Tech Mentor &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hackathon Milestones & Live Timeline Section -->
+    <section class="portal-section" id="timelineSection">
+      <div style="background: #FFFFFF; border: 1.5px solid var(--border-color); border-radius: var(--radius-lg); padding: 32px 30px; box-shadow: 0 4px 20px rgba(0, 115, 102, 0.04);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 22px; border-bottom: 1px solid var(--border-color); padding-bottom: 18px;">
+          <div>
+            <span style="font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary-green); background: var(--primary-green-light); padding: 4px 10px; border-radius: var(--radius-full);">36-Hour Arena Schedule</span>
+            <h3 style="font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--text-main); margin-top: 6px;">
+              Hackathon Milestones &amp; Live Timeline
+            </h3>
+          </div>
+          <div style="text-align: right;">
+            <span style="font-size: 0.74rem; color: var(--text-muted); display: block; text-transform: uppercase; letter-spacing: 0.05em;">Code Freeze In</span>
+            <span id="freezeCountdown" style="font-family: var(--font-mono); font-weight: 700; font-size: 1.15rem; color: var(--primary-green);">Operational</span>
+          </div>
+        </div>
+
+        <!-- Current Active Phase Callout -->
+        <div style="background: var(--bg-subtle); border-left: 3px solid var(--primary-green); border-radius: var(--radius-sm); padding: 14px 18px; margin-bottom: 20px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <div>
+              <span style="font-size: 0.76rem; font-weight: 700; text-transform: uppercase; color: var(--primary-green); letter-spacing: 0.05em;">Current Phase</span>
+              <div id="currentMilestoneTitle" style="font-size: 1rem; font-weight: 600; color: var(--text-main); margin-top: 2px;">
+                Live Helpdesk Operational
+              </div>
+              <div id="currentMilestoneDesc" style="font-size: 0.84rem; color: var(--text-muted); margin-top: 2px;">
+                Organizers will update event schedule and mentoring milestones here.
+              </div>
+            </div>
+            <span style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; background: var(--primary-green-light); color: var(--primary-green); padding: 4px 10px; border-radius: var(--radius-full);">Active Now</span>
+          </div>
+        </div>
+
+        <!-- Milestones List -->
+        <div id="milestonesList" style="display: grid; gap: 12px;"></div>
+      </div>
+    </section>
+
+    <!-- Two-Column Floor Guide & Staff Quick Access Section -->
+    <section class="portal-section">
+      <div class="guide-two-col">
+        <!-- Card 1: Central Helpdesk Info -->
+        <div style="background: #FFFFFF; border: 1.5px solid var(--border-color); border-radius: var(--radius-lg); padding: 28px; box-shadow: 0 4px 16px rgba(0, 115, 102, 0.04);">
+          <div style="font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary-green); margin-bottom: 6px;">On-Ground Presence</div>
+          <h4 style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 12px;">Central Helpdesk &amp; Labs</h4>
+          <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px;">
+            The central floor desk is situated in the <strong>Ground Floor Atrium</strong>, staffed 24/7.
+            Spare electronic components, sensors, and soldering equipment can be checked out at <strong>Hardware Lab 104</strong> with your Team ID.
+          </p>
+          <div style="font-size: 0.82rem; color: var(--text-muted); padding-top: 12px; border-top: 1px solid var(--border-color);">
+            Safety Alert: Report damaged sockets or sparking cables immediately.
+          </div>
+        </div>
+
+        <!-- Card 2: Organizer & Volunteer Access -->
+        <div style="background: #FFFFFF; border: 1.5px solid var(--border-color); border-radius: var(--radius-lg); padding: 28px; box-shadow: 0 4px 16px rgba(0, 115, 102, 0.04); display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 6px;">Staff Triage</div>
+            <h4 style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 12px;">Volunteer &amp; Mentor Console</h4>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px;">
+              Floor volunteers and technical mentors claim open table complaints, post live dispatch status, and log resolution remarks from the Command Center.
+            </p>
+          </div>
+          <div>
+            <a href="admin.html" class="btn btn-outline" style="width: 100%; font-weight: 600; justify-content: center;">
+              Launch Command Center &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Attribution Footer -->
+    <footer class="app-footer" style="padding-top: 48px; border-top: 1.5px solid var(--border-color);">
+      <p style="font-size: 0.88rem; color: var(--text-secondary);">
+        Developed by <strong>DhigveerrajuG</strong> for VDC, GITAM University Bengaluru
+      </p>
+      <p style="font-size: 0.76rem; color: var(--text-muted); margin-top: 6px;">
+        Smart India Hackathon 2026 &bull; On-Ground Floor Helpdesk &bull; Built with GITAM University Brand Palette
+      </p>
+    </footer>
+
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/ui-fx.js"></script>
+  <script>
+    // Wi-Fi Copy Listeners (Nav & Hero)
+    const copyWifiAction = () => {
+      window.ui.copyText('[Arena Wi-Fi Password]', 'Wi-Fi Password placeholder copied!');
+    };
+    document.getElementById('copyWifiBtn')?.addEventListener('click', copyWifiAction);
+    document.getElementById('copyWifiNavBtn')?.addEventListener('click', copyWifiAction);
+
+    // Live Hackathon Milestones & Timeline
+    (function initTimeline() {
+      // Event schedule milestones (Leave blank template for organizers to add real milestones)
+      const milestones = [
+        // Example format:
+        // { time: '09:00 AM (Day 1)', title: 'Kickoff & Problem Selection', desc: 'Team table allotment & challenge kickoff', status: 'completed' },
+      ];
+
+      const listEl = document.getElementById('milestonesList');
+      const activeTitleEl = document.getElementById('currentMilestoneTitle');
+      const activeDescEl = document.getElementById('currentMilestoneDesc');
+      const countdownEl = document.getElementById('freezeCountdown');
+
+      if (!milestones || milestones.length === 0) {
+        if (listEl) {
+          listEl.innerHTML = `
+            <div style="padding: 24px 20px; text-align: center; color: var(--text-muted); font-size: 0.9rem; border: 1.5px dashed var(--border-color); border-radius: var(--radius-md); background: var(--bg-subtle);">
+              Arena schedule and milestone phases will be announced by the organizing desk.
+            </div>
+          `;
+        }
+        if (activeTitleEl) activeTitleEl.textContent = 'Live Helpdesk Operational';
+        if (activeDescEl) activeDescEl.textContent = 'Organizers will update event schedule and mentoring milestones here.';
+        if (countdownEl) countdownEl.textContent = 'Operational';
+        return;
+      }
+
+      listEl.innerHTML = milestones.map(m => {
+        let badgeStyle = 'background: var(--bg-subtle); color: var(--text-muted);';
+        let badgeLabel = 'Upcoming';
+        let rowBorder = 'border-color: var(--border-color);';
+        let activeBg = '';
+
+        if (m.status === 'completed') {
+          badgeStyle = 'background: #E5E7EB; color: #4B5563;';
+          badgeLabel = 'Completed';
+        } else if (m.status === 'active') {
+          badgeStyle = 'background: var(--primary-green-light); color: var(--primary-green); font-weight: 700;';
+          badgeLabel = 'In Progress';
+          rowBorder = 'border-color: var(--primary-green); border-width: 1.5px;';
+          activeBg = 'background: var(--bg-surface);';
+        }
+
+        return `
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 14px 16px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); ${rowBorder} ${activeBg}">
+            <div style="display: flex; align-items: flex-start; gap: 14px;">
+              <span style="font-family: var(--font-mono); font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); min-width: 125px; margin-top: 1px;">
+                ${m.time}
+              </span>
+              <div>
+                <strong style="font-size: 0.92rem; color: var(--text-main); display: block;">${m.title}</strong>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">${m.desc}</span>
+              </div>
+            </div>
+            <span style="font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 4px 10px; border-radius: var(--radius-full); ${badgeStyle}">
+              ${badgeLabel}
+            </span>
+          </div>
+        `;
+      }).join('');
+
+      // Live Code Freeze Countdown (Simulated relative to schedule)
+      if (countdownEl) {
+        let totalSeconds = 14 * 3600 + 45 * 60 + 20;
+        setInterval(() => {
+          if (totalSeconds > 0) totalSeconds--;
+          const hrs = Math.floor(totalSeconds / 3600);
+          const mins = Math.floor((totalSeconds % 3600) / 60);
+          const secs = totalSeconds % 60;
+          countdownEl.textContent = `${hrs}h ${mins < 10 ? '0' : ''}${mins}m ${secs < 10 ? '0' : ''}${secs}s`;
+        }, 1000);
+      }
+    })();
+  </script>
+</body>
+</html>

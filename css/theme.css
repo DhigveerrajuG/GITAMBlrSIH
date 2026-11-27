@@ -1,0 +1,119 @@
+/* ==========================================================================
+   SIH SUPPORT DESK — GITAM UNIVERSITY PALETTE
+   Design system based on official GITAM University brand guidelines:
+   - Primary Brand Color: GITAM Green (#007366)
+   - Secondary / Accent: Antique Beige (#F4E4C9)
+   - Supporting Palette: Kind Coral (#DD736E), Mellow Yellow (#E0B541), Wide Blue (#5E95CD)
+   ========================================================================== */
+
+:root {
+  /* Official GITAM University Brand Palette */
+  --primary-green: #007366;           /* Official GITAM Green */
+  --primary-green-hover: #005A50;
+  --primary-green-dark: #00433B;
+  --primary-green-light: #E0F2EF;
+  --primary-green-glow: rgba(0, 115, 102, 0.2);
+
+  --gitam-beige: #F4E4C9;             /* Official GITAM Antique Beige */
+  --gitam-coral: #DD736E;             /* Official GITAM Kind Coral */
+  --gitam-yellow: #E0B541;            /* Official GITAM Mellow Yellow */
+  --gitam-blue: #5E95CD;              /* Official GITAM Wide Blue */
+
+  /* Legacy alias for compatibility */
+  --teal-primary: var(--primary-green);
+  --teal-light: var(--primary-green-light);
+
+  --accent-green: #10B981;
+  --accent-green-light: #D1FAE5;
+
+  /* Clean White / Light Surfaces & Atmospheric GITAM Gradient */
+  --bg-gradient: linear-gradient(135deg, #EBF5F2 0%, #F4F9F7 35%, #FAF7F0 75%, #F6EDE0 100%);
+  --bg-primary: #F8FAF9;
+  --bg-secondary: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-surface-glass: rgba(255, 255, 255, 0.94);
+  --bg-subtle: #F0F6F4;
+  --border-color: #E2ECE8;
+  --border-focus: var(--primary-green);
+
+  /* Typography Colors */
+  --text-main: #133834;
+  --text-secondary: #3D5A54;
+  --text-muted: #6B8B84;
+  --text-inverse: #FFFFFF;
+
+  /* Status Colors */
+  --status-pending: #4B5563;
+  --status-pending-bg: #F3F4F6;
+  --status-ongoing: #D97706;
+  --status-ongoing-bg: #FEF3C7;
+  --status-solved: #059669;
+  --status-solved-bg: #D1FAE5;
+  --status-critical: #DC2626;
+  --status-critical-bg: #FEE2E2;
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Shape & Geometry */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 3px rgba(0, 115, 102, 0.05);
+  --shadow-md: 0 4px 14px rgba(0, 115, 102, 0.08);
+  --shadow-lg: 0 10px 30px rgba(0, 115, 102, 0.12);
+
+  /* Animation Timings */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Locked to Light Mode — Clean Emerald & Crisp White */
+
+/* Reset & Base Elements */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--text-main);
+  font-family: var(--font-body);
+  line-height: 1.55;
+  transition: background var(--transition-normal), color var(--transition-normal);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary-green);
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--primary-green);
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input, select, textarea {
+  font-family: inherit;
+  font-size: 1rem;
+}

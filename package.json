@@ -1,0 +1,22 @@
+{
+  "name": "sih-support-desk",
+  "version": "2.0.0",
+  "description": "Smart India Hackathon On-Ground Helpdesk & Issue Reporting Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "python server.py",
+    "start:node": "node server.js",
+    "start:py": "python server.py",
+    "test": "python test_system.py"
+  },
+  "keywords": [
+    "sih",
+    "hackathon",
+    "support-desk",
+    "helpdesk",
+    "express",
+    "realtime"
+  ],
+  "author": "DhigveerrajuG",
+  "license": "SEE LICENSE IN LICENSE"
+}

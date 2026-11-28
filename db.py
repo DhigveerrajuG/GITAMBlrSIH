@@ -145,30 +145,65 @@ def init_db():
 
         # Event Registrations table
         cursor.execute("""
-            CREATE TABLE IF NOT EXISTS event_registrations (
+            CREATE TABLE IF NOT EXISTS registrations (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 reg_id TEXT UNIQUE NOT NULL,
                 team_name TEXT NOT NULL,
+                college TEXT NOT NULL,
                 leader_name TEXT NOT NULL,
                 leader_email TEXT NOT NULL,
                 leader_phone TEXT NOT NULL,
-                leader_roll TEXT NOT NULL,
-                member_count INTEGER NOT NULL,
-                members_json TEXT NOT NULL,
+                member_count INTEGER NOT NULL DEFAULT 4,
+                members_json TEXT DEFAULT '[]',
                 track TEXT NOT NULL,
-                category TEXT NOT NULL,
-                problem_statement TEXT NOT NULL,
+                problem_title TEXT DEFAULT '',
+                abstract TEXT DEFAULT '',
+                github_link TEXT DEFAULT '',
+                created_at TEXT NOT NULL
+            );
+        """)
+        cursor.execute("CREATE INDEX IF NOT EXISTS idx_registrations_reg_id ON registrations(reg_id);")
+
+        # Live Announcements table
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS announcements (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                title TEXT NOT NULL,
+                message TEXT NOT NULL,
+                category TEXT NOT NULL DEFAULT 'General',
+                priority TEXT NOT NULL DEFAULT 'Normal',
                 timestamp TEXT NOT NULL
             );
         """)
-        cursor.execute("CREATE INDEX IF NOT EXISTS idx_reg_id ON event_registrations(reg_id);")
-        cursor.execute("CREATE INDEX IF NOT EXISTS idx_reg_team_name ON event_registrations(team_name);")
+        cursor.execute("CREATE INDEX IF NOT EXISTS idx_announcements_timestamp ON announcements(timestamp);")
 
         conn.commit()
 
-    # Seed default users and migrate legacy JSON if needed
+    # Seed default users, announcements, and migrate legacy JSON if needed
     seed_default_users()
+    seed_default_announcements()
     migrate_legacy_data()
+
+def seed_default_announcements():
+    """Ensure baseline announcements exist for the live ticker and updates feed."""
+    default_announcements = [
+        ("Round 1 Evaluation Underway", "Jury panel visiting Hall A & B starting at 02:00 PM. Have architecture slides & live git repo ready.", "Evaluation", "High"),
+        ("Hardware Lab 104 Stocked", "New batch of ESP32-S3 boards, relay modules, and logic analyzers available for checkout.", "Logistics", "Normal"),
+        ("Wi-Fi AP Optimization", "High-density 5GHz Arena network refreshed. Team SSID 'SIH-GITAM-5G' with zero port throttle.", "Helpdesk", "Normal"),
+        ("VDC Incubation Pitch Slot Allotment", "Top 15 shortlisted teams will be invited to pitch before angel investors on Day 2.", "Milestones", "High"),
+        ("Midnight Energy Fuel & Snacks", "Hot beverages, fresh snacks, and caffeine fuel served at Ground Floor Atrium from 12:30 AM.", "Logistics", "Normal")
+    ]
+    with get_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute("SELECT COUNT(*) as count FROM announcements;")
+        if cursor.fetchone()['count'] == 0:
+            now = datetime.now(timezone.utc).isoformat()
+            for title, msg, cat, prio in default_announcements:
+                cursor.execute("""
+                    INSERT INTO announcements (title, message, category, priority, timestamp)
+                    VALUES (?, ?, ?, ?, ?)
+                """, (title, msg, cat, prio, now))
+            conn.commit()
 
 def seed_default_users():
     """Ensure baseline superadmin, volunteers, and mentors exist."""
@@ -701,61 +736,91 @@ def get_stats() -> Dict[str, Any]:
             "leaderboard": leaderboard
         }
 
-def get_next_reg_id() -> str:
-    """Generate incremental registration ID like SIH26-REG-0101."""
+def create_registration(
+    team_name: str,
+    college: str,
+    leader_name: str,
+    leader_email: str,
+    leader_phone: str,
+    member_count: int,
+    members: List[Dict[str, str]],
+    track: str,
+    problem_title: str = '',
+    abstract: str = '',
+    github_link: str = ''
+) -> Dict[str, Any]:
+    """Create a new hackathon team registration."""
     with get_connection() as conn:
         cursor = conn.cursor()
-        cursor.execute("SELECT id FROM event_registrations ORDER BY id DESC LIMIT 1;")
-        row = cursor.fetchone()
-        next_id = (row['id'] + 1) if row else 1
-        return f"SIH26-TEAM-{next_id:04d}"
+        now = datetime.now(timezone.utc).isoformat()
+        rand_suffix = secrets.token_hex(2).upper()
+        reg_id = f"SIH26-{rand_suffix}"
+        cursor.execute("""
+            INSERT INTO registrations (
+                reg_id, team_name, college, leader_name, leader_email,
+                leader_phone, member_count, members_json, track,
+                problem_title, abstract, github_link, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, (
+            reg_id, team_name.strip(), college.strip(), leader_name.strip(),
+            leader_email.strip(), leader_phone.strip(), int(member_count),
+            json.dumps(members), track.strip(), problem_title.strip(),
+            abstract.strip(), github_link.strip(), now
+        ))
+        conn.commit()
+        return {
+            "reg_id": reg_id,
+            "team_name": team_name,
+            "college": college,
+            "leader_name": leader_name,
+            "track": track,
+            "member_count": member_count,
+            "created_at": now
+        }
 
-def create_registration(team_name: str, leader_name: str, leader_email: str, leader_phone: str,
-                        leader_roll: str, member_count: int, members_json: str,
-                        track: str, category: str, problem_statement: str) -> Dict[str, Any]:
-    """Store new hackathon team registration."""
-    reg_id = get_next_reg_id()
-    now = datetime.now(timezone.utc).isoformat()
+def list_registrations(limit: int = 200) -> List[Dict[str, Any]]:
+    """List recent event registrations."""
     with get_connection() as conn:
         cursor = conn.cursor()
         cursor.execute("""
-            INSERT INTO event_registrations (
-                reg_id, team_name, leader_name, leader_email, leader_phone,
-                leader_roll, member_count, members_json, track, category,
-                problem_statement, timestamp
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        """, (
-            reg_id, team_name.strip(), leader_name.strip(), leader_email.strip(),
-            leader_phone.strip(), leader_roll.strip(), member_count, members_json,
-            track.strip(), category.strip(), problem_statement.strip(), now
-        ))
-        conn.commit()
-
-    return {
-        "reg_id": reg_id,
-        "team_name": team_name,
-        "leader_name": leader_name,
-        "track": track,
-        "category": category,
-        "timestamp": now
-    }
-
-def list_registrations() -> List[Dict[str, Any]]:
-    """List all registered teams for organizers."""
-    with get_connection() as conn:
-        cursor = conn.cursor()
-        cursor.execute("SELECT * FROM event_registrations ORDER BY id DESC;")
+            SELECT reg_id, team_name, college, leader_name, leader_email,
+                   member_count, track, problem_title, created_at
+            FROM registrations
+            ORDER BY id DESC
+            LIMIT ?;
+        """, (limit,))
         return [dict(r) for r in cursor.fetchall()]
 
-def get_registration_stats() -> Dict[str, Any]:
-    """Retrieve counts for registrations."""
+def list_announcements(limit: int = 50) -> List[Dict[str, Any]]:
+    """Retrieve live competition announcements."""
     with get_connection() as conn:
         cursor = conn.cursor()
-        cursor.execute("SELECT COUNT(*) as total_teams, COALESCE(SUM(member_count), 0) as total_participants FROM event_registrations;")
-        row = cursor.fetchone()
+        cursor.execute("""
+            SELECT id, title, message, category, priority, timestamp
+            FROM announcements
+            ORDER BY id DESC
+            LIMIT ?;
+        """, (limit,))
+        return [dict(r) for r in cursor.fetchall()]
+
+def create_announcement(title: str, message: str, category: str = 'General', priority: str = 'Normal') -> Dict[str, Any]:
+    """Create a live broadcast announcement."""
+    with get_connection() as conn:
+        cursor = conn.cursor()
+        now = datetime.now(timezone.utc).isoformat()
+        cursor.execute("""
+            INSERT INTO announcements (title, message, category, priority, timestamp)
+            VALUES (?, ?, ?, ?, ?)
+        """, (title.strip(), message.strip(), category.strip(), priority.strip(), now))
+        ann_id = cursor.lastrowid
+        conn.commit()
         return {
-            "total_teams": row['total_teams'] if row else 0,
-            "total_participants": row['total_participants'] if row else 0
+            "id": ann_id,
+            "title": title,
+            "message": message,
+            "category": category,
+            "priority": priority,
+            "timestamp": now
         }
 
 if __name__ == '__main__':

@@ -230,20 +230,16 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
             self.send_json(200, stats)
             return
 
-        # Registrations stats
-        if path == '/api/registrations/stats':
-            reg_stats = db.get_registration_stats()
-            self.send_json(200, reg_stats)
+        # Competition live announcements feed
+        if path == '/api/announcements':
+            announcements = db.list_announcements()
+            self.send_json(200, {"announcements": announcements, "count": len(announcements)})
             return
 
-        # Registrations list (Admin only)
+        # Registered teams list
         if path == '/api/registrations':
-            session = self.get_auth_session()
-            if not session or session.get('role') != 'superadmin':
-                self.send_error_json(403, "Access denied. Only Superadmin can view registrations.")
-                return
-            regs = db.list_registrations()
-            self.send_json(200, {"registrations": regs, "count": len(regs)})
+            registrations = db.list_registrations()
+            self.send_json(200, {"registrations": registrations, "count": len(registrations)})
             return
 
         # Superadmin: List users / roster
@@ -345,42 +341,6 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
             self.send_error_json(400, "Invalid JSON payload.")
             return
 
-        # Event registration submission
-        if path == '/api/registrations':
-            team_name = (body.get('team_name') or body.get('teamName', '')).strip()[:100]
-            leader_name = (body.get('leader_name') or body.get('leaderName', '')).strip()[:100]
-            leader_email = (body.get('leader_email') or body.get('leaderEmail', '')).strip()[:100]
-            leader_phone = (body.get('leader_phone') or body.get('leaderPhone', '')).strip()[:30]
-            leader_roll = (body.get('leader_roll') or body.get('leaderRoll', '')).strip()[:50]
-            track = (body.get('track', 'Open Innovation')).strip()[:100]
-            category = (body.get('category', 'Software')).strip()[:50]
-            problem_statement = (body.get('problem_statement') or body.get('problemStatement', '')).strip()[:1000]
-            members = body.get('members', [])
-            member_count = 1 + len(members)
-
-            if not team_name or not leader_name or not leader_email or not leader_phone:
-                self.send_error_json(400, "Team Name, Leader Name, Email, and Phone Number are required.")
-                return
-
-            try:
-                reg = db.create_registration(
-                    team_name=team_name,
-                    leader_name=leader_name,
-                    leader_email=leader_email,
-                    leader_phone=leader_phone,
-                    leader_roll=leader_roll,
-                    member_count=member_count,
-                    members_json=json.dumps(members),
-                    track=track,
-                    category=category,
-                    problem_statement=problem_statement
-                )
-                self.send_json(201, {"success": True, "registration": reg})
-                return
-            except Exception as e:
-                self.send_error_json(500, f"Failed to record registration: {str(e)}")
-                return
-
         # Public complaint submission
         if path == '/api/tickets':
             device_id = (self.headers.get('X-Device-Id') or body.get('deviceId', '')).strip()
@@ -427,6 +387,68 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
                 self.send_json(201, {"success": True, "ticket": ticket})
             except Exception as e:
                 self.send_error_json(500, f"Failed to record ticket: {str(e)}")
+            return
+
+        # Competition Team Registration
+        if path == '/api/register':
+            team_name = (body.get('teamName') or body.get('team_name', '')).strip()[:100]
+            college = (body.get('college', '')).strip()[:150]
+            leader_name = (body.get('leaderName') or body.get('leader_name', '')).strip()[:100]
+            leader_email = (body.get('leaderEmail') or body.get('leader_email', '')).strip()[:120]
+            leader_phone = (body.get('leaderPhone') or body.get('leader_phone', '')).strip()[:30]
+            member_count = int(body.get('memberCount') or body.get('member_count', 4))
+            members = body.get('members', [])
+            track = (body.get('track', 'Smart Automation')).strip()[:100]
+            problem_title = (body.get('problemTitle') or body.get('problem_title', '')).strip()[:200]
+            abstract = (body.get('abstract', '')).strip()[:3000]
+            github_link = (body.get('githubLink') or body.get('github_link', '')).strip()[:250]
+
+            if not team_name or not college or not leader_name or not leader_email:
+                self.send_error_json(400, "Missing required fields: teamName, college, leaderName, and leaderEmail are mandatory.")
+                return
+
+            try:
+                registration = db.create_registration(
+                    team_name=team_name,
+                    college=college,
+                    leader_name=leader_name,
+                    leader_email=leader_email,
+                    leader_phone=leader_phone,
+                    member_count=member_count,
+                    members=members,
+                    track=track,
+                    problem_title=problem_title,
+                    abstract=abstract,
+                    github_link=github_link
+                )
+                sse_manager.broadcast("team_registered", registration)
+                self.send_json(201, {"success": True, "registration": registration})
+            except Exception as e:
+                self.send_error_json(500, f"Registration failed: {str(e)}")
+            return
+
+        # Post live announcement (Organizers / Mentors)
+        if path == '/api/announcements':
+            session = self.get_auth_session()
+            if not session:
+                self.send_error_json(401, "Authentication required to post announcements.")
+                return
+
+            title = (body.get('title', '')).strip()[:150]
+            message = (body.get('message', '')).strip()[:1000]
+            category = (body.get('category', 'General')).strip()[:50]
+            priority = (body.get('priority', 'Normal')).strip()[:30]
+
+            if not title or not message:
+                self.send_error_json(400, "Title and message are required for announcements.")
+                return
+
+            try:
+                ann = db.create_announcement(title, message, category, priority)
+                sse_manager.broadcast("announcement_created", ann)
+                self.send_json(201, {"success": True, "announcement": ann})
+            except Exception as e:
+                self.send_error_json(500, f"Failed to post announcement: {str(e)}")
             return
 
         # Organizer / Volunteer / Mentor login

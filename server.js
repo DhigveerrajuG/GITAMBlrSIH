@@ -459,6 +459,73 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 200, stats);
   }
 
+  // Live Announcements (GET & POST)
+  if (pathname === '/api/announcements') {
+    const db = readDb();
+    if (!db.announcements) {
+      db.announcements = [
+        { id: 1, title: 'Round 1 Evaluation Underway', message: 'Jury panel visiting Hall A & B starting at 02:00 PM. Have architecture slides & live git repo ready.', category: 'Evaluation', priority: 'High', timestamp: new Date().toISOString() },
+        { id: 2, title: 'Hardware Lab 104 Stocked', message: 'New batch of ESP32-S3 boards, relay modules, and logic analyzers available for checkout.', category: 'Logistics', priority: 'Normal', timestamp: new Date().toISOString() },
+        { id: 3, title: 'Wi-Fi AP Optimization', message: "High-density 5GHz Arena network refreshed. Team SSID 'SIH-GITAM-5G' with zero port throttle.", category: 'Helpdesk', priority: 'Normal', timestamp: new Date().toISOString() },
+        { id: 4, title: 'VDC Incubation Pitch Slot Allotment', message: 'Top 15 shortlisted teams will be invited to pitch before angel investors on Day 2.', category: 'Milestones', priority: 'High', timestamp: new Date().toISOString() },
+        { id: 5, title: 'Midnight Energy Fuel & Snacks', message: 'Hot beverages, fresh snacks, and caffeine fuel served at Ground Floor Atrium from 12:30 AM.', category: 'Logistics', priority: 'Normal', timestamp: new Date().toISOString() }
+      ];
+      writeDb(db);
+    }
+    if (req.method === 'GET') {
+      return sendJson(res, 200, { announcements: db.announcements, count: db.announcements.length });
+    }
+    if (req.method === 'POST') {
+      const data = await parseBody(req);
+      const ann = {
+        id: db.announcements.length + 1,
+        title: (data.title || '').trim(),
+        message: (data.message || '').trim(),
+        category: (data.category || 'General').trim(),
+        priority: (data.priority || 'Normal').trim(),
+        timestamp: new Date().toISOString()
+      };
+      db.announcements.unshift(ann);
+      writeDb(db);
+      broadcastSSE('announcement_created', ann);
+      return sendJson(res, 201, { success: true, announcement: ann });
+    }
+  }
+
+  // Team Registration (POST /api/register)
+  if (pathname === '/api/register' && req.method === 'POST') {
+    const data = await parseBody(req);
+    const db = readDb();
+    if (!db.registrations) db.registrations = [];
+    const regId = 'SIH26-' + crypto.randomBytes(2).toString('hex').toUpperCase();
+    const reg = {
+      reg_id: regId,
+      team_name: (data.teamName || 'Team').trim(),
+      college: (data.college || '').trim(),
+      leader_name: (data.leaderName || '').trim(),
+      leader_email: (data.leaderEmail || '').trim(),
+      leader_phone: (data.leaderPhone || '').trim(),
+      member_count: parseInt(data.memberCount, 10) || 4,
+      members: data.members || [],
+      track: (data.track || 'Smart Automation & AI').trim(),
+      problem_title: (data.problemTitle || '').trim(),
+      abstract: (data.abstract || '').trim(),
+      github_link: (data.githubLink || '').trim(),
+      created_at: new Date().toISOString()
+    };
+    db.registrations.unshift(reg);
+    writeDb(db);
+    broadcastSSE('team_registered', reg);
+    return sendJson(res, 201, { success: true, registration: reg });
+  }
+
+  // List Registered Teams (GET /api/registrations)
+  if (pathname === '/api/registrations' && req.method === 'GET') {
+    const db = readDb();
+    const regs = db.registrations || [];
+    return sendJson(res, 200, { registrations: regs, count: regs.length });
+  }
+
   // --- Static Files Serving ---
   let reqPath = pathname;
   if (reqPath === '/' || reqPath === '') reqPath = '/index.html';

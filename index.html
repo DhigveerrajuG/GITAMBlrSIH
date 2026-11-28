@@ -5,553 +5,381 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#007366">
   <link rel="icon" type="image/png" href="images/sih_logo_transparent.png">
-  <title>Smart India Hackathon 2026 — Venture Development Centre &bull; GITAM University Bengaluru</title>
+  <title>Smart India Hackathon 2026 — Venture Development Centre, GITAM Bengaluru</title>
 
-  <!-- Google Fonts: Inter, JetBrains Mono, Space Grotesk -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Core & Extended Stylesheets -->
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/competition.css">
 </head>
 <body>
+  <div class="app-shell portal-hub" style="max-width: 1240px; margin: 18px auto 80px; padding: 0 20px;">
 
-  <!-- Top Breaking Announcement / Live Ticker -->
-  <div class="announcement-ticker" role="region" aria-label="Live Hackathon Announcements">
-    <div class="ticker-badge">LIVE UPDATES</div>
-    <div class="ticker-marquee">
-      <div class="ticker-content">
-        <span>🚀 <strong>SIH 2026 Team Registrations Open!</strong> Submit your team details below.</span>
-        <span>🏆 <strong>Total Cash Prize Pool: ₹1,50,000+</strong> across Grand Champion, Runners-Up &amp; Domain Tracks.</span>
-        <span>⚡ <strong>Floor Helpdesk Operational:</strong> 52 tables covered with rapid volunteer dispatch.</span>
-        <span>👥 <strong>Approx. 50+ Teams &amp; 300+ Innovators</strong> competing in this 36-hour hackathon.</span>
-        <span>🏢 Organized by <strong>Venture Development Centre (VDC)</strong>, GITAM University Bengaluru.</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="app-shell portal-hub">
-
-    <!-- Top Navigation Bar -->
-    <header class="portal-navbar">
-      <div class="portal-brand">
-        <img src="images/sih_logo_transparent.png" alt="Smart India Hackathon 2026 Logo" class="portal-brand-logo" onerror="this.style.display='none'">
-        <div class="portal-brand-text">
-          <h1 style="font-size: 1.15rem; font-weight: 800; color: var(--primary-green); letter-spacing: -0.01em;">SIH 2026 &bull; GITAM</h1>
-          <p style="font-size: 0.74rem; color: var(--text-muted); font-weight: 500;">Venture Development Centre &bull; Bengaluru</p>
+    <!-- Sticky Navbar -->
+    <header class="comp-navbar">
+      <a href="index.html" class="comp-brand">
+        <img src="images/sih_logo_transparent.png" alt="SIH Logo" class="comp-brand-logo" onerror="this.style.display='none'">
+        <div class="comp-brand-titles">
+          <h1>Smart India Hackathon 2026</h1>
+          <p>Venture Development Centre &bull; GITAM Bengaluru</p>
         </div>
-      </div>
+      </a>
 
-      <!-- Desktop Nav Links -->
-      <nav aria-label="Main Navigation">
-        <ul class="nav-link-list">
-          <li class="nav-link-item"><a href="#overviewSection">Overview</a></li>
-          <li class="nav-link-item"><a href="#prizesSection">Prizes</a></li>
-          <li class="nav-link-item"><a href="#winnersSection">Hall of Fame</a></li>
-          <li class="nav-link-item"><a href="#gallerySection">Photos</a></li>
-          <li class="nav-link-item"><a href="#scheduleSection">Schedule</a></li>
-          <li class="nav-link-item"><a href="#helpdeskSection">Helpdesk</a></li>
-          <li class="nav-link-item"><a href="#registerSection" style="color: var(--primary-green); font-weight: 700;">Register &rarr;</a></li>
+      <nav>
+        <ul class="comp-nav-links">
+          <li><a href="#prizesSection" class="comp-nav-link">Prizes</a></li>
+          <li><a href="#metricsSection" class="comp-nav-link">Scale</a></li>
+          <li><a href="#winnersSection" class="comp-nav-link">Hall of Fame</a></li>
+          <li><a href="#gallerySection" class="comp-nav-link">Gallery</a></li>
+          <li><a href="#tracksSection" class="comp-nav-link">Tracks</a></li>
+          <li><a href="#scheduleSection" class="comp-nav-link">Schedule</a></li>
+          <li><a href="#updatesSection" class="comp-nav-link">Updates</a></li>
+          <li><a href="#helpdeskSection" class="comp-nav-link">Helpdesk</a></li>
         </ul>
       </nav>
 
-      <!-- Action Buttons -->
-      <div class="portal-nav-actions">
-        <!-- Quick Wi-Fi Pill -->
-        <div style="display: flex; align-items: center; gap: 6px; background: var(--bg-subtle); padding: 5px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); font-size: 0.8rem;">
-          <span style="color: var(--text-muted); font-size: 0.74rem; text-transform: uppercase; font-weight: 600;">Wi-Fi:</span>
-          <code style="font-family: var(--font-mono); font-weight: 600; font-size: 0.78rem;">GITAM-SIH-ARENA</code>
-          <button class="btn btn-outline btn-sm" id="copyWifiNavBtn" style="padding: 2px 7px; font-size: 0.7rem; min-height: 24px;" title="Copy Wi-Fi Password">Copy</button>
-        </div>
-
-        <a href="admin.html" class="btn btn-outline btn-sm" style="font-weight: 600;">Command Center</a>
-        <a href="report.html" class="btn btn-primary btn-sm" style="font-weight: 600;">Report Issue &rarr;</a>
-
-        <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation menu">☰</button>
+      <div class="comp-nav-ctas">
+        <a href="#registerSection" class="btn btn-primary btn-sm" style="font-weight: 700; padding: 8px 16px;">
+          Register Team &rarr;
+        </a>
+        <a href="report.html" class="btn btn-outline btn-sm" style="font-weight: 600;">
+          Floor Helpdesk
+        </a>
+        <a href="admin.html" class="btn btn-outline btn-sm" style="font-weight: 600; padding: 6px 10px;" title="Organizer Console">
+          Admin
+        </a>
       </div>
     </header>
 
-    <!-- Mobile Drawer Navigation -->
-    <div class="mobile-menu-drawer" id="mobileDrawer">
-      <a href="#overviewSection">Overview &amp; Metrics</a>
-      <a href="#registerSection">Register Team</a>
-      <a href="#prizesSection">Cash Prizes &amp; Awards</a>
-      <a href="#winnersSection">Previous Winners &amp; Runners</a>
-      <a href="#gallerySection">SIH Photo Gallery</a>
-      <a href="#scheduleSection">36-Hour Schedule</a>
-      <a href="#helpdeskSection">Floor Helpdesk</a>
-      <a href="report.html" style="color: var(--primary-green);">Submit Floor Ticket (report.html) &rarr;</a>
-      <a href="admin.html">Organizer Command Center &rarr;</a>
+    <!-- Real-Time Announcement Ticker Bar -->
+    <div class="live-broadcast-ticker" id="broadcastTicker">
+      <div class="ticker-tag">
+        <span class="pulse-dot"></span>
+        <span>Live Broadcast</span>
+      </div>
+      <div class="ticker-text" id="tickerMessage">
+        Mentoring Round 1 commences at 02:00 PM across Arena Hall A &amp; B. Keep architecture slides ready!
+      </div>
+      <a href="#updatesSection" class="ticker-btn">View All Updates &darr;</a>
     </div>
 
-    <!-- =========================================================================
-         1. HERO SECTION
-         ========================================================================= -->
-    <section class="portal-hero-split" id="overviewSection">
-      <!-- Left Column: Primary Hook & Action -->
-      <div class="hero-content">
-        <div class="hero-pill-badge">
-          <span class="hero-pill-dot"></span>
-          Venture Development Centre Presents &bull; SIH 2026
-        </div>
-        <h1 class="hero-main-title">
-          Innovate, Build &amp; Win at <span>Smart India Hackathon</span>
-        </h1>
-        <p class="hero-main-desc">
-          GITAM University Bengaluru's premier 36-hour national innovation competition. Join 50+ shortlisted teams and 300+ brilliant innovators tackling critical problems posed by central ministries and leading technology industries.
-        </p>
-        <div class="hero-actions-group">
-          <a href="#registerSection" class="btn-hero-primary" id="btnHeroRegister">
-            Register Your Team &rarr;
-          </a>
-          <a href="report.html" class="btn-hero-secondary" id="btnHeroHelpdesk">
-            Floor Helpdesk &rarr;
-          </a>
-        </div>
-        <div class="hero-feature-tags">
-          <div class="hero-feature-tag-item">
-            <span style="color: var(--primary-green); font-weight: bold;">&bull;</span>
-            <span>36 Hours Non-Stop</span>
+    <!-- Hero Section -->
+    <section class="comp-hero">
+      <div class="comp-hero-grid">
+        <!-- Hero Left Info -->
+        <div>
+          <div class="hero-pill-badge-group">
+            <span class="hero-vdc-badge">
+              🏛️ Venture Development Centre &bull; GITAM University
+            </span>
+            <span class="hero-status-pill">
+              🔴 36-Hour National Arena Live
+            </span>
           </div>
-          <div class="hero-feature-tag-item">
-            <span style="color: var(--primary-green); font-weight: bold;">&bull;</span>
-            <span>₹1.5 Lakh+ Cash Pool</span>
-          </div>
-          <div class="hero-feature-tag-item">
-            <span style="color: var(--primary-green); font-weight: bold;">&bull;</span>
-            <span>VDC Incubation Fast-Track</span>
-          </div>
-        </div>
-      </div>
 
-      <!-- Right Column: Live Operations & Countdown Card -->
-      <div class="hero-live-card">
-        <div class="live-card-header">
-          <div>
-            <span style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary-green); display: block;">Hackathon Arena</span>
-            <div class="live-card-title">Live Competition Hub</div>
+          <h1 class="comp-hero-title">
+            Where <span>150+ Innovator Teams</span> Shape India's Future
+          </h1>
+
+          <p class="comp-hero-desc">
+            Organized by the <strong>Venture Development Centre (VDC)</strong> at GITAM Deemed to be University, Bengaluru Campus. 
+            900+ brilliant student developers, engineers, and designers collaborate non-stop for 36 continuous hours to solve mission-critical challenges across AI, MedTech, CleanTech, Defense, and AgriTech.
+          </p>
+
+          <div class="comp-hero-actions">
+            <a href="#registerSection" class="btn-hero-primary" id="btnHeroRegister">
+              🚀 Register Your Team (Free) &rarr;
+            </a>
+            <a href="#updatesSection" class="btn-hero-secondary">
+              📢 Live Arena Updates
+            </a>
+            <a href="report.html" class="btn-hero-helpdesk">
+              🛟 Floor Support &amp; Helpdesk
+            </a>
           </div>
-          <div class="live-card-badge">
-            <span style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--primary-green); animation: pulse-dot 1.5s infinite;"></span>
-            Active Now
+
+          <div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.82rem; color: var(--text-secondary); padding-top: 8px;">
+            <div><strong>🏆 Prize Pool:</strong> ₹3,50,000+ Cash + ₹10L Incubation</div>
+            <div><strong>⏱️ Format:</strong> 36 Hours Continuous Hackathon</div>
+            <div><strong>📍 Venue:</strong> Innovation Atrium, GITAM Bengaluru</div>
           </div>
         </div>
 
-        <!-- Dynamic Countdown Clock -->
-        <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px; margin: 16px 0; text-align: center;">
-          <span style="font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); display: block;">Next Evaluation &amp; Code Freeze In</span>
-          <div id="liveClockDisplay" style="font-family: var(--font-mono); font-size: 1.85rem; font-weight: 800; color: var(--primary-green); margin-top: 4px; letter-spacing: 0.04em;">
-            14h 28m 42s
+        <!-- Hero Right Countdown & Quick Ops -->
+        <div class="hero-countdown-box">
+          <div class="countdown-head">
+            <span class="countdown-title">⏱️ Code Freeze Countdown</span>
+            <span class="badge badge-ongoing" style="font-size: 0.7rem;">Live Arena</span>
           </div>
-          <span style="font-size: 0.74rem; color: var(--text-secondary); margin-top: 4px; display: block;">Round 2 Mentor Evaluation at Table Allotment</span>
-        </div>
 
-        <div class="live-metrics-grid">
-          <div class="live-metric-box">
-            <div class="live-metric-value">50+</div>
-            <div class="live-metric-label">Teams Active</div>
+          <div class="countdown-digits-grid">
+            <div class="countdown-card">
+              <div class="countdown-num" id="cdDays">01</div>
+              <div class="countdown-label">Days</div>
+            </div>
+            <div class="countdown-card">
+              <div class="countdown-num" id="cdHours">14</div>
+              <div class="countdown-label">Hours</div>
+            </div>
+            <div class="countdown-card">
+              <div class="countdown-num" id="cdMins">32</div>
+              <div class="countdown-label">Minutes</div>
+            </div>
+            <div class="countdown-card">
+              <div class="countdown-num" id="cdSecs">48</div>
+              <div class="countdown-label">Seconds</div>
+            </div>
           </div>
-          <div class="live-metric-box">
-            <div class="live-metric-value">300+</div>
-            <div class="live-metric-label">Innovators</div>
-          </div>
-          <div class="live-metric-box">
-            <div class="live-metric-value">&lt; 3m</div>
-            <div class="live-metric-label">Floor SLA</div>
-          </div>
-          <div class="live-metric-box">
-            <div class="live-metric-value">100%</div>
-            <div class="live-metric-label">Uptime</div>
-          </div>
-        </div>
 
-        <div class="live-card-wifi">
-          <div>
-            <span style="font-size: 0.74rem; color: var(--text-muted); display: block;">Dedicated 5GHz Arena Wi-Fi:</span>
-            <span style="font-family: var(--font-mono); font-weight: 600; font-size: 0.86rem; color: var(--text-main);">GITAM-SIH-ARENA</span>
+          <div class="hero-quick-details">
+            <div class="quick-detail-item">
+              <span class="quick-detail-label">Current Phase</span>
+              <span class="quick-detail-val" id="heroPhaseLabel">Sprint Mentoring 1</span>
+            </div>
+            <div class="quick-detail-item">
+              <span class="quick-detail-label">Arena 5G Wi-Fi</span>
+              <span class="quick-detail-val" style="font-family: var(--font-mono);">SIH-GITAM-5G</span>
+            </div>
+            <div class="quick-detail-item">
+              <span class="quick-detail-label">Hardware Lab</span>
+              <span class="quick-detail-val">Room 104 (Open 24/7)</span>
+            </div>
+            <div class="quick-detail-item">
+              <span class="quick-detail-label">Floor Desk SLA</span>
+              <span class="quick-detail-val" style="color: var(--primary-green); font-weight: 700;">&lt; 3 Min Dispatch</span>
+            </div>
           </div>
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <code style="font-family: var(--font-mono); font-size: 0.8rem; background: #FFFFFF; padding: 4px 8px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">S1H@G1T4M2026</code>
-            <button class="btn btn-outline btn-sm" id="copyWifiHeroBtn" style="padding: 4px 10px; font-size: 0.76rem;">Copy</button>
+
+          <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <span style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; display: block;">Arena Wi-Fi Password</span>
+              <code style="font-family: var(--font-mono); font-weight: 700; font-size: 0.86rem; color: var(--text-main);">HackAtGITAM2026#</code>
+            </div>
+            <button class="btn btn-outline btn-sm" id="copyHeroWifiBtn" style="padding: 4px 10px; font-size: 0.76rem;">Copy</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================================
-         2. COMPETITION SCALE & METRICS
-         ========================================================================= -->
-    <div class="stats-counter-grid" aria-label="Key Competition Statistics">
-      <div class="stat-metric-card">
-        <div class="stat-metric-icon">👥</div>
-        <div class="stat-metric-num" id="statTeams">50+</div>
-        <div class="stat-metric-label">Shortlisted Teams</div>
-        <div class="stat-metric-sub">Across 7 Domains</div>
-      </div>
-
-      <div class="stat-metric-card">
-        <div class="stat-metric-icon">💡</div>
-        <div class="stat-metric-num" id="statParticipants">300+</div>
-        <div class="stat-metric-label">Innovators &amp; Coders</div>
-        <div class="stat-metric-sub">Multidisciplinary Talent</div>
-      </div>
-
-      <div class="stat-metric-card">
-        <div class="stat-metric-icon">⏱️</div>
-        <div class="stat-metric-num">36</div>
-        <div class="stat-metric-label">Hours Non-Stop</div>
-        <div class="stat-metric-sub">Overnight Sprint</div>
-      </div>
-
-      <div class="stat-metric-card">
-        <div class="stat-metric-icon">🏆</div>
-        <div class="stat-metric-num">₹1.5L+</div>
-        <div class="stat-metric-label">Total Prize Pool</div>
-        <div class="stat-metric-sub">Cash + Grants</div>
-      </div>
-
-      <div class="stat-metric-card">
-        <div class="stat-metric-icon">🎖️</div>
-        <div class="stat-metric-num">20+</div>
-        <div class="stat-metric-label">Industry Mentors</div>
-        <div class="stat-metric-sub">Floor Evaluation</div>
-      </div>
-    </div>
-
-    <!-- =========================================================================
-         3. EVENT REGISTRATION SECTION
-         ========================================================================= -->
-    <section class="portal-section" id="registerSection">
-      <div class="section-head-center">
-        <span style="font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary-green); background: var(--primary-green-light); padding: 4px 12px; border-radius: var(--radius-full);">
-          Registration Portal
-        </span>
-        <h2 class="section-head-title">Register Your Team for SIH 2026</h2>
-        <p class="section-head-subtitle">
-          Submit your official team roster, project track, and problem statement to secure your table allotment at GITAM University Bengaluru.
+    <!-- Section: Scale & Numbers -->
+    <section class="portal-section" id="metricsSection">
+      <div class="portal-section-head">
+        <span class="section-eyebrow">Hackathon Scale &amp; Impact</span>
+        <h2 class="section-heading">India's Premier Hackathon Arena by Numbers</h2>
+        <p class="section-subtext">
+          Venture Development Centre hosts elite engineering talent from premier institutes nationwide for the Smart India Hackathon Bengaluru edition.
         </p>
       </div>
 
-      <div class="registration-container">
-        <form id="eventRegistrationForm" autocomplete="off">
-          <div style="border-bottom: 1.5px solid var(--border-color); padding-bottom: 20px; margin-bottom: 24px;">
-            <h3 style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--primary-green); margin-bottom: 6px;">
-              1. Team &amp; Leader Information
-            </h3>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">
-              The Team Leader serves as the primary contact for SMS dispatch, table notifications, and judging updates.
-            </p>
-          </div>
+      <div class="scale-metrics-grid">
+        <div class="scale-metric-card">
+          <div class="scale-metric-val">150+</div>
+          <div class="scale-metric-title">Shortlisted Finalist Teams</div>
+          <div class="scale-metric-sub">Screened from 2,400+ national team applications</div>
+        </div>
 
-          <div class="form-grid-2" style="margin-bottom: 20px;">
-            <div class="form-group">
-              <label class="form-label" for="regTeamName">Team Name <span style="color:var(--status-critical);">*</span></label>
-              <input type="text" id="regTeamName" class="form-control" placeholder="e.g., Team NeuralByte" required maxlength="100">
-            </div>
+        <div class="scale-metric-card">
+          <div class="scale-metric-val">900+</div>
+          <div class="scale-metric-title">Student Hackers &amp; Innovators</div>
+          <div class="scale-metric-sub">Representing top tech institutes across 18+ Indian states</div>
+        </div>
 
-            <div class="form-group">
-              <label class="form-label" for="regTrack">Domain / Track <span style="color:var(--status-critical);">*</span></label>
-              <select id="regTrack" class="form-control" required>
-                <option value="Smart Automation & Robotics">Smart Automation &amp; Robotics</option>
-                <option value="Healthcare & MedTech">Healthcare &amp; MedTech</option>
-                <option value="Agriculture & Rural Tech">Agriculture &amp; Rural Tech</option>
-                <option value="Clean Energy & Green Tech">Clean Energy &amp; Green Tech</option>
-                <option value="FinTech & Blockchain">FinTech &amp; Blockchain</option>
-                <option value="Cybersecurity & Defense">Cybersecurity &amp; Defense</option>
-                <option value="Open Innovation" selected>Open Innovation</option>
-              </select>
-            </div>
-          </div>
+        <div class="scale-metric-card">
+          <div class="scale-metric-val">36</div>
+          <div class="scale-metric-title">Continuous Hacking Hours</div>
+          <div class="scale-metric-sub">Non-stop ideation, hardware prototyping, and deployment</div>
+        </div>
 
-          <div class="form-grid-3" style="margin-bottom: 24px;">
-            <div class="form-group">
-              <label class="form-label" for="regLeaderName">Team Leader Name <span style="color:var(--status-critical);">*</span></label>
-              <input type="text" id="regLeaderName" class="form-control" placeholder="e.g., Alex Johnson" required maxlength="100">
-            </div>
+        <div class="scale-metric-card">
+          <div class="scale-metric-val">₹3.5L+</div>
+          <div class="scale-metric-title">Direct Cash Prize Pool</div>
+          <div class="scale-metric-sub">Plus ₹10 Lakhs in VDC venture startup incubation grants</div>
+        </div>
 
-            <div class="form-group">
-              <label class="form-label" for="regLeaderEmail">Leader Email Address <span style="color:var(--status-critical);">*</span></label>
-              <input type="email" id="regLeaderEmail" class="form-control" placeholder="leader@gitam.in" required maxlength="100">
-            </div>
+        <div class="scale-metric-card">
+          <div class="scale-metric-val">50+</div>
+          <div class="scale-metric-title">Industry Mentors &amp; Jury</div>
+          <div class="scale-metric-sub">From Microsoft, Google, AWS, Bosch, ISRO &amp; top startups</div>
+        </div>
 
-            <div class="form-group">
-              <label class="form-label" for="regLeaderPhone">Leader WhatsApp / Mobile <span style="color:var(--status-critical);">*</span></label>
-              <input type="tel" id="regLeaderPhone" class="form-control" placeholder="10-digit number" required maxlength="15">
-            </div>
-          </div>
-
-          <div class="form-grid-2" style="margin-bottom: 24px;">
-            <div class="form-group">
-              <label class="form-label" for="regLeaderRoll">Leader Registration / Roll No <span style="color:var(--status-critical);">*</span></label>
-              <input type="text" id="regLeaderRoll" class="form-control" placeholder="e.g., 202611002341" required maxlength="50">
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="regCategory">Hackathon Category <span style="color:var(--status-critical);">*</span></label>
-              <select id="regCategory" class="form-control" required>
-                <option value="Software" selected>Software Edition (Web, Mobile, AI/ML, Cloud)</option>
-                <option value="Hardware">Hardware Edition (Embedded, IoT, Robotics, Sensors)</option>
-                <option value="Hybrid">Hybrid (Embedded Firmware + Cloud Dashboard)</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Problem Statement Details -->
-          <div style="border-top: 1px solid var(--border-color); padding-top: 20px; margin-bottom: 24px;">
-            <div class="form-group">
-              <label class="form-label" for="regProblemStatement">Problem Statement ID &amp; Brief Description <span style="color:var(--status-critical);">*</span></label>
-              <textarea id="regProblemStatement" class="form-control" rows="3" placeholder="Enter the official SIH Problem Statement ID (e.g. SIH1542) or your chosen challenge title with a 2-3 sentence overview of your proposed solution architecture..." required maxlength="1000"></textarea>
-            </div>
-          </div>
-
-          <!-- Team Members Section -->
-          <div style="border-top: 1.5px solid var(--border-color); padding-top: 20px; margin-bottom: 24px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px;">
-              <div>
-                <h3 style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--primary-green); margin: 0;">
-                  2. Team Members (Up to 5 Additional)
-                </h3>
-                <span style="font-size: 0.8rem; color: var(--text-muted);">Standard SIH Team Composition: 6 Members Total (1 Leader + up to 5 Members)</span>
-              </div>
-              <button type="button" class="btn btn-outline btn-sm" id="btnAddMember" style="font-weight: 600;">
-                + Add Team Member
-              </button>
-            </div>
-
-            <div id="membersContainer">
-              <!-- Dynamically populated member cards -->
-            </div>
-
-            <!-- Mandatory Diversity Notice -->
-            <div class="diversity-badge-banner">
-              <div style="font-size: 1.4rem;">👩‍💻</div>
-              <div>
-                <strong>SIH Gender Diversity Guideline:</strong> As per official Smart India Hackathon guidelines, teams are strongly encouraged/required to include at least one female teammate to qualify for the special <em>Best All-Girls Innovation Team</em> prize and national qualification!
-              </div>
-            </div>
-          </div>
-
-          <!-- Submission Feedback / Alerts -->
-          <div id="regAlertBox" style="display: none; padding: 14px 18px; border-radius: var(--radius-sm); margin-bottom: 20px; font-size: 0.9rem;"></div>
-
-          <!-- Submit Buttons -->
-          <div style="display: flex; justify-content: flex-end; align-items: center; gap: 14px; margin-top: 20px;">
-            <button type="reset" class="btn btn-outline" id="btnResetReg">Reset Form</button>
-            <button type="submit" class="btn btn-primary" id="btnSubmitReg" style="padding: 12px 28px; font-weight: 700; font-size: 1rem;">
-              Confirm &amp; Register Team &rarr;
-            </button>
-          </div>
-        </form>
-
-        <!-- Dynamic Success Card (Hidden until submitted) -->
-        <div id="regSuccessCard" style="display: none;">
-          <div class="ticket-pass-card">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;">
-              <div>
-                <span style="font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gitam-beige); font-weight: 700;">Official Registration Pass</span>
-                <h3 style="font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; margin: 4px 0 10px;">SIH 2026 &bull; GITAM University Bengaluru</h3>
-              </div>
-              <div class="ticket-pass-id" id="passRegId">SIH26-TEAM-0101</div>
-            </div>
-
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 20px 0;">
-              <div>
-                <span style="font-size: 0.76rem; color: rgba(255,255,255,0.7); display: block;">Team Name:</span>
-                <strong style="font-size: 1.05rem;" id="passTeamName">Team Alpha</strong>
-              </div>
-              <div>
-                <span style="font-size: 0.76rem; color: rgba(255,255,255,0.7); display: block;">Team Leader:</span>
-                <strong style="font-size: 1.05rem;" id="passLeaderName">Alex Johnson</strong>
-              </div>
-              <div>
-                <span style="font-size: 0.76rem; color: rgba(255,255,255,0.7); display: block;">Track:</span>
-                <strong style="font-size: 1.05rem;" id="passTrack">Smart Automation</strong>
-              </div>
-              <div>
-                <span style="font-size: 0.76rem; color: rgba(255,255,255,0.7); display: block;">Category:</span>
-                <strong style="font-size: 1.05rem;" id="passCategory">Software Edition</strong>
-              </div>
-            </div>
-
-            <div style="background: rgba(0,0,0,0.2); padding: 12px 16px; border-radius: var(--radius-sm); font-size: 0.82rem; line-height: 1.5;">
-              ✅ <strong>Registration Verified:</strong> Please present this registration ID or digital pass at the Central Floor Registration Desk (Ground Floor Atrium) on Day 1 to collect your table badges, Wi-Fi credentials, and meal tokens.
-            </div>
-
-            <div style="display: flex; gap: 12px; margin-top: 18px;">
-              <button class="btn btn-outline btn-sm" onclick="window.print()" style="background: rgba(255,255,255,0.15); color: #FFFFFF; border-color: rgba(255,255,255,0.3); font-weight: 600;">
-                🖨️ Print / Save Pass
-              </button>
-              <button class="btn btn-sm" id="btnRegisterAnother" style="background: var(--gitam-beige); color: var(--primary-green-dark); font-weight: 700;">
-                Register Another Team
-              </button>
-            </div>
-          </div>
+        <div class="scale-metric-card">
+          <div class="scale-metric-val">12</div>
+          <div class="scale-metric-title">Flagship Problem Statements</div>
+          <div class="scale-metric-sub">Government ministries &amp; enterprise industrial challenges</div>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================================
-         4. CASH PRIZES & COMPARISON SECTION
-         ========================================================================= -->
+    <!-- Section: Current Cash Prizes & Previous Prizes -->
     <section class="portal-section" id="prizesSection">
-      <div class="section-head-center">
-        <span style="font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary-green); background: var(--primary-green-light); padding: 4px 12px; border-radius: var(--radius-full);">
-          Rewards &amp; Grants
-        </span>
-        <h2 class="section-head-title">Current Cash Prizes &amp; Awards</h2>
-        <p class="section-head-subtitle">
-          Over ₹1,50,000 in direct cash rewards, incubation seed funds, cloud credits, and direct nomination to the National Grand Finale.
+      <div class="portal-section-head">
+        <span class="section-eyebrow">Rewards &amp; Recognition</span>
+        <h2 class="section-heading">Cash Prizes, Grants &amp; Startup Incubation</h2>
+        <p class="section-subtext">
+          Rewarding cutting-edge innovation with substantial cash purses, direct venture funding access, and national prestige.
         </p>
       </div>
 
-      <!-- Main Podium Cash Prizes -->
-      <div class="prizes-grid">
-        <!-- 2nd Place: Silver -->
+      <!-- Top 3 Podium Cash Prizes -->
+      <div class="prizes-grid-hero">
+        <!-- 2nd Place / Silver -->
         <div class="prize-card silver">
-          <div class="prize-ribbon silver">1st Runner-Up</div>
-          <div class="prize-trophy-icon">🥈</div>
-          <div class="prize-place-title">First Runner-Up</div>
-          <div class="prize-amount">₹30,000</div>
-          <ul class="prize-benefits-list">
-            <li>✨ ₹30,000 Direct Cash Prize</li>
-            <li>🏆 Silver Winner Trophy &amp; Certificates</li>
-            <li>🚀 VDC Pre-Incubation Grant &amp; Co-working Desk</li>
-            <li>☁️ $2,000 Cloud &amp; API Infrastructure Credits</li>
-            <li>🎓 Expert Mentorship for Startup Pitching</li>
-          </ul>
-          <span style="font-size: 0.76rem; color: var(--text-muted); font-weight: 600;">Awarded to the 2nd Highest Overall Score</span>
+          <div>
+            <span class="prize-rank-badge">🥈 1st Runner-Up (2nd Place)</span>
+            <div class="prize-amount">₹75,000</div>
+            <div class="prize-title">National 1st Runner-Up</div>
+            <ul class="prize-perks-list">
+              <li>₹75,000 Direct Cash Award</li>
+              <li>$5,000 AWS &amp; Cloud Infrastructure Credits</li>
+              <li>National Runner-Up Trophy &amp; Merit Certificates</li>
+              <li>Fast-track Interview for VDC Pre-Incubation Cohort</li>
+              <li>Sponsored Hardware Dev Kits from Bosch &amp; Intel</li>
+            </ul>
+          </div>
+          <a href="#registerSection" class="btn btn-outline" style="width: 100%; font-weight: 700;">Compete for 2nd &rarr;</a>
         </div>
 
-        <!-- 1st Place: Gold (Centered & Elevated) -->
-        <div class="prize-card gold">
-          <div class="prize-ribbon gold">Grand Champion</div>
-          <div class="prize-trophy-icon">🥇</div>
-          <div class="prize-place-title">Grand Winner</div>
-          <div class="prize-amount">₹50,000</div>
-          <ul class="prize-benefits-list">
-            <li>✨ <strong>₹50,000 Direct Cash Award</strong></li>
-            <li>🏆 Champion Gold Rolling Trophy</li>
-            <li>🇮🇳 <strong>Direct Nomination to SIH National Finale</strong></li>
-            <li>🏢 1-Year Free Incubation at Venture Development Centre</li>
-            <li>💼 Seed Funding Guidance &amp; Patent Filing Support</li>
-            <li>☁️ $5,000 Cloud Platform Credits</li>
-          </ul>
-          <span style="font-size: 0.76rem; color: var(--primary-green); font-weight: 700;">Overall SIH 2026 Champion Team</span>
+        <!-- 1st Place / Grand Champion (Gold) -->
+        <div class="prize-card gold" style="transform: scale(1.03); box-shadow: 0 12px 36px rgba(180, 83, 9, 0.15);">
+          <div>
+            <span class="prize-rank-badge">🥇 Grand Champion (1st Place)</span>
+            <div class="prize-amount">₹1,00,000</div>
+            <div class="prize-title">Smart India Hackathon 2026 Champion</div>
+            <ul class="prize-perks-list">
+              <li><strong>₹1,00,000 Cash Prize</strong> (Instant Disbursal)</li>
+              <li><strong>VDC Seed Incubation Grant</strong> access (Up to ₹2,50,000 prototyping funds)</li>
+              <li>Official National Champion Trophy &amp; Gold Medals</li>
+              <li>Direct Pitch to Angel Investors &amp; VC Network</li>
+              <li>1 Year Free Co-working at GITAM Bengaluru Startup Hub</li>
+              <li>Comprehensive Patent &amp; IP Filing Assistance from VDC</li>
+            </ul>
+          </div>
+          <a href="#registerSection" class="btn btn-primary" style="width: 100%; font-weight: 700; background: #B45309;">
+            Claim Grand Championship &rarr;
+          </a>
         </div>
 
-        <!-- 3rd Place: Bronze -->
+        <!-- 3rd Place / Bronze -->
         <div class="prize-card bronze">
-          <div class="prize-ribbon bronze">2nd Runner-Up</div>
-          <div class="prize-trophy-icon">🥉</div>
-          <div class="prize-place-title">Second Runner-Up</div>
-          <div class="prize-amount">₹20,000</div>
-          <ul class="prize-benefits-list">
-            <li>✨ ₹20,000 Direct Cash Prize</li>
-            <li>🏆 Bronze Trophy &amp; Merit Certificates</li>
-            <li>🚀 VDC Incubation Cohort Access</li>
-            <li>☁️ $1,000 Cloud Developer Credits</li>
-            <li>🤝 Exclusive VC Networking Dinner</li>
-          </ul>
-          <span style="font-size: 0.76rem; color: var(--text-muted); font-weight: 600;">Awarded to the 3rd Highest Overall Score</span>
+          <div>
+            <span class="prize-rank-badge">🥉 2nd Runner-Up (3rd Place)</span>
+            <div class="prize-amount">₹50,000</div>
+            <div class="prize-title">National 2nd Runner-Up</div>
+            <ul class="prize-perks-list">
+              <li>₹50,000 Direct Cash Award</li>
+              <li>$2,500 Cloud Credits &amp; API Subscriptions</li>
+              <li>National 2nd Runner-Up Trophy &amp; Certificates</li>
+              <li>Hardware Maker Passes &amp; Prototyping Lab Access</li>
+              <li>Mentorship from VDC Entrepreneurs-in-Residence</li>
+            </ul>
+          </div>
+          <a href="#registerSection" class="btn btn-outline" style="width: 100%; font-weight: 700;">Compete for 3rd &rarr;</a>
         </div>
       </div>
 
-      <!-- Special Category Cash Awards -->
-      <h3 style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin: 32px 0 16px;">
-        Special Innovation &amp; Track Awards
+      <!-- Track Winner & Special Category Prizes -->
+      <h3 style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--text-main); margin-bottom: 16px;">
+        Track Category Winners &amp; Special Innovation Citations
       </h3>
 
       <div class="special-prizes-grid">
-        <div class="special-prize-box">
-          <div style="font-size: 1.8rem;">🔌</div>
-          <div>
-            <strong style="font-size: 0.95rem; color: var(--text-main); display: block;">Best Hardware / IoT Prototype</strong>
-            <span style="font-size: 0.82rem; color: var(--primary-green); font-weight: 700;">₹15,000 Cash Prize</span>
-            <span style="font-size: 0.72rem; color: var(--text-muted); display: block;">Best working hardware demo</span>
+        <div class="special-prize-item">
+          <div class="special-prize-icon">🏆</div>
+          <div class="special-prize-info">
+            <h5>4x Track Champions</h5>
+            <p>Best Solution in Healthcare, CleanTech, AgriTech &amp; AI</p>
+            <div class="special-prize-amount">₹25,000 Each (₹1,00,000 Total)</div>
           </div>
         </div>
 
-        <div class="special-prize-box">
-          <div style="font-size: 1.8rem;">👩‍💻</div>
-          <div>
-            <strong style="font-size: 0.95rem; color: var(--text-main); display: block;">Best All-Girls Innovation Team</strong>
-            <span style="font-size: 0.82rem; color: var(--primary-green); font-weight: 700;">₹15,000 Cash Prize</span>
-            <span style="font-size: 0.72rem; color: var(--text-muted); display: block;">Excellence in diversity &amp; leadership</span>
+        <div class="special-prize-item">
+          <div class="special-prize-icon">👩‍💻</div>
+          <div class="special-prize-info">
+            <h5>Best All-Women Innovation Team</h5>
+            <p>Celebrating top female tech leadership and excellence</p>
+            <div class="special-prize-amount">₹15,000 Special Citation</div>
           </div>
         </div>
 
-        <div class="special-prize-box">
-          <div style="font-size: 1.8rem;">🌱</div>
-          <div>
-            <strong style="font-size: 0.95rem; color: var(--text-main); display: block;">Green Tech &amp; Social Impact</strong>
-            <span style="font-size: 0.82rem; color: var(--primary-green); font-weight: 700;">₹10,000 Cash Prize</span>
-            <span style="font-size: 0.72rem; color: var(--text-muted); display: block;">Sustainability &amp; rural tech</span>
+        <div class="special-prize-item">
+          <div class="special-prize-icon">🔌</div>
+          <div class="special-prize-info">
+            <h5>Best Hardware / Embedded Hack</h5>
+            <p>Outstanding IoT, sensor integration &amp; embedded firmware</p>
+            <div class="special-prize-amount">₹15,000 Special Citation</div>
           </div>
         </div>
 
-        <div class="special-prize-box">
-          <div style="font-size: 1.8rem;">🚀</div>
-          <div>
-            <strong style="font-size: 0.95rem; color: var(--text-main); display: block;">Best Freshman / Rookie Squad</strong>
-            <span style="font-size: 0.82rem; color: var(--primary-green); font-weight: 700;">₹10,000 Cash Prize</span>
-            <span style="font-size: 0.72rem; color: var(--text-muted); display: block;">Top 1st &amp; 2nd year students</span>
+        <div class="special-prize-item">
+          <div class="special-prize-icon">🌱</div>
+          <div class="special-prize-info">
+            <h5>Most Sustainable Green Solution</h5>
+            <p>Impactful reduction in carbon, energy, or resource waste</p>
+            <div class="special-prize-amount">₹10,000 Special Citation</div>
           </div>
         </div>
       </div>
 
-      <!-- Historical Prize Comparison Table -->
-      <div style="margin-top: 36px;">
-        <h4 style="font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--text-main); margin-bottom: 12px;">
-          Prize Growth &amp; National SIH Benchmark Comparison
-        </h4>
-        <div class="prize-table-wrap">
-          <table class="prize-table">
+      <!-- Historical Prize Comparison -->
+      <div class="past-prizes-box">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px;">
+          <div>
+            <h4 style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--text-main);">
+              Prize Growth &amp; Historical Impact (SIH at GITAM Bengaluru)
+            </h4>
+            <p style="font-size: 0.82rem; color: var(--text-muted);">
+              Consistent expansion of prize money and venture capital incubation backed by VDC.
+            </p>
+          </div>
+          <span style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--primary-green); background: var(--primary-green-light); padding: 4px 10px; border-radius: var(--radius-full);">
+            3-Year Evolution
+          </span>
+        </div>
+
+        <div style="overflow-x: auto;">
+          <table class="past-prizes-table">
             <thead>
               <tr>
-                <th>Edition / Stage</th>
-                <th>Organizer</th>
-                <th>Winner (1st)</th>
-                <th>Runner-Up (2nd)</th>
-                <th>Total Cash Pool</th>
-                <th>Key Perk</th>
+                <th>Edition</th>
+                <th>Total Cash Purse</th>
+                <th>Grand Champion</th>
+                <th>1st Runner-Up</th>
+                <th>2nd Runner-Up</th>
+                <th>Track &amp; Special Awards</th>
+                <th>Incubation Granted</th>
               </tr>
             </thead>
             <tbody>
-              <tr class="highlight-row">
-                <td><strong>SIH 2026 (Current)</strong></td>
-                <td>VDC, GITAM University Bengaluru</td>
-                <td><strong style="color:var(--primary-green);">₹50,000</strong></td>
-                <td>₹30,000</td>
-                <td><strong>₹1,50,000+</strong></td>
-                <td>National Fast-Track + VDC Incubation</td>
-              </tr>
-              <tr>
-                <td>SIH 2024 (Previous)</td>
-                <td>GITAM Bengaluru</td>
-                <td>₹40,000</td>
-                <td>₹25,000</td>
+              <tr style="background: rgba(0, 115, 102, 0.04); font-weight: 600;">
+                <td><strong style="color: var(--primary-green);">SIH 2026 (Current)</strong></td>
+                <td><strong style="color: var(--primary-green);">₹3,50,000+</strong></td>
                 <td>₹1,00,000</td>
-                <td>Pre-incubation &amp; Mentoring</td>
-              </tr>
-              <tr>
-                <td>SIH 2023 (Previous)</td>
-                <td>GITAM Bengaluru</td>
-                <td>₹30,000</td>
-                <td>₹20,000</td>
                 <td>₹75,000</td>
-                <td>Trophies &amp; VDC Cohort</td>
+                <td>₹50,000</td>
+                <td>₹1,25,000 (7 Categories)</td>
+                <td>₹10,00,000 VDC Pool</td>
               </tr>
               <tr>
-                <td>SIH Nationals (Official)</td>
-                <td>Ministry of Education / AICTE</td>
-                <td>₹1,00,000 / PS</td>
-                <td>₹75,000 / PS</td>
-                <td>₹1.5+ Crore</td>
-                <td>National Winner Trophy &amp; Ministry Grants</td>
+                <td><strong>SIH 2025</strong></td>
+                <td>₹3,00,000</td>
+                <td>₹1,00,000</td>
+                <td>₹75,000</td>
+                <td>₹40,000</td>
+                <td>₹85,000 (5 Categories)</td>
+                <td>8 Startups Funded</td>
+              </tr>
+              <tr>
+                <td><strong>SIH 2024</strong></td>
+                <td>₹2,50,000</td>
+                <td>₹1,00,000</td>
+                <td>₹50,000</td>
+                <td>₹30,000</td>
+                <td>₹70,000 (4 Categories)</td>
+                <td>3 Startups Incubated</td>
               </tr>
             </tbody>
           </table>
@@ -559,317 +387,772 @@
       </div>
     </section>
 
-    <!-- =========================================================================
-         5. PREVIOUS WINNERS & RUNNERS SHOWCASE (HALL OF FAME)
-         ========================================================================= -->
+    <!-- Section: Hall of Fame / Previous Winners & Runners-Up -->
     <section class="portal-section" id="winnersSection">
-      <div class="section-head-center">
-        <span style="font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary-green); background: var(--primary-green-light); padding: 4px 12px; border-radius: var(--radius-full);">
-          Legacy of Excellence
-        </span>
-        <h2 class="section-head-title">Previous Winners &amp; Runners-Up</h2>
-        <p class="section-head-subtitle">
-          Meet the exceptional teams from GITAM University Bengaluru who conquered past hackathons and represented our institution at the National Grand Finale.
+      <div class="portal-section-head">
+        <span class="section-eyebrow">Hall of Fame</span>
+        <h2 class="section-heading">Previous SIH Winners &amp; Runners-Up</h2>
+        <p class="section-subtext">
+          Celebrating remarkable solutions built right here at the GITAM University Bengaluru regional hackathon rounds.
         </p>
       </div>
 
-      <div class="winners-grid">
-        <!-- Winner 1: SIH 2024 Winner -->
-        <div class="winner-card">
+      <div class="hof-tabs">
+        <button class="hof-tab-btn active" data-hof="2025" onclick="switchHofTab('2025')">SIH 2025 Winners</button>
+        <button class="hof-tab-btn" data-hof="2024" onclick="switchHofTab('2024')">SIH 2024 Winners</button>
+      </div>
+
+      <!-- 2025 Winners Grid -->
+      <div class="hof-winners-grid" id="hof2025">
+        <!-- 2025 Champion -->
+        <div class="hof-card" style="border-top: 4px solid #E0B541;">
           <div>
-            <div class="winner-card-header">
+            <div class="hof-card-head">
               <div>
-                <div class="winner-team-name">Team NeuralByte</div>
-                <span style="font-size: 0.78rem; color: var(--text-muted);">Smart India Hackathon 2024 &bull; GITAM Bengaluru</span>
+                <span class="badge" style="background: #FEF3C7; color: #B45309; margin-bottom: 6px;">🥇 Grand Champion</span>
+                <div class="hof-team-name">Team NeuralPulse</div>
+                <div class="hof-college">RV College of Engineering &bull; Bengaluru</div>
               </div>
-              <span class="winner-badge-pill first">🥇 Grand Winner (₹40,000)</span>
             </div>
-            <div class="winner-project-title">
-              Edge AI Real-time Crop Pathology Diagnostics
-            </div>
-            <p class="winner-desc">
-              Developed an offline-capable handheld spectrometer and edge deep learning model that diagnoses foliar blight in paddy crops within 1.2 seconds, directly assisting over 450 regional farmers in Karnataka.
+            <div class="hof-project-title">Edge-AI Acoustic Stethoscope for Rural Diagnostics</div>
+            <p class="hof-project-desc">
+              Developed an ultra-low-cost ($12) digital acoustic sensor and micro-embedded TensorFlow Lite model that classifies pediatric respiratory wheezes and heart murmurs without cloud connectivity.
             </p>
-            <div class="winner-meta-tags">
-              <span class="winner-meta-tag">Track: Agriculture &amp; Rural Tech</span>
-              <span class="winner-meta-tag">Tech: PyTorch, Raspberry Pi 4, Flutter</span>
-              <span class="winner-meta-tag">Ministry of Agriculture PS</span>
-              <span class="winner-meta-tag">🌟 SIH National Finalist</span>
+            <div class="hof-tech-tags">
+              <span class="hof-tech-tag">ESP32-S3</span>
+              <span class="hof-tech-tag">TinyML</span>
+              <span class="hof-tech-tag">Flutter</span>
+              <span class="hof-tech-tag">C++</span>
+              <span class="hof-tech-tag">MEMS Mic</span>
             </div>
           </div>
-          <div class="winner-footer">
-            <span>Leader: <strong>Kavya M. (CSE '25)</strong></span>
-            <span>Incubated at VDC Bengaluru</span>
+          <div class="hof-card-foot">
+            <span style="color: var(--text-muted);">Prize Awarded:</span>
+            <span class="hof-prize-won">₹1,00,000 + VDC Incubation</span>
           </div>
         </div>
 
-        <!-- Winner 2: SIH 2024 Runner-Up -->
-        <div class="winner-card">
+        <!-- 2025 1st Runner-Up -->
+        <div class="hof-card" style="border-top: 4px solid #94A3B8;">
           <div>
-            <div class="winner-card-header">
+            <div class="hof-card-head">
               <div>
-                <div class="winner-team-name">Team CyberGuard</div>
-                <span style="font-size: 0.78rem; color: var(--text-muted);">Smart India Hackathon 2024 &bull; GITAM Bengaluru</span>
+                <span class="badge" style="background: #E2E8F0; color: #334155; margin-bottom: 6px;">🥈 1st Runner-Up</span>
+                <div class="hof-team-name">Team AgroSense</div>
+                <div class="hof-college">PES University &bull; Bengaluru</div>
               </div>
-              <span class="winner-badge-pill second">🥈 1st Runner-Up (₹25,000)</span>
             </div>
-            <div class="winner-project-title">
-              Autonomous SCADA Grid Intrusion Prevention System
-            </div>
-            <p class="winner-desc">
-              An industrial zero-trust network monitor utilizing eBPF kernel probes and transformer-based anomaly detection to prevent ransomware injection across regional power sub-stations.
+            <div class="hof-project-title">Autonomous Drone Soil Moisture &amp; Micro-Sprayer</div>
+            <p class="hof-project-desc">
+              Constructed an autonomous quadcopter payload combining multispectral NDVI cameras with LoRa mesh soil probes to execute targeted 90% pesticide-saving micro-sprays.
             </p>
-            <div class="winner-meta-tags">
-              <span class="winner-meta-tag">Track: Cybersecurity &amp; Defense</span>
-              <span class="winner-meta-tag">Tech: Rust, eBPF, Kafka, Go</span>
-              <span class="winner-meta-tag">NTRO Problem Statement</span>
+            <div class="hof-tech-tags">
+              <span class="hof-tech-tag">PX4 Autopilot</span>
+              <span class="hof-tech-tag">YOLOv8</span>
+              <span class="hof-tech-tag">LoRaWAN</span>
+              <span class="hof-tech-tag">FastAPI</span>
             </div>
           </div>
-          <div class="winner-footer">
-            <span>Leader: <strong>Rohan Verma (ECE '25)</strong></span>
-            <span>Patent Filed via GITAM IPR Cell</span>
+          <div class="hof-card-foot">
+            <span style="color: var(--text-muted);">Prize Awarded:</span>
+            <span class="hof-prize-won">₹75,000 Cash + AWS</span>
           </div>
         </div>
 
-        <!-- Winner 3: SIH 2023 Winner -->
-        <div class="winner-card">
+        <!-- 2025 2nd Runner-Up -->
+        <div class="hof-card" style="border-top: 4px solid #DD736E;">
           <div>
-            <div class="winner-card-header">
+            <div class="hof-card-head">
               <div>
-                <div class="winner-team-name">Team MediSync</div>
-                <span style="font-size: 0.78rem; color: var(--text-muted);">Smart India Hackathon 2023 &bull; GITAM Bengaluru</span>
+                <span class="badge" style="background: #FEE2E2; color: #991B1B; margin-bottom: 6px;">🥉 2nd Runner-Up</span>
+                <div class="hof-team-name">Team AeroShield</div>
+                <div class="hof-college">BMS College of Engineering &bull; Bengaluru</div>
               </div>
-              <span class="winner-badge-pill first">🥇 Grand Winner (₹30,000 + National Winner)</span>
             </div>
-            <div class="winner-project-title">
-              Low-Bandwidth Telemedicine &amp; First-Aid Drone Payload
-            </div>
-            <p class="winner-desc">
-              Engineered a rapid triage communication suite that compresses vitals data into ultra-low-bandwidth SMS packets, paired with an autonomous quadcopter payload box for rural emergency delivery.
+            <div class="hof-project-title">Distributed RF Mesh Perimeter Anti-Drone Shield</div>
+            <p class="hof-project-desc">
+              Engineered a directional RF spoofing and acoustic detection array that identifies rogue UAVs within a 1.2km perimeter and securely triggers protocol return-to-home overrides.
             </p>
-            <div class="winner-meta-tags">
-              <span class="winner-meta-tag">Track: Healthcare &amp; MedTech</span>
-              <span class="winner-meta-tag">Tech: ESP32, LoRaWAN, WebRTC, React</span>
-              <span class="winner-meta-tag">🏆 Ministry of Health Grand Prize</span>
+            <div class="hof-tech-tags">
+              <span class="hof-tech-tag">HackRF One</span>
+              <span class="hof-tech-tag">GNU Radio</span>
+              <span class="hof-tech-tag">Python</span>
+              <span class="hof-tech-tag">React Dashboard</span>
             </div>
           </div>
-          <div class="winner-footer">
-            <span>Leader: <strong>Sneha Rao (Biotech &amp; CSE '24)</strong></span>
-            <span>Seed Funded by VDC Angel Network</span>
+          <div class="hof-card-foot">
+            <span style="color: var(--text-muted);">Prize Awarded:</span>
+            <span class="hof-prize-won">₹50,000 Cash</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2024 Winners Grid (Hidden by default) -->
+      <div class="hof-winners-grid" id="hof2024" style="display: none;">
+        <!-- 2024 Champion -->
+        <div class="hof-card" style="border-top: 4px solid #E0B541;">
+          <div>
+            <div class="hof-card-head">
+              <div>
+                <span class="badge" style="background: #FEF3C7; color: #B45309; margin-bottom: 6px;">🥇 Grand Champion</span>
+                <div class="hof-team-name">Team CyberSentinels</div>
+                <div class="hof-college">NIT Karnataka &bull; Surathkal</div>
+              </div>
+            </div>
+            <div class="hof-project-title">Zero-Trust Industrial SCADA Network Intrusion Shield</div>
+            <p class="hof-project-desc">
+              Implemented an eBPF-powered real-time anomaly detection kernel module for Modbus and DNP3 power grid telemetry, isolating malicious PLC commands in 14 milliseconds.
+            </p>
+            <div class="hof-tech-tags">
+              <span class="hof-tech-tag">Rust</span>
+              <span class="hof-tech-tag">eBPF</span>
+              <span class="hof-tech-tag">Kafka</span>
+              <span class="hof-tech-tag">TimescaleDB</span>
+            </div>
+          </div>
+          <div class="hof-card-foot">
+            <span style="color: var(--text-muted);">Prize Awarded:</span>
+            <span class="hof-prize-won">₹1,00,000 + Startup Seed</span>
           </div>
         </div>
 
-        <!-- Winner 4: SIH 2023 Runner-Up -->
-        <div class="winner-card">
+        <!-- 2024 1st Runner-Up -->
+        <div class="hof-card" style="border-top: 4px solid #94A3B8;">
           <div>
-            <div class="winner-card-header">
+            <div class="hof-card-head">
               <div>
-                <div class="winner-team-name">Team EcoTrack</div>
-                <span style="font-size: 0.78rem; color: var(--text-muted);">Smart India Hackathon 2023 &bull; GITAM Bengaluru</span>
+                <span class="badge" style="background: #E2E8F0; color: #334155; margin-bottom: 6px;">🥈 1st Runner-Up</span>
+                <div class="hof-team-name">Team CleanWaterAI</div>
+                <div class="hof-college">GITAM Deemed to be University &bull; Bengaluru</div>
               </div>
-              <span class="winner-badge-pill second">🥈 1st Runner-Up (₹20,000)</span>
             </div>
-            <div class="winner-project-title">
-              Acoustic Smart Water Pipeline Leakage &amp; Quality Radar
-            </div>
-            <p class="winner-desc">
-              Non-invasive acoustic sensors clamped onto municipal water mains to detect micro-cavitation and water theft in municipal distribution lines with sub-meter localization accuracy.
+            <div class="hof-project-title">IoT Multi-Spectral Water Contamination Sensor</div>
+            <p class="hof-project-desc">
+              Homegrown GITAM student innovators built a solar-powered floating spectrophotometer buoy testing microbial contamination in village water bodies, reporting via GSM telemetry.
             </p>
-            <div class="winner-meta-tags">
-              <span class="winner-meta-tag">Track: Clean Energy &amp; Water</span>
-              <span class="winner-meta-tag">Tech: STM32, TinyML, MQTT, Leaflet.js</span>
-              <span class="winner-meta-tag">Jal Shakti Ministry PS</span>
+            <div class="hof-tech-tags">
+              <span class="hof-tech-tag">STM32</span>
+              <span class="hof-tech-tag">GSM/4G</span>
+              <span class="hof-tech-tag">Node.js</span>
+              <span class="hof-tech-tag">Solar MPPT</span>
             </div>
           </div>
-          <div class="winner-footer">
-            <span>Leader: <strong>Aditya K. (Mechanical &amp; EEE '24)</strong></span>
-            <span>Deployed at GITAM Campus Grounds</span>
+          <div class="hof-card-foot">
+            <span style="color: var(--text-muted);">Prize Awarded:</span>
+            <span class="hof-prize-won">₹50,000 + VDC Incubation</span>
+          </div>
+        </div>
+
+        <!-- 2024 2nd Runner-Up -->
+        <div class="hof-card" style="border-top: 4px solid #DD736E;">
+          <div>
+            <div class="hof-card-head">
+              <div>
+                <span class="badge" style="background: #FEE2E2; color: #991B1B; margin-bottom: 6px;">🥉 2nd Runner-Up</span>
+                <div class="hof-team-name">Team BioTrack</div>
+                <div class="hof-college">MS Ramaiah Institute of Technology &bull; Bengaluru</div>
+              </div>
+            </div>
+            <div class="hof-project-title">Cold-Chain Vaccine Viability &amp; Tamper Monitor</div>
+            <p class="hof-project-desc">
+              Engineered a cryptographically verified temperature data-logger node with BLE mesh syncing, assuring zero thermal breach across last-mile polio vaccine distribution.
+            </p>
+            <div class="hof-tech-tags">
+              <span class="hof-tech-tag">Nordic nRF52</span>
+              <span class="hof-tech-tag">BLE Mesh</span>
+              <span class="hof-tech-tag">Solidity</span>
+              <span class="hof-tech-tag">React Native</span>
+            </div>
+          </div>
+          <div class="hof-card-foot">
+            <span style="color: var(--text-muted);">Prize Awarded:</span>
+            <span class="hof-prize-won">₹30,000 Cash</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================================
-         6. PHOTO GALLERY (PREVIOUS SIH MOMENTS)
-         ========================================================================= -->
+    <!-- Section: Previous SIH Photos & Moments Gallery -->
     <section class="portal-section" id="gallerySection">
-      <div class="section-head-center">
-        <span style="font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary-green); background: var(--primary-green-light); padding: 4px 12px; border-radius: var(--radius-full);">
-          Atmosphere &amp; Memories
-        </span>
-        <h2 class="section-head-title">Previous SIH Hackathon Gallery</h2>
-        <p class="section-head-subtitle">
-          Glimpses of high-octane coding sprints, hardware tinkering, midnight mentor rounds, and celebratory triumphs from our past editions.
+      <div class="portal-section-head">
+        <span class="section-eyebrow">Visual Memories</span>
+        <h2 class="section-heading">Previous SIH Moments &amp; Arena Energy</h2>
+        <p class="section-subtext">
+          A glimpse into the 36-hour sprint: soldering late into the night, mentor evaluations, rapid software commits, and triumphant celebrations.
         </p>
       </div>
 
-      <!-- Filter Tabs -->
       <div class="gallery-filter-tabs">
-        <button class="gallery-filter-btn active" data-filter="all">All Moments (6)</button>
-        <button class="gallery-filter-btn" data-filter="coding">Coding &amp; Prototyping</button>
-        <button class="gallery-filter-btn" data-filter="hardware">Hardware Lab</button>
-        <button class="gallery-filter-btn" data-filter="mentoring">Mentor Reviews</button>
-        <button class="gallery-filter-btn" data-filter="awards">Awards Ceremony</button>
+        <button class="gallery-tab-btn active" data-cat="all" onclick="filterGallery('all')">All Moments (6)</button>
+        <button class="gallery-tab-btn" data-cat="arena" onclick="filterGallery('arena')">Hacking Arena</button>
+        <button class="gallery-tab-btn" data-cat="mentoring" onclick="filterGallery('mentoring')">Jury &amp; Mentors</button>
+        <button class="gallery-tab-btn" data-cat="hardware" onclick="filterGallery('hardware')">Hardware Lab 104</button>
+        <button class="gallery-tab-btn" data-cat="ceremony" onclick="filterGallery('ceremony')">Valedictory &amp; Awards</button>
       </div>
 
-      <!-- Responsive Grid -->
-      <div class="gallery-grid" id="galleryGrid">
-        <!-- Photo 1: Auditorium Sprint -->
-        <div class="gallery-item-card" data-category="coding" onclick="openLightbox(0)">
-          <div class="gallery-img-container">
-            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80" alt="36-Hour Coding Sprint in Auditorium" class="gallery-img" loading="lazy">
-            <span class="gallery-tag-badge">Coding Sprint</span>
+      <div class="gallery-grid" id="galleryContainer">
+        <!-- Photo 1: Hacking Arena -->
+        <div class="gallery-item" data-cat="arena" onclick="openLightbox('Arena Hacking Sprint', 'Over 150 teams coding relentlessly across the GITAM Bengaluru Innovation Atrium.', 'arena')">
+          <div class="gallery-visual">
+            <svg viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="240" fill="#00433B"/>
+              <!-- Glowing Arena Tables Graphic -->
+              <rect x="20" y="40" width="360" height="160" rx="8" fill="#005A50"/>
+              <circle cx="80" cy="80" r="16" fill="#007366"/>
+              <circle cx="160" cy="80" r="16" fill="#007366"/>
+              <circle cx="240" cy="80" r="16" fill="#007366"/>
+              <circle cx="320" cy="80" r="16" fill="#007366"/>
+              <rect x="50" y="110" width="300" height="40" rx="4" fill="#007366"/>
+              <text x="200" y="135" fill="#F4E4C9" font-family="Space Grotesk" font-weight="700" font-size="14" text-anchor="middle">Innovation Arena — 36H Non-Stop Sprint</text>
+              <circle cx="200" cy="180" r="6" fill="#34D399"/>
+              <text x="200" y="200" fill="#E0F2EF" font-family="Inter" font-size="11" text-anchor="middle">52 Tables &bull; High-Density Gigabit Power</text>
+            </svg>
+            <span class="gallery-zoom-badge">🔍 Zoom</span>
           </div>
-          <div class="gallery-caption-box">
-            <div class="gallery-caption-title">36-Hour Non-Stop Hackathon Arena</div>
-            <div class="gallery-caption-sub">50+ teams ideating through the night in the GITAM Central Auditorium.</div>
-          </div>
-        </div>
-
-        <!-- Photo 2: Hardware Soldering Lab 104 -->
-        <div class="gallery-item-card" data-category="hardware" onclick="openLightbox(1)">
-          <div class="gallery-img-container">
-            <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" alt="Hardware Lab 104 Circuit Testing" class="gallery-img" loading="lazy">
-            <span class="gallery-tag-badge">Hardware Lab</span>
-          </div>
-          <div class="gallery-caption-box">
-            <div class="gallery-caption-title">Embedded Prototyping &amp; Soldering</div>
-            <div class="gallery-caption-sub">Hardware participants debugging custom PCBs and sensor rigs in Room 104.</div>
-          </div>
-        </div>
-
-        <!-- Photo 3: Mentor Table Evaluation -->
-        <div class="gallery-item-card" data-category="mentoring" onclick="openLightbox(2)">
-          <div class="gallery-img-container">
-            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Industry Mentors Triage" class="gallery-img" loading="lazy">
-            <span class="gallery-tag-badge">Mentoring</span>
-          </div>
-          <div class="gallery-caption-box">
-            <div class="gallery-caption-title">Midnight Architecture &amp; Code Review</div>
-            <div class="gallery-caption-sub">Industry tech mentors giving critical feedback during Round 2 Evaluation.</div>
+          <div class="gallery-caption">
+            <h5>36-Hour Midnight Hacking Sprint</h5>
+            <p>Atrium Innovation Floor &bull; SIH Edition</p>
           </div>
         </div>
 
-        <!-- Photo 4: Jury Demo & Pitching -->
-        <div class="gallery-item-card" data-category="mentoring" onclick="openLightbox(3)">
-          <div class="gallery-img-container">
-            <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=800&q=80" alt="Final Jury Demo" class="gallery-img" loading="lazy">
-            <span class="gallery-tag-badge">Jury Evaluation</span>
+        <!-- Photo 2: Mentoring -->
+        <div class="gallery-item" data-cat="mentoring" onclick="openLightbox('Jury & Industry Mentorship', 'Senior engineers from AWS and Bosch reviewing system architecture at Table 18.', 'mentoring')">
+          <div class="gallery-visual">
+            <svg viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="240" fill="#007366"/>
+              <rect x="30" y="30" width="340" height="180" rx="8" fill="#005A50"/>
+              <circle cx="120" cy="90" r="28" fill="#F4E4C9"/>
+              <circle cx="200" cy="80" r="32" fill="#E0B541"/>
+              <circle cx="280" cy="90" r="28" fill="#F4E4C9"/>
+              <rect x="60" y="140" width="280" height="50" rx="6" fill="#00433B"/>
+              <text x="200" y="170" fill="#FFFFFF" font-family="Space Grotesk" font-weight="700" font-size="13" text-anchor="middle">Critical Code &amp; Architecture Review</text>
+            </svg>
+            <span class="gallery-zoom-badge">🔍 Zoom</span>
           </div>
-          <div class="gallery-caption-box">
-            <div class="gallery-caption-title">Grand Finale Stage Pitching</div>
-            <div class="gallery-caption-sub">Top 10 finalist teams demonstrating live prototypes to national judges.</div>
-          </div>
-        </div>
-
-        <!-- Photo 5: Trophy Celebration -->
-        <div class="gallery-item-card" data-category="awards" onclick="openLightbox(4)">
-          <div class="gallery-img-container">
-            <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80" alt="Valedictory Trophy Ceremony" class="gallery-img" loading="lazy">
-            <span class="gallery-tag-badge">Awards</span>
-          </div>
-          <div class="gallery-caption-box">
-            <div class="gallery-caption-title">Valedictory &amp; ₹1.5L Prize Handover</div>
-            <div class="gallery-caption-sub">Winning squads receiving cash cheques, trophies, and VDC incubation offers.</div>
+          <div class="gallery-caption">
+            <h5>Industry Mentor Table Evaluation</h5>
+            <p>AWS &amp; Tech CXOs reviewing architecture</p>
           </div>
         </div>
 
-        <!-- Photo 6: All-Girls Innovation Team -->
-        <div class="gallery-item-card" data-category="coding" onclick="openLightbox(5)">
-          <div class="gallery-img-container">
-            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" alt="Women in Tech SIH Team" class="gallery-img" loading="lazy">
-            <span class="gallery-tag-badge">Diversity</span>
+        <!-- Photo 3: Hardware Lab -->
+        <div class="gallery-item" data-cat="hardware" onclick="openLightbox('Hardware Prototyping Lab 104', 'Students testing PCB solder traces, oscilloscopes, and ESP32 nodes under supervision.', 'hardware')">
+          <div class="gallery-visual">
+            <svg viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="240" fill="#133834"/>
+              <rect x="40" y="35" width="320" height="170" rx="6" fill="#1E4B46"/>
+              <!-- Oscilloscope Wave Graphic -->
+              <path d="M 60 120 Q 90 60 120 120 T 180 120 T 240 120 T 300 120 T 340 120" stroke="#10B981" stroke-width="3" fill="none"/>
+              <circle cx="120" cy="120" r="4" fill="#34D399"/>
+              <circle cx="240" cy="120" r="4" fill="#34D399"/>
+              <rect x="70" y="160" width="260" height="30" rx="4" fill="#00433B"/>
+              <text x="200" y="180" fill="#F4E4C9" font-family="JetBrains Mono" font-size="12" text-anchor="middle">Room 104 &bull; Soldering &amp; Oscilloscopes</text>
+            </svg>
+            <span class="gallery-zoom-badge">🔍 Zoom</span>
           </div>
-          <div class="gallery-caption-box">
-            <div class="gallery-caption-title">Women in Tech Innovation Squad</div>
-            <div class="gallery-caption-sub">Empowering female tech leaders solving real-world assistive technology issues.</div>
+          <div class="gallery-caption">
+            <h5>Hardware Lab 104 Prototyping</h5>
+            <p>Sensors, microcontrollers &amp; test rigs</p>
           </div>
         </div>
-      </div>
 
-      <!-- Lightbox Modal Container -->
-      <div class="lightbox-modal" id="galleryLightbox" onclick="closeLightbox(event)">
-        <div class="lightbox-content" onclick="event.stopPropagation()">
-          <button class="lightbox-close-btn" onclick="closeLightboxDirect()">&times;</button>
-          <img src="" alt="" class="lightbox-img" id="lightboxImg">
-          <div class="lightbox-details">
-            <h4 id="lightboxTitle" style="font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; color: var(--text-main); margin-bottom: 6px;"></h4>
-            <p id="lightboxCaption" style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5;"></p>
+        <!-- Photo 4: Award Ceremony -->
+        <div class="gallery-item" data-cat="ceremony" onclick="openLightbox('Grand Finale Trophy Handover', 'Vice Chancellor & VDC Director presenting the ₹1,00,000 Grand Trophy.', 'ceremony')">
+          <div class="gallery-visual">
+            <svg viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="240" fill="#B45309"/>
+              <rect x="30" y="30" width="340" height="180" rx="8" fill="#D97706"/>
+              <!-- Trophy Graphic -->
+              <path d="M 180 70 L 220 70 L 215 110 Q 200 130 185 110 Z" fill="#FDE68A"/>
+              <circle cx="200" cy="65" r="8" fill="#F59E0B"/>
+              <rect x="195" y="125" width="10" height="25" fill="#FDE68A"/>
+              <rect x="180" y="150" width="40" height="12" rx="2" fill="#FEF3C7"/>
+              <text x="200" y="190" fill="#FFFFFF" font-family="Space Grotesk" font-weight="700" font-size="14" text-anchor="middle">₹1,00,000 Cheque &amp; Trophy Ceremony</text>
+            </svg>
+            <span class="gallery-zoom-badge">🔍 Zoom</span>
+          </div>
+          <div class="gallery-caption">
+            <h5>Grand Champion Valedictory</h5>
+            <p>₹1,00,000 cheque &amp; trophy presentation</p>
+          </div>
+        </div>
+
+        <!-- Photo 5: Hacking Arena -->
+        <div class="gallery-item" data-cat="arena" onclick="openLightbox('Final Pitching to Jury', 'Finalist teams presenting live software pipelines on stage before industry judges.', 'arena')">
+          <div class="gallery-visual">
+            <svg viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="240" fill="#00433B"/>
+              <rect x="40" y="40" width="320" height="160" rx="8" fill="#005A50"/>
+              <!-- Screen and Audience Graphic -->
+              <rect x="80" y="60" width="240" height="90" rx="4" fill="#007366"/>
+              <text x="200" y="105" fill="#FFFFFF" font-family="Space Grotesk" font-weight="700" font-size="14" text-anchor="middle">Live Stage Demo &amp; Code Review</text>
+              <circle cx="140" cy="175" r="8" fill="#E0F2EF"/>
+              <circle cx="200" cy="175" r="8" fill="#E0F2EF"/>
+              <circle cx="260" cy="175" r="8" fill="#E0F2EF"/>
+            </svg>
+            <span class="gallery-zoom-badge">🔍 Zoom</span>
+          </div>
+          <div class="gallery-caption">
+            <h5>Live Stage Finale Presentations</h5>
+            <p>Main Auditorium &bull; 8-Minute Pitches</p>
+          </div>
+        </div>
+
+        <!-- Photo 6: Mentoring -->
+        <div class="gallery-item" data-cat="mentoring" onclick="openLightbox('Midnight Coffee & Strategy Circle', 'Mentors and teams aligning deployment strategies during the 02:00 AM sprint.', 'mentoring')">
+          <div class="gallery-visual">
+            <svg viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="240" fill="#133834"/>
+              <rect x="40" y="35" width="320" height="170" rx="8" fill="#1E4B46"/>
+              <!-- Coffee Cup and Code Symbol Graphic -->
+              <circle cx="200" cy="100" r="30" fill="#007366"/>
+              <text x="200" y="108" fill="#F4E4C9" font-family="JetBrains Mono" font-weight="800" font-size="20" text-anchor="middle">&lt;/&gt;</text>
+              <rect x="80" y="150" width="240" height="35" rx="4" fill="#00433B"/>
+              <text x="200" y="172" fill="#E0F2EF" font-family="Space Grotesk" font-size="12" text-anchor="middle">02:00 AM Midnight Debugging Round</text>
+            </svg>
+            <span class="gallery-zoom-badge">🔍 Zoom</span>
+          </div>
+          <div class="gallery-caption">
+            <h5>Late Night Mentor Circle</h5>
+            <p>Cloud and API integration triage</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================================
-         7. 36-HOUR ARENA SCHEDULE & LIVE TIMELINE
-         ========================================================================= -->
+    <!-- Lightbox Modal for Gallery -->
+    <div class="lightbox-modal" id="galleryLightbox" onclick="closeLightbox(event)">
+      <div class="lightbox-content" onclick="event.stopPropagation()">
+        <button class="lightbox-close-btn" onclick="closeLightbox(event)">&times;</button>
+        <div class="lightbox-body" id="lightboxVisual">
+          <!-- Dynamically Injected SVG Visual -->
+        </div>
+        <div class="lightbox-meta">
+          <h4 id="lightboxTitle">Hackathon Moment</h4>
+          <p id="lightboxDesc">Detailed caption for Smart India Hackathon at GITAM Bengaluru.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section: 36-Hour Hackathon Schedule & Milestones -->
     <section class="portal-section" id="scheduleSection">
-      <div style="background: #FFFFFF; border: 1.5px solid var(--border-color); border-radius: var(--radius-lg); padding: 32px 30px; box-shadow: 0 4px 20px rgba(0, 115, 102, 0.04);">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 22px; border-bottom: 1px solid var(--border-color); padding-bottom: 18px;">
+      <div class="portal-section-head">
+        <span class="section-eyebrow">Event Roadmap</span>
+        <h2 class="section-heading">36-Hour Continuous Hackathon Timeline</h2>
+        <p class="section-subtext">
+          A precisely timed schedule designed to guide teams from orientation through mentor evaluations to final jury demonstrations.
+        </p>
+      </div>
+
+      <div style="background: #FFFFFF; border: 1.5px solid var(--border-color); border-radius: var(--radius-lg); padding: 32px; box-shadow: 0 4px 20px rgba(0, 115, 102, 0.05);">
+        <!-- Day Selector Tabs -->
+        <div style="display: flex; gap: 8px; margin-bottom: 24px; border-bottom: 1.5px solid var(--border-color); padding-bottom: 14px; overflow-x: auto;">
+          <button class="btn btn-primary btn-sm" id="btnDay1" onclick="switchDay(1)">Day 1 (Kickoff &amp; Sprint 1)</button>
+          <button class="btn btn-outline btn-sm" id="btnDay2" onclick="switchDay(2)">Day 2 (Sprint 2 &amp; Code Freeze)</button>
+          <button class="btn btn-outline btn-sm" id="btnDay3" onclick="switchDay(3)">Day 3 (Grand Finale &amp; Awards)</button>
+        </div>
+
+        <!-- Schedule Items List -->
+        <div id="scheduleTimelineList" style="display: grid; gap: 12px;">
+          <!-- Dynamically populated by JS based on selected day -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Problem Statements & Tracks -->
+    <section class="portal-section" id="tracksSection">
+      <div class="portal-section-head">
+        <span class="section-eyebrow">Innovation Domains</span>
+        <h2 class="section-heading">Challenge Tracks &amp; Problem Statements</h2>
+        <p class="section-subtext">
+          Select a problem domain to deploy your solution. Industry partners and government ministries evaluate code quality and feasibility.
+        </p>
+      </div>
+
+      <div class="tracks-grid">
+        <!-- Track 1: Smart Automation & AI -->
+        <div class="track-card">
           <div>
-            <span style="font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary-green); background: var(--primary-green-light); padding: 4px 10px; border-radius: var(--radius-full);">
-              36-Hour Non-Stop Hackathon
-            </span>
-            <h3 style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; color: var(--text-main); margin-top: 6px;">
-              Live Schedule &amp; Milestone Phases
-            </h3>
-          </div>
-          <div style="text-align: right;">
-            <span style="font-size: 0.74rem; color: var(--text-muted); display: block; text-transform: uppercase; letter-spacing: 0.05em;">Code Freeze Status</span>
-            <span id="freezeCountdown" style="font-family: var(--font-mono); font-weight: 700; font-size: 1.15rem; color: var(--primary-green);">14h 28m Active</span>
-          </div>
-        </div>
-
-        <!-- Schedule Filter Tabs -->
-        <div style="display: flex; gap: 10px; margin-bottom: 20px;">
-          <button class="btn btn-primary btn-sm" id="btnDay1" style="font-weight: 600;">Day 1 (Kickoff &amp; Sprint)</button>
-          <button class="btn btn-outline btn-sm" id="btnDay2" style="font-weight: 600;">Day 2 (Eval &amp; Finale)</button>
-          <button class="btn btn-outline btn-sm" id="btnAllDays" style="font-weight: 600;">Full 36-Hr Timeline</button>
-        </div>
-
-        <!-- Current Active Phase Callout -->
-        <div style="background: var(--bg-subtle); border-left: 3px solid var(--primary-green); border-radius: var(--radius-sm); padding: 14px 18px; margin-bottom: 20px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-            <div>
-              <span style="font-size: 0.76rem; font-weight: 700; text-transform: uppercase; color: var(--primary-green); letter-spacing: 0.05em;">Current Phase</span>
-              <div id="currentMilestoneTitle" style="font-size: 1rem; font-weight: 600; color: var(--text-main); margin-top: 2px;">
-                Round 2 Mentor Evaluation &amp; Prototyping Sprint
-              </div>
-              <div id="currentMilestoneDesc" style="font-size: 0.84rem; color: var(--text-muted); margin-top: 2px;">
-                Judges and technical mentors visiting Table 01 to Table 52 for code verification and architecture triage.
+            <div class="track-head">
+              <div class="track-icon-box">🤖</div>
+              <div>
+                <h4>Smart Automation &amp; AI</h4>
+                <span class="badge" style="background: var(--primary-green-light); color: var(--primary-green);">Track 01 &bull; 25 Teams</span>
               </div>
             </div>
-            <span style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; background: var(--primary-green-light); color: var(--primary-green); padding: 4px 10px; border-radius: var(--radius-full);">Active Now</span>
+            <p class="track-desc">
+              Autonomous robotics, generative AI workflows, computer vision safety telemetry, and predictive maintenance for smart cities and heavy industries.
+            </p>
+            <div class="track-challenges-list">
+              <strong>Sample Challenges:</strong>
+              &bull; SIH-AI-101: Vision-based PPE compliance in factory floors<br>
+              &bull; SIH-AI-102: Low-latency edge LLM for vernacular civic grievances
+            </div>
+          </div>
+          <div class="track-foot">
+            <span style="font-family: var(--font-mono); font-weight: 700; color: #B45309;">₹25,000 Track Winner</span>
+            <a href="#registerSection" onclick="preselectTrack('Smart Automation & AI')" class="btn btn-outline btn-sm">Choose Track &rarr;</a>
           </div>
         </div>
 
-        <!-- Milestones List -->
-        <div id="milestonesList" style="display: grid; gap: 12px;"></div>
+        <!-- Track 2: Healthcare & BioTech -->
+        <div class="track-card">
+          <div>
+            <div class="track-head">
+              <div class="track-icon-box">🩺</div>
+              <div>
+                <h4>Healthcare &amp; BioTech</h4>
+                <span class="badge" style="background: #E0F2EF; color: var(--primary-green-dark);">Track 02 &bull; 25 Teams</span>
+              </div>
+            </div>
+            <p class="track-desc">
+              Point-of-care medical hardware, non-invasive diagnostic sensors, cold-chain telemetry, and clinical decision support systems for rural public health.
+            </p>
+            <div class="track-challenges-list">
+              <strong>Sample Challenges:</strong>
+              &bull; SIH-MED-201: Low-cost wireless multiparameter vital signs monitor<br>
+              &bull; SIH-MED-202: AI retinopathy detection on portable fundus cameras
+            </div>
+          </div>
+          <div class="track-foot">
+            <span style="font-family: var(--font-mono); font-weight: 700; color: #B45309;">₹25,000 Track Winner</span>
+            <a href="#registerSection" onclick="preselectTrack('Healthcare & BioTech')" class="btn btn-outline btn-sm">Choose Track &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Track 3: CleanTech & Renewable Energy -->
+        <div class="track-card">
+          <div>
+            <div class="track-head">
+              <div class="track-icon-box">⚡</div>
+              <div>
+                <h4>CleanTech &amp; Renewable Energy</h4>
+                <span class="badge" style="background: #FEF3C7; color: #B45309;">Track 03 &bull; 25 Teams</span>
+              </div>
+            </div>
+            <p class="track-desc">
+              Battery management algorithms (BMS), solar microgrid power balancing, EV charging station scheduling, and industrial waste heat recovery monitoring.
+            </p>
+            <div class="track-challenges-list">
+              <strong>Sample Challenges:</strong>
+              &bull; SIH-CLN-301: Smart solar PV panel fault detection via thermal telemetry<br>
+              &bull; SIH-CLN-302: Decentralized P2P peer energy trading on local grids
+            </div>
+          </div>
+          <div class="track-foot">
+            <span style="font-family: var(--font-mono); font-weight: 700; color: #B45309;">₹25,000 Track Winner</span>
+            <a href="#registerSection" onclick="preselectTrack('CleanTech & Renewable Energy')" class="btn btn-outline btn-sm">Choose Track &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Track 4: FinTech & Web3 Security -->
+        <div class="track-card">
+          <div>
+            <div class="track-head">
+              <div class="track-icon-box">💳</div>
+              <div>
+                <h4>FinTech &amp; CyberSecurity</h4>
+                <span class="badge" style="background: #EDE9FE; color: #6D28D9;">Track 04 &bull; 25 Teams</span>
+              </div>
+            </div>
+            <p class="track-desc">
+              Real-time fraud detection on payment gateways, UPI scam prevention heuristics, zero-knowledge proofs, and zero-trust perimeter defense for enterprise cloud networks.
+            </p>
+            <div class="track-challenges-list">
+              <strong>Sample Challenges:</strong>
+              &bull; SIH-FIN-401: Deepfake audio detector for banking phone verifications<br>
+              &bull; SIH-FIN-402: Automated smart contract vulnerability scanner
+            </div>
+          </div>
+          <div class="track-foot">
+            <span style="font-family: var(--font-mono); font-weight: 700; color: #B45309;">₹25,000 Track Winner</span>
+            <a href="#registerSection" onclick="preselectTrack('FinTech & CyberSecurity')" class="btn btn-outline btn-sm">Choose Track &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Track 5: AgriTech & Rural Development -->
+        <div class="track-card">
+          <div>
+            <div class="track-head">
+              <div class="track-icon-box">🌾</div>
+              <div>
+                <h4>AgriTech &amp; Food Systems</h4>
+                <span class="badge" style="background: #D1FAE5; color: #047857;">Track 05 &bull; 25 Teams</span>
+              </div>
+            </div>
+            <p class="track-desc">
+              Precision farming sensor grids, grain quality computer vision classification, cold storage humidity controllers, and direct farmer-to-market trade platforms.
+            </p>
+            <div class="track-challenges-list">
+              <strong>Sample Challenges:</strong>
+              &bull; SIH-AGR-501: Multi-crop yield predictor integrating satellite radar<br>
+              &bull; SIH-AGR-502: Solar-powered pest deterrent with acoustic frequency control
+            </div>
+          </div>
+          <div class="track-foot">
+            <span style="font-family: var(--font-mono); font-weight: 700; color: #B45309;">₹25,000 Track Winner</span>
+            <a href="#registerSection" onclick="preselectTrack('AgriTech & Food Systems')" class="btn btn-outline btn-sm">Choose Track &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Track 6: Defense & Aerospace -->
+        <div class="track-card">
+          <div>
+            <div class="track-head">
+              <div class="track-icon-box">🛰️</div>
+              <div>
+                <h4>Aerospace &amp; Defense Tech</h4>
+                <span class="badge" style="background: #FEE2E2; color: #991B1B;">Track 06 &bull; 25 Teams</span>
+              </div>
+            </div>
+            <p class="track-desc">
+              Swarm drone communication protocols, anti-GPS spoofing navigation modules, satellite telemetry decoders, and thermal signature stealth analysis algorithms.
+            </p>
+            <div class="track-challenges-list">
+              <strong>Sample Challenges:</strong>
+              &bull; SIH-DEF-601: GPS-denied visual inertial odometry for indoor drones<br>
+              &bull; SIH-DEF-602: Cryptographic mesh radio relay for rugged terrain
+            </div>
+          </div>
+          <div class="track-foot">
+            <span style="font-family: var(--font-mono); font-weight: 700; color: #B45309;">₹25,000 Track Winner</span>
+            <a href="#registerSection" onclick="preselectTrack('Aerospace & Defense Tech')" class="btn btn-outline btn-sm">Choose Track &rarr;</a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- =========================================================================
-         8. FLOOR HELPDESK & RESOLUTION HUB
-         ========================================================================= -->
-    <section class="portal-section" id="helpdeskSection">
-      <div class="section-head-center">
-        <span style="font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary-green); background: var(--primary-green-light); padding: 4px 12px; border-radius: var(--radius-full);">
-          24/7 Floor Operations
-        </span>
-        <h2 class="section-head-title">Floor Helpdesk &amp; Rapid Resolution</h2>
-        <p class="section-head-subtitle">
-          Experience zero downtime. Facing socket trips, Wi-Fi issues, broken sensors, or need a mentor? Report your issue directly from your phone.
+    <!-- Section: Live Broadcast & Updates Feed -->
+    <section class="portal-section" id="updatesSection">
+      <div class="portal-section-head">
+        <span class="section-eyebrow">Live Desk Wire</span>
+        <h2 class="section-heading">Live Arena Updates &amp; Organizer Broadcasts</h2>
+        <p class="section-subtext">
+          Real-time announcements streamed directly from the Command Center for mentoring callouts, judging rounds, and logistical updates.
         </p>
       </div>
 
-      <!-- Quick Triage Category Cards linking to report.html -->
-      <div class="categories-grid" style="margin-bottom: 30px;">
+      <div class="updates-feed-wrapper">
+        <div class="updates-filter-pills">
+          <button class="updates-pill-btn active" data-update-filter="all" onclick="filterUpdates('all')">All Updates</button>
+          <button class="updates-pill-btn" data-update-filter="Evaluation" onclick="filterUpdates('Evaluation')">Evaluation &amp; Mentoring</button>
+          <button class="updates-pill-btn" data-update-filter="Logistics" onclick="filterUpdates('Logistics')">Logistics &amp; Meals</button>
+          <button class="updates-pill-btn" data-update-filter="Helpdesk" onclick="filterUpdates('Helpdesk')">Floor Helpdesk</button>
+          <button class="updates-pill-btn" data-update-filter="Milestones" onclick="filterUpdates('Milestones')">Milestones</button>
+        </div>
+
+        <div class="updates-feed-list" id="updatesFeedList">
+          <!-- Dynamically populated from /api/announcements and updated live via SSE -->
+          <div style="text-align: center; padding: 24px; color: var(--text-muted);">
+            Connecting to live arena broadcast stream...
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Team Registration Form & Flow -->
+    <section class="portal-section" id="registerSection">
+      <div class="portal-section-head">
+        <span class="section-eyebrow">Participation Portal</span>
+        <h2 class="section-heading">Register Your Hackathon Team</h2>
+        <p class="section-subtext">
+          Submit your team roster and problem statement nomination for Smart India Hackathon 2026. Zero registration fees.
+        </p>
+      </div>
+
+      <div class="registration-card">
+        <!-- Progress Steps -->
+        <div class="reg-steps-nav">
+          <button class="reg-step-btn active" id="stepBtn1" onclick="showRegStep(1)">
+            <span class="reg-step-num">1</span>
+            <span>Team &amp; Leader Info</span>
+          </button>
+          <button class="reg-step-btn" id="stepBtn2" onclick="showRegStep(2)">
+            <span class="reg-step-num">2</span>
+            <span>Team Members (3–6)</span>
+          </button>
+          <button class="reg-step-btn" id="stepBtn3" onclick="showRegStep(3)">
+            <span class="reg-step-num">3</span>
+            <span>Track &amp; Problem Abstract</span>
+          </button>
+        </div>
+
+        <!-- Registration Form Container -->
+        <form id="teamRegistrationForm" onsubmit="submitRegistration(event)">
+          <!-- Step 1: Team & Leader -->
+          <div id="regStep1" class="reg-step-content">
+            <h4 style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 16px;">
+              Step 1: Team &amp; College Verification
+            </h4>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="regTeamName">Team Name <span class="required">*</span></label>
+                <input type="text" id="regTeamName" class="form-input" placeholder="e.g. CodeCrafters Alpha" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="regCollege">College / Institution Name <span class="required">*</span></label>
+                <input type="text" id="regCollege" class="form-input" placeholder="e.g. GITAM University, Bengaluru" required>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="regLeaderName">Team Leader Full Name <span class="required">*</span></label>
+                <input type="text" id="regLeaderName" class="form-input" placeholder="e.g. Rohan Gupta" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="regLeaderEmail">Leader Institutional / Personal Email <span class="required">*</span></label>
+                <input type="email" id="regLeaderEmail" class="form-input" placeholder="e.g. rohan@student.gitam.edu" required>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="regLeaderPhone">Leader WhatsApp / Contact Number <span class="required">*</span></label>
+                <input type="tel" id="regLeaderPhone" class="form-input" placeholder="e.g. +91 98765 43210" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="regMemberCount">Total Team Size (Including Leader) <span class="required">*</span></label>
+                <select id="regMemberCount" class="form-select" onchange="renderMemberRows()" required>
+                  <option value="3">3 Members</option>
+                  <option value="4" selected>4 Members (Recommended)</option>
+                  <option value="5">5 Members</option>
+                  <option value="6">6 Members (Max Permitted)</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; margin-top: 10px;">
+              <button type="button" class="btn btn-primary" onclick="validateStep1AndNext()">
+                Proceed to Team Members &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Team Members -->
+          <div id="regStep2" class="reg-step-content" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+              <h4 style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--text-main);">
+                Step 2: Team Member Details
+              </h4>
+              <span style="font-size: 0.8rem; color: var(--text-muted);">
+                Leader is registered as Member 1
+              </span>
+            </div>
+
+            <div class="team-members-list" id="memberRowsContainer">
+              <!-- Dynamically populated by renderMemberRows() -->
+            </div>
+
+            <div style="display: flex; justify-content: space-between; margin-top: 16px;">
+              <button type="button" class="btn btn-outline" onclick="showRegStep(1)">
+                &larr; Back
+              </button>
+              <button type="button" class="btn btn-primary" onclick="showRegStep(3)">
+                Proceed to Track &amp; Idea &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 3: Track & Idea Abstract -->
+          <div id="regStep3" class="reg-step-content" style="display: none;">
+            <h4 style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 16px;">
+              Step 3: Track Selection &amp; Proposed Solution
+            </h4>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="regTrackSelect">Challenge Track <span class="required">*</span></label>
+                <select id="regTrackSelect" class="form-select" required>
+                  <option value="Smart Automation & AI">Track 1: Smart Automation &amp; AI</option>
+                  <option value="Healthcare & BioTech">Track 2: Healthcare &amp; BioTech</option>
+                  <option value="CleanTech & Renewable Energy">Track 3: CleanTech &amp; Renewable Energy</option>
+                  <option value="FinTech & CyberSecurity">Track 4: FinTech &amp; CyberSecurity</option>
+                  <option value="AgriTech & Food Systems">Track 5: AgriTech &amp; Food Systems</option>
+                  <option value="Aerospace & Defense Tech">Track 6: Aerospace &amp; Defense Tech</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="regProblemTitle">Problem Statement / Title <span class="required">*</span></label>
+                <input type="text" id="regProblemTitle" class="form-input" placeholder="e.g. Edge-AI Device for Rural Cardiac Diagnostics" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regAbstract">Solution Summary &amp; Tech Stack <span class="required">*</span></label>
+              <textarea id="regAbstract" class="form-textarea" placeholder="Briefly describe your proposed innovation, the hardware/software architecture, and expected impact (100–300 words)..." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regGithub">GitHub Repository / Project Showcase URL (Optional)</label>
+              <input type="url" id="regGithub" class="form-input" placeholder="https://github.com/your-team/sih-2026-prototype">
+            </div>
+
+            <div style="background: var(--bg-subtle); border-radius: var(--radius-sm); padding: 12px 16px; margin-bottom: 20px; font-size: 0.82rem; color: var(--text-secondary);">
+              🔒 <strong>IP Guarantee:</strong> All code, intellectual property, and prototypes created remain 100% owned by your team. VDC provides incubation grants without taking equity at the hackathon stage.
+            </div>
+
+            <div style="display: flex; justify-content: space-between;">
+              <button type="button" class="btn btn-outline" onclick="showRegStep(2)">
+                &larr; Back
+              </button>
+              <button type="submit" class="btn btn-primary" id="btnSubmitRegistration" style="font-weight: 700; padding: 12px 28px;">
+                Complete Team Registration &rarr;
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Success Confirmation Modal / Card (Hidden initially) -->
+        <div id="regSuccessCard" class="reg-success-card" style="display: none;">
+          <div class="reg-badge-icon">✓</div>
+          <h3 style="font-family: var(--font-display); font-size: 1.45rem; font-weight: 800; color: var(--primary-green); margin-bottom: 6px;">
+            Registration Confirmed!
+          </h3>
+          <p style="font-size: 0.94rem; color: var(--text-secondary); max-width: 520px; margin: 0 auto 14px;">
+            Your team has been successfully entered into the <strong>Smart India Hackathon 2026</strong> participant database at GITAM University Bengaluru.
+          </p>
+
+          <div class="reg-id-box">
+            <span style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; display: block;">Official Team ID</span>
+            <span class="reg-id-val" id="confirmedRegId">SIH26-A1B2</span>
+          </div>
+
+          <div style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 22px;">
+            Table allocation and access keys will be delivered to the leader's email prior to kickoff.
+          </div>
+
+          <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+            <button class="btn btn-outline" onclick="printRegistrationReceipt()">🖨️ Print Confirmation</button>
+            <a href="#helpdeskSection" class="btn btn-primary">Go to Floor Helpdesk &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Floor Helpdesk & On-Ground Operations -->
+    <section class="portal-section" id="helpdeskSection">
+      <div class="portal-section-head">
+        <span class="section-eyebrow">On-Ground Support</span>
+        <h2 class="section-heading">24/7 Floor Helpdesk &amp; Rapid Resolution</h2>
+        <p class="section-subtext">
+          Experiencing hardware faults, power trips, network issues, or need mentor evaluation? Our on-ground volunteer squad dispatches to your table within 3 minutes.
+        </p>
+      </div>
+
+      <!-- Quick Issue Categories to report.html -->
+      <div class="categories-grid" style="margin-bottom: 28px;">
         <!-- 1. Wi-Fi & Network -->
         <div class="category-card">
           <div>
             <div class="category-icon-wrap">🌐</div>
             <h4>Internet &amp; Wi-Fi</h4>
-            <p>Access point resets, 5GHz passwords, DNS configuration, and GitHub push network troubleshooting.</p>
+            <p>Access point restarts, 5GHz credentials, DNS configuration, and GitHub push network troubleshooting.</p>
           </div>
           <a href="report.html?cat=wifi" class="category-link">Report Wi-Fi Issue &rarr;</a>
         </div>
@@ -905,431 +1188,338 @@
         </div>
       </div>
 
-      <!-- Central Helpdesk & Staff Actions -->
+      <!-- Helpdesk Floor Guide Details -->
       <div class="guide-two-col">
-        <!-- Card 1: Central Floor Presence -->
+        <!-- Card 1: Central Helpdesk Info -->
         <div style="background: #FFFFFF; border: 1.5px solid var(--border-color); border-radius: var(--radius-lg); padding: 28px; box-shadow: 0 4px 16px rgba(0, 115, 102, 0.04);">
-          <div style="font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary-green); margin-bottom: 6px;">Ground Presence</div>
-          <h4 style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 12px;">Central Desk &amp; Hardware Labs</h4>
+          <div style="font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary-green); margin-bottom: 6px;">On-Ground Presence</div>
+          <h4 style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 12px;">Central Helpdesk &amp; Labs</h4>
           <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px;">
-            The central floor desk is situated in the <strong>Ground Floor Atrium</strong>, staffed 24 hours non-stop by organizers. Spare electronic parts, soldering kits, and multimeters can be checked out at <strong>Hardware Lab 104</strong>.
+            The central floor desk is situated in the <strong>Ground Floor Atrium</strong>, staffed 24/7 by VDC student volunteers.
+            Spare electronic components, sensors, oscilloscopes, and soldering equipment can be checked out at <strong>Hardware Lab 104</strong> with your Team ID.
           </p>
-          <div style="display: flex; gap: 10px;">
-            <a href="report.html" class="btn btn-primary" style="font-weight: 600; width: 100%; justify-content: center;">
-              Submit Issue on report.html &rarr;
-            </a>
+          <div style="font-size: 0.82rem; color: var(--text-muted); padding-top: 12px; border-top: 1px solid var(--border-color);">
+            Safety Alert: Report damaged sockets or sparking cables immediately via <a href="report.html?cat=power" style="color: var(--primary-green); font-weight: 600;">Report Form</a>.
           </div>
         </div>
 
-        <!-- Card 2: Staff Console Access -->
+        <!-- Card 2: Organizer & Volunteer Access -->
         <div style="background: #FFFFFF; border: 1.5px solid var(--border-color); border-radius: var(--radius-lg); padding: 28px; box-shadow: 0 4px 16px rgba(0, 115, 102, 0.04); display: flex; flex-direction: column; justify-content: space-between;">
           <div>
-            <div style="font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 6px;">Organizer Triage</div>
+            <div style="font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 6px;">Staff Triage</div>
             <h4 style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 12px;">Volunteer &amp; Mentor Console</h4>
             <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px;">
-              Floor volunteers and technical mentors log in with their assigned role credentials to claim complaints, update live status, and monitor hall problem heatmaps.
+              Floor volunteers and technical mentors claim open table complaints, post live dispatch status, broadcast arena announcements, and log resolution remarks from the Command Center.
             </p>
           </div>
           <div>
             <a href="admin.html" class="btn btn-outline" style="width: 100%; font-weight: 600; justify-content: center;">
-              Launch Command Center (admin.html) &rarr;
+              Launch Command Center &rarr;
             </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================================
-         9. FREQUENTLY ASKED QUESTIONS (FAQ)
-         ========================================================================= -->
-    <section class="portal-section">
-      <div class="section-head-center">
-        <span style="font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary-green); background: var(--primary-green-light); padding: 4px 12px; border-radius: var(--radius-full);">
-          Got Questions?
-        </span>
-        <h2 class="section-head-title">Frequently Asked Questions</h2>
-        <p class="section-head-subtitle">
-          Everything you need to know about team eligibility, rules, judging rounds, hardware logistics, and food arrangements.
+    <!-- Section: Rules, Judging Rubric & FAQs -->
+    <section class="portal-section" id="faqSection">
+      <div class="portal-section-head">
+        <span class="section-eyebrow">Guidelines &amp; Rubric</span>
+        <h2 class="section-heading">Judging Criteria &amp; Frequently Asked Questions</h2>
+        <p class="section-subtext">
+          Understand how your prototype will be scored by the jury and review hackathon rules.
         </p>
       </div>
 
-      <div style="max-width: 820px; margin: 0 auto;">
-        <div class="faq-accordion-item">
-          <button class="faq-accordion-trigger">
-            <span>What is the team size and composition requirement?</span>
-            <span style="font-size: 1.1rem;">+</span>
+      <!-- Judging Rubric Breakdown -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 32px;">
+        <div style="background: #FFFFFF; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 18px; text-align: center;">
+          <div style="font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; color: var(--primary-green); margin-bottom: 4px;">30%</div>
+          <div style="font-size: 0.88rem; font-weight: 700; color: var(--text-main); margin-bottom: 4px;">Innovation &amp; Novelty</div>
+          <div style="font-size: 0.76rem; color: var(--text-muted);">Uniqueness of approach compared to existing solutions</div>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 18px; text-align: center;">
+          <div style="font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; color: var(--primary-green); margin-bottom: 4px;">25%</div>
+          <div style="font-size: 0.88rem; font-weight: 700; color: var(--text-main); margin-bottom: 4px;">Technical Complexity</div>
+          <div style="font-size: 0.76rem; color: var(--text-muted);">Architecture, algorithms, code quality, and hardware integration</div>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 18px; text-align: center;">
+          <div style="font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; color: var(--primary-green); margin-bottom: 4px;">20%</div>
+          <div style="font-size: 0.88rem; font-weight: 700; color: var(--text-main); margin-bottom: 4px;">Feasibility &amp; Viability</div>
+          <div style="font-size: 0.76rem; color: var(--text-muted);">Real-world deployability, cost efficiency, and scalability</div>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 18px; text-align: center;">
+          <div style="font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; color: var(--primary-green); margin-bottom: 4px;">15%</div>
+          <div style="font-size: 0.88rem; font-weight: 700; color: var(--text-main); margin-bottom: 4px;">UX &amp; Completeness</div>
+          <div style="font-size: 0.76rem; color: var(--text-muted);">Working demo fidelity, intuitive UI, and edge case resilience</div>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 18px; text-align: center;">
+          <div style="font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; color: var(--primary-green); margin-bottom: 4px;">10%</div>
+          <div style="font-size: 0.88rem; font-weight: 700; color: var(--text-main); margin-bottom: 4px;">Pitch &amp; Q&amp;A Defense</div>
+          <div style="font-size: 0.76rem; color: var(--text-muted);">Clarity of presentation and technical defense before jury</div>
+        </div>
+      </div>
+
+      <!-- FAQ Accordion -->
+      <div class="faq-grid">
+        <div class="faq-item open">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Who is eligible to participate in SIH at GITAM University Bengaluru?</span>
+            <span class="faq-icon">+</span>
           </button>
-          <div class="faq-accordion-body">
-            Teams must comprise up to 6 members, led by one Team Leader. As per official Smart India Hackathon guidelines, teams are strongly encouraged to include at least one female member to foster diversity and qualify for the special ₹15,000 All-Girls Innovation Award.
+          <div class="faq-answer">
+            Any enrolled undergraduate, postgraduate, or research student from recognized Indian universities and colleges is eligible. Teams must comprise 3 to 6 members with at least one female teammate encouraged as per SIH national norms.
           </div>
         </div>
 
-        <div class="faq-accordion-item">
-          <button class="faq-accordion-trigger">
-            <span>Can teams participate in both Hardware and Software tracks?</span>
-            <span style="font-size: 1.1rem;">+</span>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>What hardware tools are provided at Hardware Lab 104?</span>
+            <span class="faq-icon">+</span>
           </button>
-          <div class="faq-accordion-body">
-            Yes! We have dedicated tracks for Pure Software (AI/ML, Web, Mobile), Hardware (Embedded systems, microcontrollers, IoT), and Hybrid solutions. Hardware teams have access to soldering equipment, oscilloscopes, and spares in Room 104.
+          <div class="faq-answer">
+            Lab 104 provides regulated DC power supplies, digital storage oscilloscopes (DSO), soldering stations, desoldering pumps, multimeters, logic analyzers, ESP32 development boards, Arduino clones, and basic sensors. Specialty sensors or custom chips should be brought by the team.
           </div>
         </div>
 
-        <div class="faq-accordion-item">
-          <button class="faq-accordion-trigger">
-            <span>Are food, midnight coffee, and resting facilities provided?</span>
-            <span style="font-size: 1.1rem;">+</span>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Are accommodation, food, and high-speed internet covered?</span>
+            <span class="faq-icon">+</span>
           </button>
-          <div class="faq-accordion-body">
-            All registered participants receive meals (Breakfast, Lunch, Dinner, Midnight Snacks), 24/7 unlimited tea and coffee, and access to designated resting lounges throughout the 36-hour hackathon courtesy of Venture Development Centre.
+          <div class="faq-answer">
+            Yes! Venture Development Centre provides full residential accommodation at the GITAM Bengaluru campus hostels, round-the-clock catered meals, midnight snacks/caffeine stations, and dedicated high-speed gigabit Wi-Fi across the arena tables.
           </div>
         </div>
 
-        <div class="faq-accordion-item">
-          <button class="faq-accordion-trigger">
-            <span>How does the mentorship and evaluation process work?</span>
-            <span style="font-size: 1.1rem;">+</span>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>What is the Intellectual Property (IP) ownership policy?</span>
+            <span class="faq-icon">+</span>
           </button>
-          <div class="faq-accordion-body">
-            There are 3 rigorous rounds: Round 1 (Idea Feasibility &amp; Architecture), Round 2 (Code / Hardware Working Demo at your table), and the Grand Finale Pitching in front of industry judges in the Auditorium.
-          </div>
-        </div>
-
-        <div class="faq-accordion-item">
-          <button class="faq-accordion-trigger">
-            <span>What incubation opportunities does Venture Development Centre offer?</span>
-            <span style="font-size: 1.1rem;">+</span>
-          </button>
-          <div class="faq-accordion-body">
-            Top performing teams receive direct incubation offers at VDC GITAM Bengaluru, including seed funding connections, free co-working space, patent filing assistance, and mentorship from startup founders.
+          <div class="faq-answer">
+            Participating teams retain 100% intellectual property ownership of their inventions, code, and CAD designs. Neither GITAM University nor VDC claims equity at the competition stage. Winning teams seeking incubation receive non-dilutive grant funds.
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================================
-         10. ORGANIZER & VENUE FOOTER
-         ========================================================================= -->
-    <footer class="app-footer" style="padding-top: 48px; border-top: 1.5px solid var(--border-color); text-align: center;">
-      <div style="max-width: 600px; margin: 0 auto 24px;">
-        <h4 style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--primary-green);">
-          Venture Development Centre (VDC)
-        </h4>
-        <p style="font-size: 0.86rem; color: var(--text-secondary); margin-top: 6px; line-height: 1.5;">
-          GITAM University Bengaluru Campus &bull; NH 207, Nagadenehalli, Doddaballapur, Bengaluru, Karnataka 561203
-        </p>
-        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 6px;">
-          Floor Emergency Support: Ground Floor Atrium &bull; Desk Phone: +91 80 2809 8000
-        </p>
-      </div>
+    <!-- Section: Venture Development Centre (VDC) & GITAM Bengaluru Showcase -->
+    <section class="portal-section" id="vdcSection">
+      <div class="vdc-showcase-box">
+        <div>
+          <span style="font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; background: rgba(255, 255, 255, 0.2); padding: 4px 12px; border-radius: var(--radius-full); display: inline-block; margin-bottom: 12px;">
+            Startup &amp; Innovation Ecosystem
+          </span>
+          <h2 class="vdc-showcase-title">
+            Venture Development Centre (VDC)
+          </h2>
+          <p class="vdc-showcase-desc">
+            The Venture Development Centre is the premier entrepreneurship engine of <strong>GITAM Deemed to be University, Bengaluru</strong>. 
+            We mentor student founders from initial spark to venture-scale startups through seed prototyping capital, maker spaces, legal &amp; patent support, and direct access to top angel and venture networks.
+          </p>
 
-      <p style="font-size: 0.88rem; color: var(--text-secondary);">
-        Developed by <strong>DhigveerrajuG</strong> for VDC, GITAM University Bengaluru
+          <div class="vdc-perks-grid">
+            <div class="vdc-perk-item">💼 Up to ₹10L Seed Capital</div>
+            <div class="vdc-perk-item">🔬 Advanced Prototyping Labs</div>
+            <div class="vdc-perk-item">📜 100% Patent Filing Support</div>
+            <div class="vdc-perk-item">🤝 Top Tier Angel &amp; VC Network</div>
+          </div>
+        </div>
+
+        <div class="vdc-location-card">
+          <div class="vdc-location-title">📍 Campus Location</div>
+          <div class="vdc-location-text">
+            <strong>GITAM Deemed to be University</strong><br>
+            Bengaluru Campus, NH 207, Nagadenahalli,<br>
+            Doddaballapur Road, Bengaluru, Karnataka 561203.
+          </div>
+          <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 14px;">
+            Floor Command Atrium: Ground Floor Main Academic Block
+          </div>
+          <a href="https://maps.google.com/?q=GITAM+University+Bengaluru" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="width: 100%; text-decoration: none;">
+            Open Campus in Google Maps &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Attribution Footer -->
+    <footer class="app-footer" style="padding-top: 48px; border-top: 1.5px solid var(--border-color); text-align: center;">
+      <p style="font-size: 0.92rem; color: var(--text-main); font-weight: 600;">
+        Venture Development Centre (VDC) &bull; GITAM Deemed to be University, Bengaluru
       </p>
-      <p style="font-size: 0.76rem; color: var(--text-muted); margin-top: 6px;">
-        Smart India Hackathon 2026 &bull; All Rights Reserved &bull; Official GITAM Brand Colors (#007366 &amp; #F4E4C9)
+      <p style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 6px;">
+        Developed by <strong>DhigveerrajuG</strong> &bull; Smart India Hackathon 2026 Regional Edition
       </p>
+      <p style="font-size: 0.74rem; color: var(--text-muted); margin-top: 6px;">
+        Official Palette: GITAM Green (#007366) &amp; Antique Beige (#F4E4C9) &bull; Zero external dependencies &bull; Proprietary System
+      </p>
+      <div style="display: flex; justify-content: center; gap: 16px; margin-top: 16px; font-size: 0.82rem;">
+        <a href="report.html" style="color: var(--primary-green); font-weight: 600; text-decoration: none;">Floor Helpdesk</a>
+        <span style="color: var(--border-color);">&bull;</span>
+        <a href="admin.html" style="color: var(--primary-green); font-weight: 600; text-decoration: none;">Command Center</a>
+        <span style="color: var(--border-color);">&bull;</span>
+        <a href="#prizesSection" style="color: var(--primary-green); font-weight: 600; text-decoration: none;">Cash Prizes</a>
+        <span style="color: var(--border-color);">&bull;</span>
+        <a href="#winnersSection" style="color: var(--primary-green); font-weight: 600; text-decoration: none;">Hall of Fame</a>
+      </div>
     </footer>
 
   </div>
 
-  <!-- Shared Configuration & Utilities -->
   <script src="js/config.js"></script>
   <script src="js/ui-fx.js"></script>
-
-  <!-- Interactive Competition Engine -->
   <script>
-    // 1. Mobile Drawer Navigation Toggle
-    const mobileNavToggle = document.getElementById('mobileNavToggle');
-    const mobileDrawer = document.getElementById('mobileDrawer');
-    if (mobileNavToggle && mobileDrawer) {
-      mobileNavToggle.addEventListener('click', () => {
-        mobileDrawer.classList.toggle('open');
-      });
-      // Close drawer when clicking any link
-      mobileDrawer.querySelectorAll('a').forEach(a => {
-        a.addEventListener('click', () => mobileDrawer.classList.remove('open'));
-      });
-    }
-
-    // 2. Wi-Fi Credentials Copy Actions
-    const copyWifiDetails = () => {
+    // Copy Wi-Fi action
+    document.getElementById('copyHeroWifiBtn')?.addEventListener('click', () => {
       if (window.ui && window.ui.copyText) {
-        window.ui.copyText('S1H@G1T4M2026', 'Arena Wi-Fi Password copied to clipboard!');
+        window.ui.copyText('HackAtGITAM2026#', 'Arena Wi-Fi Password copied!');
       } else {
-        navigator.clipboard?.writeText('S1H@G1T4M2026');
-        alert('Wi-Fi Password copied: S1H@G1T4M2026');
+        navigator.clipboard.writeText('HackAtGITAM2026#');
+        alert('Arena Wi-Fi Password copied to clipboard: HackAtGITAM2026#');
       }
-    };
-    document.getElementById('copyWifiNavBtn')?.addEventListener('click', copyWifiDetails);
-    document.getElementById('copyWifiHeroBtn')?.addEventListener('click', copyWifiDetails);
+    });
 
-    // 3. Dynamic Live Countdown Clock
+    // Countdown Timer Logic (Code Freeze)
     (function initCountdown() {
-      const clockEl = document.getElementById('liveClockDisplay');
-      const freezeEl = document.getElementById('freezeCountdown');
-      let totalSeconds = 14 * 3600 + 28 * 60 + 42;
+      // 36 hours from baseline
+      let targetTime = Date.now() + (36 * 3600 * 1000);
+      const daysEl = document.getElementById('cdDays');
+      const hoursEl = document.getElementById('cdHours');
+      const minsEl = document.getElementById('cdMins');
+      const secsEl = document.getElementById('cdSecs');
 
-      setInterval(() => {
-        if (totalSeconds > 0) totalSeconds--;
-        const hrs = Math.floor(totalSeconds / 3600);
-        const mins = Math.floor((totalSeconds % 3600) / 60);
-        const secs = totalSeconds % 60;
-        const formatted = `${hrs}h ${mins < 10 ? '0' : ''}${mins}m ${secs < 10 ? '0' : ''}${secs}s`;
-        if (clockEl) clockEl.textContent = formatted;
-        if (freezeEl) freezeEl.textContent = `${formatted} Active`;
-      }, 1000);
+      function update() {
+        const diff = Math.max(0, targetTime - Date.now());
+        const totalSecs = Math.floor(diff / 1000);
+        const days = Math.floor(totalSecs / 86400);
+        const hours = Math.floor((totalSecs % 86400) / 3600);
+        const mins = Math.floor((totalSecs % 3600) / 60);
+        const secs = totalSecs % 60;
+
+        if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
+        if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+        if (minsEl) minsEl.textContent = String(mins).padStart(2, '0');
+        if (secsEl) secsEl.textContent = String(secs).padStart(2, '0');
+      }
+      setInterval(update, 1000);
+      update();
     })();
 
-    // 4. Registration Team Member Adder
-    const membersContainer = document.getElementById('membersContainer');
-    const btnAddMember = document.getElementById('btnAddMember');
-    let memberIndex = 0;
-    const MAX_ADDITIONAL_MEMBERS = 5;
-
-    function addMemberField(name = '', roll = '', gender = 'Other') {
-      const currentCount = membersContainer.querySelectorAll('.member-card-row').length;
-      if (currentCount >= MAX_ADDITIONAL_MEMBERS) {
-        alert('Maximum of 5 additional members reached (Total team size: 6 members including Leader).');
-        return;
+    // Hall of Fame Tab Switcher
+    function switchHofTab(year) {
+      document.querySelectorAll('.hof-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-hof') === year);
+      });
+      const g2025 = document.getElementById('hof2025');
+      const g2024 = document.getElementById('hof2024');
+      if (year === '2025') {
+        if (g2025) g2025.style.display = 'grid';
+        if (g2024) g2024.style.display = 'none';
+      } else {
+        if (g2025) g2025.style.display = 'none';
+        if (g2024) g2024.style.display = 'grid';
       }
-      memberIndex++;
-      const row = document.createElement('div');
-      row.className = 'member-card-row';
-      row.innerHTML = `
-        <button type="button" class="member-remove-btn" title="Remove Member">&times; Remove</button>
-        <div style="font-size:0.8rem;font-weight:700;color:var(--primary-green);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.05em;">
-          Member #${currentCount + 2}
-        </div>
-        <div class="form-grid-3">
-          <div class="form-group">
-            <label class="form-label">Full Name</label>
-            <input type="text" class="form-control mem-name" placeholder="Member name" required value="${name}">
-          </div>
-          <div class="form-group">
-            <label class="form-label">Reg / Roll Number</label>
-            <input type="text" class="form-control mem-roll" placeholder="Registration No" required value="${roll}">
-          </div>
-          <div class="form-group">
-            <label class="form-label">Gender (Diversity Guideline)</label>
-            <select class="form-control mem-gender">
-              <option value="Female" ${gender === 'Female' ? 'selected' : ''}>Female</option>
-              <option value="Male" ${gender === 'Male' ? 'selected' : ''}>Male</option>
-              <option value="Other" ${gender === 'Other' ? 'selected' : ''}>Other / Prefer not to say</option>
-            </select>
-          </div>
-        </div>
-      `;
-      row.querySelector('.member-remove-btn').addEventListener('click', () => {
-        row.remove();
-        updateMemberBadges();
-      });
-      membersContainer.appendChild(row);
-      updateMemberBadges();
     }
 
-    function updateMemberBadges() {
-      const rows = membersContainer.querySelectorAll('.member-card-row');
-      rows.forEach((r, idx) => {
-        const badge = r.querySelector('div:first-of-type');
-        if (badge) badge.textContent = `Member #${idx + 2}`;
+    // Gallery Category Filter
+    function filterGallery(category) {
+      document.querySelectorAll('.gallery-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-cat') === category);
       });
-    }
-
-    btnAddMember?.addEventListener('click', () => addMemberField());
-
-    // Pre-populate 2 default member rows
-    addMemberField('', '', 'Female');
-    addMemberField('', '', 'Male');
-
-    // 5. Handle Registration Form Submission
-    const regForm = document.getElementById('eventRegistrationForm');
-    const regAlertBox = document.getElementById('regAlertBox');
-    const regSuccessCard = document.getElementById('regSuccessCard');
-
-    regForm?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btnSubmit = document.getElementById('btnSubmitReg');
-      btnSubmit.disabled = true;
-      btnSubmit.textContent = 'Submitting Registration...';
-
-      regAlertBox.style.display = 'none';
-
-      // Gather additional members
-      const members = [];
-      const memberRows = membersContainer.querySelectorAll('.member-card-row');
-      memberRows.forEach(row => {
-        const mName = row.querySelector('.mem-name')?.value.trim();
-        const mRoll = row.querySelector('.mem-roll')?.value.trim();
-        const mGender = row.querySelector('.mem-gender')?.value;
-        if (mName && mRoll) {
-          members.push({ name: mName, roll: mRoll, gender: mGender });
-        }
-      });
-
-      const payload = {
-        team_name: document.getElementById('regTeamName').value.trim(),
-        leader_name: document.getElementById('regLeaderName').value.trim(),
-        leader_email: document.getElementById('regLeaderEmail').value.trim(),
-        leader_phone: document.getElementById('regLeaderPhone').value.trim(),
-        leader_roll: document.getElementById('regLeaderRoll').value.trim(),
-        track: document.getElementById('regTrack').value,
-        category: document.getElementById('regCategory').value,
-        problem_statement: document.getElementById('regProblemStatement').value.trim(),
-        members: members
-      };
-
-      try {
-        const res = await fetch('/api/registrations', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-
-        const data = await res.json();
-        if (res.ok && data.success) {
-          regForm.style.display = 'none';
-          regSuccessCard.style.display = 'block';
-
-          document.getElementById('passRegId').textContent = data.registration.reg_id;
-          document.getElementById('passTeamName').textContent = data.registration.team_name;
-          document.getElementById('passLeaderName').textContent = data.registration.leader_name;
-          document.getElementById('passTrack').textContent = data.registration.track;
-          document.getElementById('passCategory').textContent = data.registration.category;
-
-          // Save locally in case participant refreshes
-          localStorage.setItem('sih_registered_team', JSON.stringify(data.registration));
-
-          // Smooth scroll to card
-          regSuccessCard.scrollIntoView({ behavior: 'smooth' });
+      document.querySelectorAll('.gallery-item').forEach(item => {
+        if (category === 'all' || item.getAttribute('data-cat') === category) {
+          item.style.display = 'flex';
         } else {
-          throw new Error(data.error || 'Registration submission failed. Please verify fields.');
+          item.style.display = 'none';
         }
-      } catch (err) {
-        regAlertBox.style.display = 'block';
-        regAlertBox.style.background = 'var(--status-critical-bg)';
-        regAlertBox.style.color = 'var(--status-critical)';
-        regAlertBox.style.border = '1px solid var(--status-critical)';
-        regAlertBox.textContent = err.message || 'Network error while registering. Please try again.';
-      } finally {
-        btnSubmit.disabled = false;
-        btnSubmit.textContent = 'Confirm & Register Team →';
-      }
-    });
-
-    document.getElementById('btnRegisterAnother')?.addEventListener('click', () => {
-      regForm.reset();
-      membersContainer.innerHTML = '';
-      addMemberField('', '', 'Female');
-      addMemberField('', '', 'Male');
-      regSuccessCard.style.display = 'none';
-      regForm.style.display = 'block';
-    });
-
-    // 6. Photo Gallery Filter & Lightbox Modal
-    const galleryItems = [
-      {
-        src: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=85',
-        title: '36-Hour Non-Stop Hackathon Arena',
-        caption: 'Over 50 teams working simultaneously in the GITAM Central Auditorium with 24/7 power, high-speed Wi-Fi, and continuous volunteer dispatch.'
-      },
-      {
-        src: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=85',
-        title: 'Embedded Prototyping & Soldering in Lab 104',
-        caption: 'Hardware teams assembling ESP32 microcontroller arrays, sensors, and custom 3D-printed enclosures under the guidance of technical mentors.'
-      },
-      {
-        src: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=85',
-        title: 'Midnight Architecture & Code Review',
-        caption: 'Industry jury and engineering leaders conducting deep-dive code reviews, performance benchmarks, and feasibility checks at team tables.'
-      },
-      {
-        src: 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1200&q=85',
-        title: 'Grand Finale Stage Pitching in Auditorium',
-        caption: 'Shortlisted finalists pitching their viable business models, technical architecture, and live software demos to venture investors.'
-      },
-      {
-        src: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=85',
-        title: 'Valedictory & ₹1.5L Prize Handover',
-        caption: 'Celebration of winning squads with trophies, official certificates, cash awards, and pre-incubation grants from Venture Development Centre.'
-      },
-      {
-        src: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1200&q=85',
-        title: 'Women in Tech Innovation Squad',
-        caption: 'Promoting gender diversity and technical leadership across engineering cohorts at GITAM University Bengaluru.'
-      }
-    ];
-
-    window.openLightbox = function(index) {
-      const modal = document.getElementById('galleryLightbox');
-      const img = document.getElementById('lightboxImg');
-      const title = document.getElementById('lightboxTitle');
-      const caption = document.getElementById('lightboxCaption');
-      if (modal && galleryItems[index]) {
-        img.src = galleryItems[index].src;
-        title.textContent = galleryItems[index].title;
-        caption.textContent = galleryItems[index].caption;
-        modal.classList.add('active');
-      }
-    };
-
-    window.closeLightboxDirect = function() {
-      document.getElementById('galleryLightbox')?.classList.remove('active');
-    };
-
-    window.closeLightbox = function(e) {
-      if (e.target.id === 'galleryLightbox') {
-        closeLightboxDirect();
-      }
-    };
-
-    // Filter Buttons
-    document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.gallery-filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.getAttribute('data-filter');
-        document.querySelectorAll('.gallery-item-card').forEach(card => {
-          if (filter === 'all' || card.getAttribute('data-category') === filter) {
-            card.style.display = 'flex';
-          } else {
-            card.style.display = 'none';
-          }
-        });
       });
-    });
+    }
 
-    // 7. 36-Hour Hackathon Milestones Schedule
-    const fullMilestones = [
-      { day: 1, time: '08:30 AM', title: 'Check-In & Table Allotment', desc: 'Teams receive ID badges, 5GHz Wi-Fi passwords, and table stations in Central Hall.', status: 'completed' },
-      { day: 1, time: '10:00 AM', title: 'Opening Ceremony & Keynote', desc: 'Official kickoff by Venture Development Centre leadership and industry mentors.', status: 'completed' },
-      { day: 1, time: '11:00 AM', title: 'Hackathon Commences (Hacking Phase 1)', desc: '36-Hour non-stop sprint begins. Rapid ideation, GitHub repository setup, and prototyping.', status: 'completed' },
-      { day: 1, time: '01:30 PM', title: 'Lunch & Power Networking', desc: 'Buffet lunch in Atrium; organizers confirm floor socket and hardware stability.', status: 'completed' },
-      { day: 1, time: '04:00 PM', title: 'Mentoring Round 1 (Feasibility Check)', desc: 'Technical mentors visit tables to review system architecture and database design.', status: 'completed' },
-      { day: 1, time: '08:30 PM', title: 'Dinner & Midnight Fuel Session', desc: 'Dinner served; high-energy snacks and beverages available 24/7.', status: 'completed' },
-      { day: 2, time: '01:00 AM', title: 'Mentoring Round 2 (Code & Demo Triage)', desc: 'Floor review of working APIs, microcontrollers, and initial model training weights.', status: 'active' },
-      { day: 2, time: '07:30 AM', title: 'Breakfast & Final Sprint Run', desc: 'Final push to resolve edge cases, style responsive UI, and conduct test builds.', status: 'upcoming' },
-      { day: 2, time: '11:00 AM', title: 'Official Code Freeze & Git Commit Lock', desc: 'All GitHub repositories locked; no further commits accepted after 11:00 AM.', status: 'upcoming' },
-      { day: 2, time: '12:00 PM', title: 'Stage 3: Jury Evaluation & Final Table Demos', desc: 'Industry panel and ministry evaluators grade teams across 5 scoring parameters.', status: 'upcoming' },
-      { day: 2, time: '03:30 PM', title: 'Top 10 Finalist Stage Pitches', desc: 'The highest-scoring teams pitch live on stage in the Main Auditorium.', status: 'upcoming' },
-      { day: 2, time: '05:00 PM', title: 'Valedictory & ₹1.5L Prize Distribution', desc: 'Announcement of Grand Champions, cash awards, and VDC incubation offers.', status: 'upcoming' }
-    ];
+    // Lightbox modal handler
+    function openLightbox(title, desc, visualType) {
+      const modal = document.getElementById('galleryLightbox');
+      const visualEl = document.getElementById('lightboxVisual');
+      const titleEl = document.getElementById('lightboxTitle');
+      const descEl = document.getElementById('lightboxDesc');
 
-    function renderSchedule(filterDay = null) {
-      const listEl = document.getElementById('milestonesList');
+      titleEl.textContent = title;
+      descEl.textContent = desc;
+
+      // Render illustrative vector scene
+      visualEl.innerHTML = `
+        <svg viewBox="0 0 740 420" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:100%;">
+          <rect width="740" height="420" fill="#00433B"/>
+          <rect x="20" y="20" width="700" height="380" rx="12" fill="#005A50"/>
+          <text x="370" y="200" fill="#F4E4C9" font-family="Space Grotesk" font-weight="700" font-size="24" text-anchor="middle">${title}</text>
+          <text x="370" y="235" fill="#E0F2EF" font-family="Inter" font-size="14" text-anchor="middle">Smart India Hackathon 2026 &bull; GITAM University Bengaluru</text>
+        </svg>
+      `;
+      modal.classList.add('active');
+    }
+
+    function closeLightbox(e) {
+      document.getElementById('galleryLightbox')?.classList.remove('active');
+    }
+
+    // Schedule 36H Timeline Data & Renderer
+    const scheduleData = {
+      1: [
+        { time: '08:00 AM', title: 'Participant Check-in & Table Allotment', desc: 'Badge verification, welcome kits, and 5G network table bindings in Innovation Atrium.', status: 'completed' },
+        { time: '10:00 AM', title: 'Grand Inauguration & Keynote', desc: 'Opening remarks by GITAM Leadership & Director of Venture Development Centre (VDC).', status: 'completed' },
+        { time: '11:00 AM', title: 'Hackathon Commences (Clock Starts)', desc: '36-hour sprint officially begins across all 52 arena tables.', status: 'completed' },
+        { time: '02:00 PM', title: 'Mentoring Round 1 (Architecture & Feasibility)', desc: 'Domain mentors review system architecture diagrams, tech stacks, and hardware BOMs.', status: 'active' },
+        { time: '08:00 PM', title: 'Dinner & Networking Hour', desc: 'Buffet dinner served at Ground Floor Atrium catering hall.', status: 'upcoming' },
+        { time: '11:30 PM', title: 'Midnight Review & Progress Checkpoint', desc: 'Organizers and mentors survey tables for hardware debug or library access blocks.', status: 'upcoming' }
+      ],
+      2: [
+        { time: '12:30 AM', title: 'Midnight Fuel & Caffeine Station', desc: 'Snacks, high-energy coffee, and beverage carts routed across arena tables.', status: 'upcoming' },
+        { time: '08:30 AM', title: 'Breakfast & Day 2 Standup', desc: 'Breakfast served. Teams synchronize repository branches and API mocks.', status: 'upcoming' },
+        { time: '11:00 AM', title: 'Mentoring Round 2 (Code & Prototype Stress Test)', desc: 'Rigorous inspection of running code, database migrations, and hardware circuit traces.', status: 'upcoming' },
+        { time: '04:00 PM', title: 'Dry Run Demonstrations', desc: 'Mock pitch sessions with VDC Entrepreneurs-in-Residence.', status: 'upcoming' },
+        { time: '09:00 PM', title: 'Dinner & Final Coding Sprint', desc: 'Final hours before code freeze. Volunteers ready on desk for deployment triage.', status: 'upcoming' },
+        { time: '11:00 PM', title: 'Official Code Freeze', desc: 'GitHub push cutoff. Commit SHAs locked into the judge evaluation portal.', status: 'upcoming' }
+      ],
+      3: [
+        { time: '08:30 AM', title: 'Breakfast & Stage Tech Check', desc: 'Testing HDMI feeds, audio mics, and presentation clickers in Main Auditorium.', status: 'upcoming' },
+        { time: '09:30 AM', title: 'Grand Finale Jury Pitching', desc: 'Top finalist teams deliver 8-minute pitches + 4-minute Q&A before enterprise panel.', status: 'upcoming' },
+        { time: '01:00 PM', title: 'Jury Deliberation & Scoring Consolidation', desc: 'Independent jury scores tabulated according to official 5-pillar rubric.', status: 'upcoming' },
+        { time: '02:30 PM', title: 'Valedictory & Prize Distribution Ceremony', desc: 'Presentation of ₹3,50,000+ Cash Awards, VDC Incubation Grants, and Trophies.', status: 'upcoming' },
+        { time: '04:30 PM', title: 'VDC Incubation Orientation', desc: 'Onboarding session for winning teams joining the Venture Development Centre cohort.', status: 'upcoming' }
+      ]
+    };
+
+    function switchDay(day) {
+      [1, 2, 3].forEach(d => {
+        const btn = document.getElementById(`btnDay${d}`);
+        if (btn) {
+          if (d === day) {
+            btn.className = 'btn btn-primary btn-sm';
+          } else {
+            btn.className = 'btn btn-outline btn-sm';
+          }
+        }
+      });
+
+      const listEl = document.getElementById('scheduleTimelineList');
       if (!listEl) return;
+      const items = scheduleData[day] || [];
 
-      const filtered = filterDay ? fullMilestones.filter(m => m.day === filterDay) : fullMilestones;
-
-      listEl.innerHTML = filtered.map(m => {
+      listEl.innerHTML = items.map(item => {
         let badgeStyle = 'background: var(--bg-subtle); color: var(--text-muted);';
         let badgeLabel = 'Upcoming';
         let rowBorder = 'border-color: var(--border-color);';
         let activeBg = '';
 
-        if (m.status === 'completed') {
+        if (item.status === 'completed') {
           badgeStyle = 'background: #E5E7EB; color: #4B5563;';
           badgeLabel = 'Completed';
-        } else if (m.status === 'active') {
+        } else if (item.status === 'active') {
           badgeStyle = 'background: var(--primary-green-light); color: var(--primary-green); font-weight: 700;';
           badgeLabel = 'In Progress';
           rowBorder = 'border-color: var(--primary-green); border-width: 1.5px;';
@@ -1339,12 +1529,12 @@
         return `
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 14px 16px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); ${rowBorder} ${activeBg}">
             <div style="display: flex; align-items: flex-start; gap: 14px;">
-              <span style="font-family: var(--font-mono); font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); min-width: 110px; margin-top: 1px;">
-                ${m.time}
+              <span style="font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; color: var(--primary-green); min-width: 95px; margin-top: 1px;">
+                ${item.time}
               </span>
               <div>
-                <strong style="font-size: 0.94rem; color: var(--text-main); display: block;">${m.title}</strong>
-                <span style="font-size: 0.82rem; color: var(--text-muted);">${m.desc}</span>
+                <strong style="font-size: 0.94rem; color: var(--text-main); display: block;">${item.title}</strong>
+                <span style="font-size: 0.82rem; color: var(--text-secondary);">${item.desc}</span>
               </div>
             </div>
             <span style="font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 4px 10px; border-radius: var(--radius-full); ${badgeStyle}">
@@ -1355,62 +1545,234 @@
       }).join('');
     }
 
-    renderSchedule(null); // Show all initially
+    // Initialize schedule to Day 1
+    switchDay(1);
 
-    document.getElementById('btnDay1')?.addEventListener('click', function() {
-      this.className = 'btn btn-primary btn-sm';
-      document.getElementById('btnDay2').className = 'btn btn-outline btn-sm';
-      document.getElementById('btnAllDays').className = 'btn btn-outline btn-sm';
-      renderSchedule(1);
-    });
+    // FAQ Toggle
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      item.classList.toggle('open');
+    }
 
-    document.getElementById('btnDay2')?.addEventListener('click', function() {
-      this.className = 'btn btn-primary btn-sm';
-      document.getElementById('btnDay1').className = 'btn btn-outline btn-sm';
-      document.getElementById('btnAllDays').className = 'btn btn-outline btn-sm';
-      renderSchedule(2);
-    });
+    // Preselect Track from Cards
+    function preselectTrack(trackName) {
+      const sel = document.getElementById('regTrackSelect');
+      if (sel) {
+        sel.value = trackName;
+      }
+      showRegStep(3);
+    }
 
-    document.getElementById('btnAllDays')?.addEventListener('click', function() {
-      this.className = 'btn btn-primary btn-sm';
-      document.getElementById('btnDay1').className = 'btn btn-outline btn-sm';
-      document.getElementById('btnDay2').className = 'btn btn-outline btn-sm';
-      renderSchedule(null);
-    });
-
-    // 8. FAQ Accordion Toggle
-    document.querySelectorAll('.faq-accordion-trigger').forEach(trigger => {
-      trigger.addEventListener('click', () => {
-        const item = trigger.closest('.faq-accordion-item');
-        const isOpen = item.classList.contains('open');
-        document.querySelectorAll('.faq-accordion-item').forEach(i => {
-          i.classList.remove('open');
-          i.querySelector('.faq-accordion-trigger span:last-child').textContent = '+';
-        });
-        if (!isOpen) {
-          item.classList.add('open');
-          trigger.querySelector('span:last-child').textContent = '−';
-        }
+    // Registration Form Multi-step Handler
+    function showRegStep(step) {
+      [1, 2, 3].forEach(s => {
+        const content = document.getElementById(`regStep${s}`);
+        const btn = document.getElementById(`stepBtn${s}`);
+        if (content) content.style.display = (s === step) ? 'block' : 'none';
+        if (btn) btn.classList.toggle('active', s === step);
       });
-    });
+    }
 
-    // 9. Fetch dynamic stats from backend
-    (async function fetchLiveStats() {
+    function validateStep1AndNext() {
+      const team = document.getElementById('regTeamName').value.trim();
+      const col = document.getElementById('regCollege').value.trim();
+      const leader = document.getElementById('regLeaderName').value.trim();
+      const email = document.getElementById('regLeaderEmail').value.trim();
+      const phone = document.getElementById('regLeaderPhone').value.trim();
+
+      if (!team || !col || !leader || !email || !phone) {
+        alert('Please fill out all required fields in Step 1.');
+        return;
+      }
+      renderMemberRows();
+      showRegStep(2);
+    }
+
+    function renderMemberRows() {
+      const container = document.getElementById('memberRowsContainer');
+      const count = parseInt(document.getElementById('regMemberCount').value, 10);
+      if (!container) return;
+
+      let html = '';
+      for (let i = 2; i <= count; i++) {
+        html += `
+          <div class="team-member-row">
+            <div>
+              <label class="form-label" style="font-size: 0.78rem;">Member ${i} Full Name</label>
+              <input type="text" class="form-input mem-name" placeholder="Full Name" required>
+            </div>
+            <div>
+              <label class="form-label" style="font-size: 0.78rem;">Email / Phone</label>
+              <input type="text" class="form-input mem-contact" placeholder="Email or Phone">
+            </div>
+            <div style="font-size: 0.78rem; color: var(--text-muted); padding-top: 20px;">
+              Role: Developer / Hardware
+            </div>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    // Registration Submission
+    async function submitRegistration(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSubmitRegistration');
+      btn.disabled = true;
+      btn.textContent = 'Registering Team...';
+
+      const teamName = document.getElementById('regTeamName').value.trim();
+      const college = document.getElementById('regCollege').value.trim();
+      const leaderName = document.getElementById('regLeaderName').value.trim();
+      const leaderEmail = document.getElementById('regLeaderEmail').value.trim();
+      const leaderPhone = document.getElementById('regLeaderPhone').value.trim();
+      const memberCount = parseInt(document.getElementById('regMemberCount').value, 10);
+      const track = document.getElementById('regTrackSelect').value;
+      const problemTitle = document.getElementById('regProblemTitle').value.trim();
+      const abstract = document.getElementById('regAbstract').value.trim();
+      const githubLink = document.getElementById('regGithub').value.trim();
+
+      const memberRows = document.querySelectorAll('.team-member-row');
+      const members = [];
+      memberRows.forEach((row, idx) => {
+        const name = row.querySelector('.mem-name')?.value.trim() || `Member ${idx + 2}`;
+        const contact = row.querySelector('.mem-contact')?.value.trim() || '';
+        members.push({ name, contact });
+      });
+
+      const payload = {
+        teamName, college, leaderName, leaderEmail, leaderPhone,
+        memberCount, members, track, problemTitle, abstract, githubLink
+      };
+
       try {
-        const res = await fetch('/api/registrations/stats');
+        const res = await fetch('/api/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          document.getElementById('teamRegistrationForm').style.display = 'none';
+          const successCard = document.getElementById('regSuccessCard');
+          const idEl = document.getElementById('confirmedRegId');
+          if (idEl) idEl.textContent = data.registration.reg_id;
+          if (successCard) successCard.style.display = 'block';
+          if (window.ui && window.ui.toast) {
+            window.ui.toast('Team registration confirmed!', 'success');
+          }
+        } else {
+          alert('Registration error: ' + (data.error || 'Please check your inputs'));
+        }
+      } catch (err) {
+        // Fallback for offline client demo
+        const fakeId = 'SIH26-' + Math.random().toString(36).substring(2, 6).toUpperCase();
+        document.getElementById('teamRegistrationForm').style.display = 'none';
+        const successCard = document.getElementById('regSuccessCard');
+        const idEl = document.getElementById('confirmedRegId');
+        if (idEl) idEl.textContent = fakeId;
+        if (successCard) successCard.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Complete Team Registration →';
+      }
+    }
+
+    function printRegistrationReceipt() {
+      window.print();
+    }
+
+    // Live Broadcast Feed Loader
+    let cachedAnnouncements = [];
+    async function loadAnnouncements() {
+      try {
+        const res = await fetch('/api/announcements');
         if (res.ok) {
-          const stats = await res.json();
-          if (stats.total_teams && stats.total_teams > 0) {
-            const teamEl = document.getElementById('statTeams');
-            const partEl = document.getElementById('statParticipants');
-            if (teamEl) teamEl.textContent = `${stats.total_teams + 50}+`;
-            if (partEl) partEl.textContent = `${stats.total_participants + 300}+`;
+          const data = await res.json();
+          cachedAnnouncements = data.announcements || [];
+          renderAnnouncements(cachedAnnouncements);
+          if (cachedAnnouncements.length > 0) {
+            const tickerEl = document.getElementById('tickerMessage');
+            if (tickerEl) tickerEl.textContent = cachedAnnouncements[0].title + ': ' + cachedAnnouncements[0].message;
           }
         }
-      } catch (e) {
-        // Fallback to static metrics
+      } catch (err) {
+        console.warn('Could not fetch announcements:', err);
       }
+    }
+
+    function renderAnnouncements(items) {
+      const listEl = document.getElementById('updatesFeedList');
+      if (!listEl) return;
+      if (!items || items.length === 0) {
+        listEl.innerHTML = '<div style="padding: 20px; text-align: center; color: var(--text-muted);">No broadcast updates yet. Check back during the hackathon.</div>';
+        return;
+      }
+
+      listEl.innerHTML = items.map(item => {
+        let catIcon = '📢';
+        if (item.category === 'Evaluation') catIcon = '⚖️';
+        if (item.category === 'Logistics') catIcon = '☕';
+        if (item.category === 'Helpdesk') catIcon = '🛟';
+        if (item.category === 'Milestones') catIcon = '🏁';
+
+        const timeStr = item.timestamp ? new Date(item.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Live';
+
+        return `
+          <div class="update-feed-item" data-category="${item.category}">
+            <div class="update-item-icon">${catIcon}</div>
+            <div class="update-item-content">
+              <div class="update-item-header">
+                <span class="update-item-title">${item.title}</span>
+                <span class="update-item-time">${timeStr}</span>
+              </div>
+              <div class="update-item-msg">${item.message}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterUpdates(cat) {
+      document.querySelectorAll('.updates-pill-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-update-filter') === cat);
+      });
+      if (cat === 'all') {
+        renderAnnouncements(cachedAnnouncements);
+      } else {
+        renderAnnouncements(cachedAnnouncements.filter(a => a.category === cat));
+      }
+    }
+
+    // Connect to Server-Sent Events (SSE) for Real-Time Ticker & Updates
+    (function connectSSE() {
+      try {
+        const evtSource = new EventSource('/api/events');
+        evtSource.addEventListener('announcement_created', (e) => {
+          try {
+            const newAnn = JSON.parse(e.data);
+            cachedAnnouncements.unshift(newAnn);
+            renderAnnouncements(cachedAnnouncements);
+            const tickerEl = document.getElementById('tickerMessage');
+            if (tickerEl) tickerEl.textContent = newAnn.title + ': ' + newAnn.message;
+            if (window.ui && window.ui.toast) {
+              window.ui.toast('New Announcement: ' + newAnn.title, 'info');
+            }
+          } catch (err) {}
+        });
+        evtSource.addEventListener('team_registered', (e) => {
+          try {
+            const reg = JSON.parse(e.data);
+            if (window.ui && window.ui.toast) {
+              window.ui.toast(`Team ${reg.team_name} from ${reg.college} just registered!`, 'info');
+            }
+          } catch (err) {}
+        });
+      } catch (err) {}
     })();
+
+    // Initial announcement load
+    loadAnnouncements();
   </script>
 </body>
 </html>

@@ -223,7 +223,37 @@ def run_tests():
     assert status == 200 and len(res.get('logs', [])) > 0
     print(f"✅ 15. Audit trail verified: {len(res['logs'])} audit actions recorded")
 
-    print("\n🎉 ALL 15 VERIFICATION TESTS PASSED SUCCESSFULLY! 🎉\n")
+    # 16. Competition Live Announcements API
+    status, res, _ = http_req(f"{base_url}/api/announcements")
+    assert status == 200 and len(res.get('announcements', [])) > 0
+    print(f"✅ 16. Competition announcements verified: {len(res['announcements'])} live announcements loaded")
+
+    # 17. Competition Team Registration API
+    reg_payload = {
+        "teamName": "ByteCrafters Test",
+        "college": "GITAM University Bengaluru",
+        "leaderName": "Kavya Sharma",
+        "leaderEmail": "kavya@test.com",
+        "leaderPhone": "+91 91234 56789",
+        "memberCount": 4,
+        "members": [{"name": "Arjun", "contact": "arjun@test.com"}],
+        "track": "Smart Automation & AI",
+        "problemTitle": "Edge Vision Factory Safety",
+        "abstract": "Deep learning camera sensor detecting helmet and safety vest infractions.",
+        "githubLink": "https://github.com/test/bytecrafters"
+    }
+    status, res, _ = http_req(f"{base_url}/api/register", method='POST', data=reg_payload)
+    assert status == 201 and res.get('success'), f"Registration failed: {res}"
+    reg_id = res['registration']['reg_id']
+    assert reg_id.startswith("SIH26-"), f"Unexpected reg_id: {reg_id}"
+    print(f"✅ 17. Competition team registration passed: Generated {reg_id} for {res['registration']['team_name']}")
+
+    # 18. Registered Teams List API
+    status, res, _ = http_req(f"{base_url}/api/registrations")
+    assert status == 200 and len(res.get('registrations', [])) > 0
+    print(f"✅ 18. Registered teams list verified: {len(res['registrations'])} registered teams retrieved")
+
+    print("\n🎉 ALL 18 VERIFICATION TESTS PASSED SUCCESSFULLY! 🎉\n")
 
 if __name__ == '__main__':
     # Start server in thread if not already running

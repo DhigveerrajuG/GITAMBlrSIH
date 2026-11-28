@@ -1,9 +1,9 @@
 # Community Standards & Repository Ruleset
 
-This ruleset governs code quality, contribution standards, and security constraints for the **SIH Support Desk** repository.
+This ruleset governs code quality, contribution standards, and security constraints for the **Smart India Hackathon 2026 Competition Portal & Support Desk** repository.
 
 ## 📌 Repository Description
-> **Lightweight, real-time issue reporting portal and organizer dashboard for on-ground hackathons, powered by Google Apps Script and Google Sheets.**
+> **Official Smart India Hackathon 2026 competition portal, team registration engine, live broadcast updates, and on-ground floor support desk for Venture Development Centre (VDC), GITAM Deemed to be University, Bengaluru.**
 
 ## 1. Governance & Standards
 - All contributors and AI assistants must uphold the standards set forth in [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md).

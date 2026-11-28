@@ -20,7 +20,7 @@ We actively maintain and provide security patches for the latest version on the 
 If you discover a security vulnerability in this project, **please do not disclose it publicly in an open GitHub issue.**
 
 Instead, please report it responsibly:
-1. **GitHub Private Security Advisory:** Open a report under [GitHub Security Advisories](https://github.com/DhigveerrajuG/GBlr26sIh/security/advisories) (if enabled).
+1. **GitHub Private Security Advisory:** Open a report under [GitHub Security Advisories](https://github.com/DhigveerrajuG/GITAMBlrSIH/security/advisories) (if enabled).
 2. **Direct Maintainer Contact:** Contact the repository maintainer:
    - **Lead Maintainer:** Dhigveerraju Gadde ([@DhigveerrajuG](https://github.com/DhigveerrajuG))
 

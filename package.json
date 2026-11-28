@@ -1,8 +1,8 @@
 {
-  "name": "sih-support-desk",
-  "version": "2.0.0",
-  "description": "Smart India Hackathon On-Ground Helpdesk & Issue Reporting Platform",
-  "main": "server.js",
+  "name": "gitam-blr-sih-2026",
+  "version": "2.5.0",
+  "description": "Smart India Hackathon 2026 competition portal, team registration engine, live updates feed, and on-ground floor support desk for Venture Development Centre (VDC), GITAM University Bengaluru.",
+  "main": "server.py",
   "scripts": {
     "start": "python server.py",
     "start:node": "node server.js",
@@ -11,11 +11,17 @@
   },
   "keywords": [
     "sih",
+    "sih2026",
+    "gitam",
+    "gitam-university",
+    "vdc",
     "hackathon",
+    "competition-portal",
+    "registration-system",
     "support-desk",
     "helpdesk",
-    "express",
-    "realtime"
+    "realtime",
+    "sqlite-wal"
   ],
   "author": "DhigveerrajuG",
   "license": "SEE LICENSE IN LICENSE"

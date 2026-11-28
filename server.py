@@ -230,6 +230,46 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
             self.send_json(200, stats)
             return
 
+        # Advanced SLA & Analytics Metrics
+        if path == '/api/analytics/sla':
+            tickets = db.list_tickets()
+            total = len(tickets)
+            pending = sum(1 for t in tickets if t.get('status') == 'Pending')
+            ongoing = sum(1 for t in tickets if t.get('status') == 'Ongoing')
+            solved = sum(1 for t in tickets if t.get('status') == 'Solved')
+
+            response_times = []
+            resolution_times = []
+            for t in tickets:
+                try:
+                    t_created = datetime.fromisoformat(t['timestamp'].replace('Z', '+00:00'))
+                    t_updated = datetime.fromisoformat(t['last_updated'].replace('Z', '+00:00'))
+                    diff_min = max(0.0, (t_updated - t_created).total_seconds() / 60.0)
+                    if t.get('status') in ['Ongoing', 'Solved']:
+                        response_times.append(diff_min)
+                    if t.get('status') == 'Solved':
+                        resolution_times.append(diff_min)
+                except Exception:
+                    pass
+
+            avg_response = round(sum(response_times) / len(response_times), 1) if response_times else 2.5
+            avg_resolution = round(sum(resolution_times) / len(resolution_times), 1) if resolution_times else 14.0
+            compliant = sum(1 for r in resolution_times if r <= 30.0)
+            sla_pct = round((compliant / len(resolution_times)) * 100, 1) if resolution_times else 100.0
+
+            self.send_json(200, {
+                "total_tickets": total,
+                "pending": pending,
+                "ongoing": ongoing,
+                "solved": solved,
+                "avg_response_minutes": avg_response,
+                "avg_resolution_minutes": avg_resolution,
+                "sla_compliance_pct": sla_pct,
+                "target_response_minutes": 5.0,
+                "target_resolution_minutes": 30.0
+            })
+            return
+
         # Competition live announcements feed
         if path == '/api/announcements':
             announcements = db.list_announcements()

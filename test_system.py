@@ -253,7 +253,12 @@ def run_tests():
     assert status == 200 and len(res.get('registrations', [])) > 0
     print(f"✅ 18. Registered teams list verified: {len(res['registrations'])} registered teams retrieved")
 
-    print("\n🎉 ALL 18 VERIFICATION TESTS PASSED SUCCESSFULLY! 🎉\n")
+    # 19. SLA & Analytics Metrics
+    status, res, _ = http_req(f"{base_url}/api/analytics/sla")
+    assert status == 200 and "avg_response_minutes" in res
+    print(f"✅ 19. SLA & Analytics metrics verified: {res['sla_compliance_pct']}% SLA compliance")
+
+    print("\n🎉 ALL 19 VERIFICATION TESTS PASSED SUCCESSFULLY! 🎉\n")
 
 if __name__ == '__main__':
     # Start server in thread if not already running

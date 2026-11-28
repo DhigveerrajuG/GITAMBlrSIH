@@ -1,6 +1,7 @@
-# Smart India Hackathon 2026 — Competition Portal & Support Desk
+# Smart India Hackathon 2026 — Campus Selection & Support Desk
 
-> **Official competition platform, team registration portal, live broadcast updates, and real-time floor support desk for Smart India Hackathon (SIH 2026) — Bengaluru Regional Edition.**  
+> **Official competition platform, team registration portal, live arena broadcast, and real-time floor support desk for Smart India Hackathon (SIH 2026) — Campus Selection Edition.**  
+> **Exclusively for currently enrolled students of GITAM Deemed to be University, Bengaluru Campus.**  
 > Organized by the **Venture Development Centre (VDC)**, **GITAM Deemed to be University, Bengaluru Campus**.  
 > Developed by **DhigveerrajuG**.
 
@@ -8,7 +9,7 @@
 
 ## 📌 Overview
 
-This platform is a unified, high-performance web system designed for the **36-Hour Smart India Hackathon 2026** hosted at the GITAM University Bengaluru campus. It serves as both the **public competition showcase** (team registration, cash prizes, live updates, scale metrics, hall of fame, photo gallery, 36H schedule, challenge tracks) and the **operational command engine** (floor ticket dispatch, volunteer mobile console, real-time SSE broadcasts, and SLA telemetry).
+This platform is a unified, high-performance web system designed for the **36-Hour Smart India Hackathon 2026 Campus Internal Selection Hackathon** hosted at the GITAM University Bengaluru campus. It serves as both the **campus competition showcase** (GITAM team registration, campus cash prizes, national nominations, arena updates, scale metrics, hall of fame, photo gallery, 36H schedule, challenge tracks) and the **operational command engine** (floor ticket dispatch, volunteer mobile console, real-time SSE broadcasts, and SLA telemetry).
 
 Runs with **zero external dependencies** using Python standard library (`http.server`, `sqlite3` WAL mode, `threading`) with sub-millisecond response times.
 
@@ -16,20 +17,20 @@ Runs with **zero external dependencies** using Python standard library (`http.se
 
 ## 🚀 Key Platform Capabilities
 
-### 1. 🏛️ Public Competition Portal (`index.html`)
-* **Team Registration Engine**: Complete 3-step interactive team registration with dynamic member rows (3–6 members), track selection, problem abstract submission, and instant official ID generation (`SIH26-XXXX`) with printable receipts.
-* **Live Broadcast Wire & Ticker**: Real-time announcement marquee and filterable update cards powered by Server-Sent Events (SSE).
-* **Hackathon Scale & Numbers**: Dynamic metric cards tracking **150+ shortlisted teams**, **900+ student innovators**, **36 non-stop hours**, **₹3,50,000+ cash prizes**, **50+ industry mentors**, and **12 national problem statements**.
-* **Cash Prizes & VDC Incubation Grants**:
-  * 🥇 **Grand Champion (1st Place)**: ₹1,00,000 Cash + VDC Seed Incubation Grant (up to ₹2,50,000) + National Trophy & Medals.
-  * 🥈 **1st Runner-Up (2nd Place)**: ₹75,000 Cash + $5,000 AWS Cloud Credits.
-  * 🥉 **2nd Runner-Up (3rd Place)**: ₹50,000 Cash + Hardware Maker Passes.
-  * 🏆 **4x Track Champions**: ₹25,000 each (₹1,00,000 total across Healthcare, CleanTech, AgriTech, and AI).
-  * 🌟 **Special Category Awards**: Best All-Women Team (₹15,000), Best Hardware/IoT Hack (₹15,000), Most Sustainable Solution (₹10,000).
-  * **Historical Prize Growth**: 3-year progression table (SIH 2024 to 2026).
-* **Hall of Fame (Previous Winners & Runners-Up)**: Filterable showcase highlighting winning teams, colleges, project abstracts, tech stacks, and prize earnings from SIH 2025 (*Team NeuralPulse*, *Team AgroSense*, *Team AeroShield*) and SIH 2024 (*Team CyberSentinels*, *Team CleanWaterAI*, *Team BioTrack*).
-* **Interactive Photo Gallery**: Category-filtered visual memories (*Arena Hacking*, *Jury Mentorship*, *Hardware Lab 104*, *Award Ceremony*) with a responsive Lightbox modal viewer.
-* **36-Hour Hackathon Roadmap**: Day 1, Day 2, and Day 3 interactive milestone tabs with status badges and live code freeze countdown.
+### 1. 🏛️ Campus Competition Portal (`index.html`)
+* **Exclusive GITAM Team Registration**: Complete 3-step interactive team registration with student roll number verification (`VU21CSEN...`), department selection, dynamic member rows (3–6 members), track selection, and instant official ID generation (`SIH26-GXXX`) with printable receipts.
+* **Arena Broadcast Wire & Ticker**: Clean announcement marquee and filterable update cards powered by Server-Sent Events (SSE).
+* **Campus Hackathon Scale & Numbers**: Dynamic metric cards tracking **50+ shortlisted campus teams**, **300+ student innovators**, **36 continuous hours**, **₹1,50,000+ direct cash prizes**, **25+ faculty/industry mentors**, and **Top winning teams nominated to National SIH 2026**.
+* **Campus Cash Prizes & VDC Incubation Grants**:
+  * 🥇 **Campus Champion (1st Place)**: ₹50,000 Cash + Official Nomination to National SIH 2026 representing GITAM Bengaluru + VDC Seed Incubation Grant (up to ₹2,50,000) + Champion Trophy & Medals.
+  * 🥈 **1st Runner-Up (2nd Place)**: ₹30,000 Cash + National SIH Reserve Nomination + $5,000 AWS Cloud Credits.
+  * 🥉 **2nd Runner-Up (3rd Place)**: ₹20,000 Cash + Hardware Maker Passes & Prototyping Lab Access.
+  * 🏆 **4x Track Champions**: ₹10,000 each (₹40,000 total across Healthcare, CleanTech, AgriTech, and AI).
+  * 🌟 **Special Campus Citations**: Best All-Women Team (₹10,000), Best Freshman/1st-Year Hack (₹10,000), Best Hardware/IoT Hack (₹10,000).
+  * **Campus Prize Progression**: 3-year progression table (SIH 2024 to 2026).
+* **Hall of Fame (GITAM Bengaluru Campus Innovators)**: Filterable showcase highlighting past campus winning student teams from previous internal editions (*Team CleanWaterAI*, *Team AgroDrone GITAM*, *Team MediPulse*, *Team CyberMesh*, *Team SmartGrid IoT*, *Team BioTrack*).
+* **Campus Photo Gallery**: Category-filtered visual memories (*Innovation Atrium*, *Faculty Mentorship*, *Hardware Lab 104*, *Award Ceremony*) with a responsive Lightbox modal viewer.
+* **36-Hour Hackathon Roadmap**: Day 1, Day 2, and Day 3 interactive milestone tabs with status badges and code freeze countdown.
 * **6 Challenge Problem Tracks**: Problem statements with difficulty ratings, ministry sponsors, and direct track registration.
 * **VDC Startup Ecosystem**: Overview of incubation facilities, patent filing support, and campus location map on Doddaballapur Road, Bengaluru.
 

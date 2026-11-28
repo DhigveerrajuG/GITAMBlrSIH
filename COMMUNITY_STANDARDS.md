@@ -4,30 +4,29 @@
 
 ### Short Description (Optimized for GitHub "About" Box - 350 chars max)
 ```text
-Official Smart India Hackathon 2026 competition portal, team registration engine, live broadcast updates, and on-ground floor support desk for Venture Development Centre (VDC), GITAM Deemed to be University, Bengaluru.
+Official Smart India Hackathon 2026 campus selection portal, team registration engine, and on-ground floor support desk exclusively for students of GITAM Deemed to be University, Bengaluru Campus.
 ```
 
 ### Website URL (for GitHub "About" Box)
 ```text
-https://github.com/DhigveerrajuG/GITAMBlrSIH
+https://dhigveerrajug.github.io/GITAMBlrSIH/
 ```
-*(Or your live deployment URL when hosted)*
 
 ### Suggested Topics & Tags (for GitHub "About" Box)
 ```text
-sih, sih2026, smart-india-hackathon, gitam, gitam-university, vdc, hackathon, competition-portal, registration-system, support-desk, helpdesk, realtime, python, sqlite-wal, vanilla-js
+sih, sih2026, smart-india-hackathon, gitam, gitam-bengaluru, gitam-university, vdc, campus-hackathon, registration-system, support-desk, helpdesk, realtime, python, sqlite-wal
 ```
 
 ---
 
 ### Concise One-Liner
 ```text
-Smart India Hackathon 2026 competition portal, team registration, and on-ground floor support platform for VDC, GITAM University Bengaluru.
+Smart India Hackathon 2026 campus internal hackathon & support desk exclusively for GITAM University Bengaluru students.
 ```
 
 ### Feature-Focused Description
 ```text
-A unified, zero-dependency competition portal featuring online team registration, live announcement broadcast wire, cash prizes showcase, hall of fame, photo gallery, 36H schedule, and real-time floor support desk for Smart India Hackathon 2026 at GITAM University Bengaluru.
+A unified, zero-dependency competition portal featuring online team registration, campus cash prizes, national nominations, hall of fame, photo gallery, 36H schedule, and real-time floor support desk for Smart India Hackathon 2026 at GITAM University Bengaluru.
 ```
 
 ---

@@ -191,7 +191,7 @@ def seed_default_announcements():
         ("Hardware Lab 104 Stocked", "New batch of ESP32-S3 boards, relay modules, and logic analyzers available for checkout.", "Logistics", "Normal"),
         ("Wi-Fi AP Optimization", "High-density 5GHz Arena network refreshed. Team SSID 'SIH-GITAM-5G' with zero port throttle.", "Helpdesk", "Normal"),
         ("VDC Incubation Pitch Slot Allotment", "Top 15 shortlisted teams will be invited to pitch before angel investors on Day 2.", "Milestones", "High"),
-        ("Midnight Energy Fuel & Snacks", "Hot beverages, fresh snacks, and caffeine fuel served at Ground Floor Atrium from 12:30 AM.", "Logistics", "Normal")
+        ("Hardware Lab 104 Diagnostic Desk Open", "Oscilloscopes, logic analyzers, and sensor calibration kits available for checkout with student ID.", "Logistics", "Normal")
     ]
     with get_connection() as conn:
         cursor = conn.cursor()

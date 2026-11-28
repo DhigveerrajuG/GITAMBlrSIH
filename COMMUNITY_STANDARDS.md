@@ -4,7 +4,7 @@
 
 ### Short Description (Optimized for GitHub "About" Box - 350 chars max)
 ```text
-Official Smart India Hackathon 2026 campus selection portal, team registration engine, and on-ground floor support desk exclusively for students of GITAM Deemed to be University, Bengaluru Campus.
+Official Smart India Hackathon 2026 campus selection portal, 24H registration engine, and on-ground support desk exclusively for students of GITAM Deemed to be University, Bengaluru Campus.
 ```
 
 ### Website URL (for GitHub "About" Box)
@@ -26,7 +26,7 @@ Smart India Hackathon 2026 campus internal hackathon & support desk exclusively 
 
 ### Feature-Focused Description
 ```text
-A unified, zero-dependency competition portal featuring online team registration, campus cash prizes, national nominations, hall of fame, photo gallery, 36H schedule, and real-time floor support desk for Smart India Hackathon 2026 at GITAM University Bengaluru.
+A unified, zero-dependency competition portal featuring online team registration, ₹50K campus cash prizes (Hardware & Software), national selection pathway, hall of fame, photo gallery, 24H schedule, and real-time support desk for Smart India Hackathon 2026 at GITAM University Bengaluru.
 ```
 
 ---

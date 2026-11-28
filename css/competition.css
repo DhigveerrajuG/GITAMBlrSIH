@@ -5,23 +5,37 @@
    Coral (#DD736E), Mellow Yellow (#E0B541), Wide Blue (#5E95CD)
    ========================================================================== */
 
-/* Navigation Header */
+/* Navigation Header — Mobile & Desktop Responsive (Non-fixed/Smooth flow) */
 .comp-navbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 14px 28px;
+  padding: 14px 24px;
   background: var(--bg-surface-glass);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   margin-bottom: 24px;
-  position: sticky;
-  top: 14px;
+  position: relative;
   z-index: 90;
   box-shadow: 0 4px 20px rgba(0, 115, 102, 0.05);
+  transition: all var(--transition-fast);
+}
+
+@media (max-width: 768px) {
+  .comp-navbar {
+    position: relative;
+    top: 0;
+    margin: 0 0 16px 0;
+    padding: 10px 14px;
+    padding-left: max(14px, env(safe-area-inset-left));
+    padding-right: max(14px, env(safe-area-inset-right));
+    border-radius: var(--radius-md);
+    flex-wrap: wrap;
+    gap: 10px;
+  }
 }
 
 .comp-brand {
@@ -91,6 +105,34 @@
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+@media (max-width: 768px) {
+  .comp-brand {
+    gap: 10px;
+  }
+  .comp-brand-logo {
+    height: 36px;
+  }
+  .comp-brand-titles h1 {
+    font-size: 1.02rem;
+  }
+  .comp-brand-titles p {
+    font-size: 0.70rem;
+  }
+  .comp-nav-ctas {
+    width: 100%;
+    display: flex;
+    gap: 8px;
+  }
+  .comp-nav-ctas .btn {
+    flex: 1 1 auto;
+    font-size: 0.76rem;
+    padding: 7px 10px;
+    text-align: center;
+    justify-content: center;
+    white-space: nowrap;
+  }
 }
 
 /* Floating Ticker Bar */
@@ -508,6 +550,141 @@
 }
 
 /* ===================== CASH PRIZES & REWARDS ===================== */
+.prizes-two-track-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+@media (max-width: 820px) {
+  .prizes-two-track-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.track-podium-card {
+  background: #FFFFFF;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 32px 28px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 115, 102, 0.05);
+  transition: all var(--transition-fast);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.track-podium-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 115, 102, 0.1);
+}
+
+.track-podium-card.hardware {
+  border-color: #E0B541;
+}
+
+.track-podium-card.hardware::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #D97706, #E0B541, #FDE68A);
+}
+
+.track-podium-card.software {
+  border-color: var(--primary-green);
+}
+
+.track-podium-card.software::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #00433B, var(--primary-green), #34D399);
+}
+
+.track-podium-tier {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.track-podium-tier.winner {
+  background: #FEF3C7;
+  border-color: #FCD34D;
+}
+
+.track-podium-tier.runner {
+  background: #F1F5F9;
+  border-color: #CBD5E1;
+}
+
+.tier-amount {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1;
+}
+
+.track-podium-tier.winner .tier-amount {
+  color: #B45309;
+}
+
+.track-podium-tier.runner .tier-amount {
+  color: #334155;
+}
+
+/* Government Problem Statement Official Portal Banner */
+.gov-ps-banner {
+  background: linear-gradient(135deg, #00433B 0%, var(--primary-green) 100%);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 32px 36px;
+  margin-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  box-shadow: 0 8px 30px rgba(0, 115, 102, 0.15);
+}
+
+.gov-ps-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gitam-beige);
+  color: var(--primary-green-dark);
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 0.96rem;
+  padding: 14px 26px;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.gov-ps-btn:hover {
+  transform: translateY(-2px);
+  background: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
 .prizes-grid-hero {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

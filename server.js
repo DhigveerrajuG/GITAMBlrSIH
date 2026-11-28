@@ -507,7 +507,7 @@ const server = http.createServer(async (req, res) => {
       leader_phone: (data.leaderPhone || '').trim(),
       member_count: parseInt(data.memberCount, 10) || 4,
       members: data.members || [],
-      track: (data.track || 'Smart Automation & AI').trim(),
+      track: (data.track || 'Hardware Track').trim(),
       problem_title: (data.problemTitle || '').trim(),
       abstract: (data.abstract || '').trim(),
       github_link: (data.githubLink || '').trim(),

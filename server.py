@@ -432,19 +432,19 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
         # Competition Team Registration
         if path == '/api/register':
             team_name = (body.get('teamName') or body.get('team_name', '')).strip()[:100]
-            college = (body.get('college', '')).strip()[:150]
+            college = (body.get('college') or "GITAM Deemed to be University, Bengaluru Campus").strip()[:150]
             leader_name = (body.get('leaderName') or body.get('leader_name', '')).strip()[:100]
-            leader_email = (body.get('leaderEmail') or body.get('leader_email', '')).strip()[:120]
+            leader_email = (body.get('leaderEmail') or body.get('leader_email') or f"lead@{team_name.lower().replace(' ', '')}.gitam.in").strip()[:120]
             leader_phone = (body.get('leaderPhone') or body.get('leader_phone', '')).strip()[:30]
             member_count = int(body.get('memberCount') or body.get('member_count', 4))
             members = body.get('members', [])
-            track = (body.get('track', 'Smart Automation')).strip()[:100]
+            track = (body.get('track', 'Hardware Track')).strip()[:100]
             problem_title = (body.get('problemTitle') or body.get('problem_title', '')).strip()[:200]
             abstract = (body.get('abstract', '')).strip()[:3000]
             github_link = (body.get('githubLink') or body.get('github_link', '')).strip()[:250]
 
-            if not team_name or not college or not leader_name or not leader_email:
-                self.send_error_json(400, "Missing required fields: teamName, college, leaderName, and leaderEmail are mandatory.")
+            if not team_name or not leader_name:
+                self.send_error_json(400, "Missing required fields: teamName and leaderName are mandatory.")
                 return
 
             try:

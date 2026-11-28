@@ -237,7 +237,7 @@ def run_tests():
         "leaderPhone": "+91 91234 56789",
         "memberCount": 4,
         "members": [{"name": "Arjun", "contact": "arjun@test.com"}],
-        "track": "Smart Automation & AI",
+        "track": "Hardware Track",
         "problemTitle": "Edge Vision Factory Safety",
         "abstract": "Deep learning camera sensor detecting helmet and safety vest infractions.",
         "githubLink": "https://github.com/test/bytecrafters"

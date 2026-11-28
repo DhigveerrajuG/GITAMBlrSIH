@@ -3,7 +3,7 @@
 This ruleset governs code quality, contribution standards, and security constraints for the **Smart India Hackathon 2026 Competition Portal & Support Desk** repository.
 
 ## 📌 Repository Description
-> **Official Smart India Hackathon 2026 competition portal, team registration engine, live broadcast updates, and on-ground floor support desk for Venture Development Centre (VDC), GITAM Deemed to be University, Bengaluru.**
+> **Official Smart India Hackathon 2026 competition portal, team registration engine, live broadcast updates, and on-ground support desk for Venture Development Centre (VDC), GITAM Deemed to be University, Bengaluru.**
 
 ## 1. Governance & Standards
 - All contributors and AI assistants must uphold the standards set forth in [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md).

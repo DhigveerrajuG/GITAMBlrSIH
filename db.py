@@ -791,8 +791,8 @@ def create_registration(
             "created_at": now
         }
 
-def list_registrations(limit: int = 200) -> List[Dict[str, Any]]:
-    """List recent event registrations."""
+def list_registrations(limit: int = 5000) -> List[Dict[str, Any]]:
+    """List all event registrations."""
     with get_connection() as conn:
         cursor = conn.cursor()
         cursor.execute("""

@@ -34,10 +34,8 @@
           <li><a href="#prizesSection" class="comp-nav-link">Prizes</a></li>
           <li><a href="#winnersSection" class="comp-nav-link">Hall of Fame</a></li>
           <li><a href="#scheduleSection" class="comp-nav-link">Schedule</a></li>
-          <li><a href="#tracksSection" class="comp-nav-link">Tracks</a></li>
           <li><a href="#registerSection" class="comp-nav-link">Register</a></li>
-          <li><a href="#helpdeskSection" class="comp-nav-link">Support Desk</a></li>
-          <li><a href="#faqSection" class="comp-nav-link">FAQ</a></li>
+          <li><a href="report.html" class="comp-nav-link">Support Desk</a></li>
         </ul>
       </nav>
 
@@ -299,6 +297,27 @@
           </a>
         </div>
       </div>
+
+      <!-- Government Problem Statements Banner -->
+      <div class="gov-ps-banner" style="margin-top: 20px;">
+        <div style="max-width: 680px;">
+          <div style="font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; background: rgba(255, 255, 255, 0.2); padding: 4px 12px; border-radius: var(--radius-full); display: inline-block; margin-bottom: 10px;">
+            Official SIH Guidelines
+          </div>
+          <h3 style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 800; margin-bottom: 8px;">
+            Problem Statements are Given Only by the Government
+          </h3>
+          <p style="font-size: 0.92rem; line-height: 1.55; opacity: 0.95; margin: 0;">
+            All challenge problem statements are published exclusively by ministries, departments, and PSUs on the official <strong>Smart India Hackathon</strong> government portal (<code style="color: #FDE68A; background: rgba(0,0,0,0.2); padding: 2px 6px; border-radius: 4px;">sih.gov.in</code>). 
+            Student teams must select a verified problem statement from either the Hardware or Software category directly from the Government website.
+          </p>
+        </div>
+        <div>
+          <a href="https://www.sih.gov.in/" target="_blank" rel="noopener noreferrer" class="gov-ps-btn">
+            View Official Problem Statements on sih.gov.in &nearr;
+          </a>
+        </div>
+      </div>
     </section>
 
         <!-- Section: Hall of Fame (Compact Single-Row Strip) -->
@@ -370,97 +389,6 @@
 
         <!-- Schedule Items List -->
         <div id="scheduleTimelineList" style="display: grid; gap: 12px;"></div>
-      </div>
-    </section>
-
-    <!-- Section: Only Two Tracks (Hardware & Software) & Government Problem Statements -->
-    <section class="portal-section" id="tracksSection">
-      <div class="portal-section-head">
-        <span class="section-eyebrow">Competition Categories</span>
-        <h2 class="section-heading">Hardware &amp; Software Tracks</h2>
-        <p class="section-subtext">
-          The internal hackathon is organized strictly into two tracks: <strong>Hardware</strong> and <strong>Software</strong>. Problem statements are provided exclusively by the Government on their official portal.
-        </p>
-      </div>
-
-      <!-- Two Category Cards Grid -->
-      <div class="tracks-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
-        <!-- Hardware Track -->
-        <div class="track-card" style="border-top: 4px solid #E0B541;">
-          <div>
-            <div class="track-head">
-              <div class="track-icon-box" style="background: #FEF3C7; color: #B45309;">🔌</div>
-              <div>
-                <h4>Hardware Track</h4>
-                <span class="badge" style="background: #FEF3C7; color: #B45309;">Track 01</span>
-              </div>
-            </div>
-            <p class="track-desc">
-              Physical embedded computing, IoT sensor networks, robotics, microcontrollers (ESP32, STM32, Arduino, Raspberry Pi), wearable electronics, and hardware automation. 
-              Teams have access to <strong>Hardware Lab 104</strong> for oscilloscopes, soldering irons, and component testing.
-            </p>
-            <div class="track-challenges-list">
-              <strong>Track Scope &amp; Lab Access:</strong>
-              &bull; PCB debugging, sensor calibrations &amp; embedded firmware<br>
-              &bull; 24/7 access to test equipment and component checkout in Room 104
-            </div>
-          </div>
-          <div class="track-foot" style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
-            <div>
-              <span style="font-family: var(--font-mono); font-size: 0.84rem; font-weight: 700; color: #B45309; display: block;">Winner: ₹15K &bull; Runner: ₹10K</span>
-            </div>
-            <a href="#registerSection" onclick="preselectTrack('Hardware')" class="btn btn-outline btn-sm">Select Hardware &rarr;</a>
-          </div>
-        </div>
-
-        <!-- Software Track -->
-        <div class="track-card" style="border-top: 4px solid var(--primary-green);">
-          <div>
-            <div class="track-head">
-              <div class="track-icon-box" style="background: var(--primary-green-light); color: var(--primary-green);">💻</div>
-              <div>
-                <h4>Software Track</h4>
-                <span class="badge" style="background: var(--primary-green-light); color: var(--primary-green);">Track 02</span>
-              </div>
-            </div>
-            <p class="track-desc">
-              Web applications, mobile systems, AI/ML models, cloud infrastructure, cybersecurity utilities, blockchain architectures, and data pipelines. 
-              Teams leverage high-speed 5GHz arena Wi-Fi, collaborative Git repositories, and local deployment servers.
-            </p>
-            <div class="track-challenges-list">
-              <strong>Track Scope &amp; Infrastructure:</strong>
-              &bull; Full-stack architecture, API integration &amp; machine learning deployment<br>
-              &bull; Dedicated gigabit connectivity and technical mentor code reviews
-            </div>
-          </div>
-          <div class="track-foot" style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
-            <div>
-              <span style="font-family: var(--font-mono); font-size: 0.84rem; font-weight: 700; color: var(--primary-green); display: block;">Winner: ₹15K &bull; Runner: ₹10K</span>
-            </div>
-            <a href="#registerSection" onclick="preselectTrack('Software')" class="btn btn-primary btn-sm">Select Software &rarr;</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Government Problem Statements Banner -->
-      <div class="gov-ps-banner">
-        <div style="max-width: 680px;">
-          <div style="font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; background: rgba(255, 255, 255, 0.2); padding: 4px 12px; border-radius: var(--radius-full); display: inline-block; margin-bottom: 10px;">
-            Official SIH Guidelines
-          </div>
-          <h3 style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 800; margin-bottom: 8px;">
-            Problem Statements are Given Only by the Government
-          </h3>
-          <p style="font-size: 0.92rem; line-height: 1.55; opacity: 0.95; margin: 0;">
-            All challenge problem statements are published exclusively by ministries, departments, and PSUs on the official <strong>Smart India Hackathon</strong> government portal (<code style="color: #FDE68A; background: rgba(0,0,0,0.2); padding: 2px 6px; border-radius: 4px;">sih.gov.in</code>). 
-            Student teams must select a verified problem statement from either the Hardware or Software category directly from the Government website.
-          </p>
-        </div>
-        <div>
-          <a href="https://www.sih.gov.in/" target="_blank" rel="noopener noreferrer" class="gov-ps-btn">
-            View Official Problem Statements on sih.gov.in &nearr;
-          </a>
-        </div>
       </div>
     </section>
 
@@ -675,182 +603,6 @@
           <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
             <button class="btn btn-outline" onclick="printRegistrationReceipt()">🖨️ Print Confirmation</button>
             <a href="#helpdeskSection" class="btn btn-primary">Go to Support Desk &rarr;</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section: Support Desk & On-Ground Operations -->
-    <section class="portal-section" id="helpdeskSection">
-      <div class="portal-section-head">
-        <span class="section-eyebrow">On-Ground Support</span>
-        <h2 class="section-heading">24/7 Campus Support Desk &amp; Rapid Table Support</h2>
-        <p class="section-subtext">
-          Facing hardware faults, power breaker trips, network drops, or need mentor evaluation? Our on-ground volunteer squad dispatches to your table within 3 minutes.
-        </p>
-      </div>
-
-      <!-- Quick Issue Categories to report.html -->
-      <div class="categories-grid" style="margin-bottom: 28px;">
-        <!-- 1. Wi-Fi & Network -->
-        <div class="category-card">
-          <div>
-            <div class="category-icon-wrap">🌐</div>
-            <h4>Internet &amp; Wi-Fi</h4>
-            <p>Access point restarts, 5GHz credentials, DNS configuration, and GitHub push network troubleshooting.</p>
-          </div>
-          <a href="report.html?cat=wifi" class="category-link">Report Wi-Fi Issue &rarr;</a>
-        </div>
-
-        <!-- 2. Power & Electrical -->
-        <div class="category-card">
-          <div>
-            <div class="category-icon-wrap">⚡</div>
-            <h4>Power &amp; Spike Guards</h4>
-            <p>Tripped circuit breakers, loose sockets, spark hazards, and replacement heavy-duty spike guards.</p>
-          </div>
-          <a href="report.html?cat=power" class="category-link">Report Power Issue &rarr;</a>
-        </div>
-
-        <!-- 3. Hardware & Components -->
-        <div class="category-card">
-          <div>
-            <div class="category-icon-wrap">🔌</div>
-            <h4>Hardware &amp; Spares</h4>
-            <p>ESP32, Arduino boards, sensor modules, jumper cables, multimeters, and soldering station in Room 104.</p>
-          </div>
-          <a href="report.html?cat=hardware" class="category-link">Request Hardware &rarr;</a>
-        </div>
-
-        <!-- 4. Mentorship & Judging -->
-        <div class="category-card">
-          <div>
-            <div class="category-icon-wrap">👥</div>
-            <h4>Mentors &amp; Support</h4>
-            <p>Technical architecture review, Docker/cloud debugging, and table evaluation queue clarification.</p>
-          </div>
-          <a href="report.html?cat=tech" class="category-link">Request Tech Mentor &rarr;</a>
-        </div>
-      </div>
-
-      <!-- Support Desk Guide Details -->
-      <div class="guide-two-col">
-        <div style="background: #FFFFFF; border: 1.5px solid var(--border-color); border-radius: var(--radius-lg); padding: 28px; box-shadow: 0 4px 16px rgba(0, 115, 102, 0.04);">
-          <div style="font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary-green); margin-bottom: 6px;">On-Ground Presence</div>
-          <h4 style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 12px;">Central Support Desk &amp; Labs</h4>
-          <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px;">
-            The central Support Desk is situated in the <strong>Ground Floor Academic Atrium</strong>, staffed 24/7 by VDC student volunteers.
-            Spare electronic components, sensors, oscilloscopes, and soldering equipment can be checked out at <strong>Hardware Lab 104</strong> with your Student ID.
-          </p>
-          <div style="font-size: 0.82rem; color: var(--text-muted); padding-top: 12px; border-top: 1px solid var(--border-color);">
-            Safety Alert: Report damaged sockets or sparking cables immediately via <a href="report.html?cat=power" style="color: var(--primary-green); font-weight: 600;">Report Form</a>.
-          </div>
-        </div>
-
-        <div style="background: #FFFFFF; border: 1.5px solid var(--border-color); border-radius: var(--radius-lg); padding: 28px; box-shadow: 0 4px 16px rgba(0, 115, 102, 0.04); display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <div style="font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 6px;">Staff Triage</div>
-            <h4 style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 12px;">Volunteer &amp; Mentor Console</h4>
-            <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px;">
-              Table support volunteers and technical mentors claim open table complaints, post live dispatch status, broadcast arena announcements, and log resolution remarks from the Command Center.
-            </p>
-          </div>
-          <div>
-            <a href="admin.html" class="btn btn-outline" style="width: 100%; font-weight: 600; justify-content: center;">
-              Launch Command Center &rarr;
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section: Rules, Judging Rubric & FAQs (For GITAM Bengaluru Students) -->
-    <section class="portal-section" id="faqSection">
-      <div class="portal-section-head">
-        <span class="section-eyebrow">Campus Guidelines</span>
-        <h2 class="section-heading">Eligibility &amp; Frequently Asked Questions</h2>
-        <p class="section-subtext">
-          Key rules and guidelines for GITAM Bengaluru students competing in the 24-hour campus internal hackathon.
-        </p>
-      </div>
-
-      <!-- Judging Rubric Breakdown -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 32px;">
-        <div style="background: #FFFFFF; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 18px; text-align: center;">
-          <div style="font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; color: var(--primary-green); margin-bottom: 4px;">30%</div>
-          <div style="font-size: 0.88rem; font-weight: 700; color: var(--text-main); margin-bottom: 4px;">Innovation &amp; Novelty</div>
-          <div style="font-size: 0.76rem; color: var(--text-muted);">Uniqueness of approach solving government problem statement</div>
-        </div>
-
-        <div style="background: #FFFFFF; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 18px; text-align: center;">
-          <div style="font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; color: var(--primary-green); margin-bottom: 4px;">25%</div>
-          <div style="font-size: 0.88rem; font-weight: 700; color: var(--text-main); margin-bottom: 4px;">Technical Complexity</div>
-          <div style="font-size: 0.76rem; color: var(--text-muted);">Architecture, algorithms, code quality, and hardware integration</div>
-        </div>
-
-        <div style="background: #FFFFFF; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 18px; text-align: center;">
-          <div style="font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; color: var(--primary-green); margin-bottom: 4px;">20%</div>
-          <div style="font-size: 0.88rem; font-weight: 700; color: var(--text-main); margin-bottom: 4px;">Feasibility &amp; Viability</div>
-          <div style="font-size: 0.76rem; color: var(--text-muted);">Real-world deployability, cost efficiency, and scalability</div>
-        </div>
-
-        <div style="background: #FFFFFF; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 18px; text-align: center;">
-          <div style="font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; color: var(--primary-green); margin-bottom: 4px;">15%</div>
-          <div style="font-size: 0.88rem; font-weight: 700; color: var(--text-main); margin-bottom: 4px;">Working Prototype Demo</div>
-          <div style="font-size: 0.76rem; color: var(--text-muted);">Functional hardware or software prototype demonstrated on stage</div>
-        </div>
-
-        <div style="background: #FFFFFF; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 18px; text-align: center;">
-          <div style="font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; color: var(--primary-green); margin-bottom: 4px;">10%</div>
-          <div style="font-size: 0.88rem; font-weight: 700; color: var(--text-main); margin-bottom: 4px;">Pitch &amp; Q&amp;A Defense</div>
-          <div style="font-size: 0.76rem; color: var(--text-muted);">Clarity of presentation and technical defense before jury</div>
-        </div>
-      </div>
-
-      <!-- FAQ Accordion -->
-      <div class="faq-grid">
-        <div class="faq-item open">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            <span>Who is eligible to participate in this competition?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            <strong>Exclusively currently enrolled students of GITAM Deemed to be University, Bengaluru Campus.</strong> All students from B.Tech (all branches), M.Tech, B.Sc, BCA, and School of Business / MBA programs are eligible. Students from outside GITAM Bengaluru are not eligible.
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            <span>What are the competition tracks and how are problem statements chosen?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            There are <strong>strictly two tracks: Hardware and Software</strong>. Problem statements are <strong>only given by the Government</strong> on their official website (<a href="https://www.sih.gov.in/" target="_blank" rel="noopener" style="color: var(--primary-green); font-weight: 600;">sih.gov.in</a>). Teams choose an official Government problem statement in either Hardware or Software.
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            <span>What is the cash prize structure and how many teams are selected for outside hackathons?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            Total cash prize is <strong>up to ₹50,000</strong> across Hardware and Software:
-            <ul style="margin: 8px 0 8px 20px;">
-              <li><strong>Hardware Track:</strong> Winner gets ₹15,000 (15K), Runner-up gets ₹10,000 (10K)</li>
-              <li><strong>Software Track:</strong> Winner gets ₹15,000 (15K), Runner-up gets ₹10,000 (10K)</li>
-            </ul>
-            In addition, the <strong>Top 50 teams were selected for outside campus hackathon rounds as an opportunity for selecting for nationals</strong>.
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            <span>What are the arrangements for food and meals during the 24 hours?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            <strong>There will be no logistics for meals</strong> provided by the organizers. Participants must make their own arrangements for meals. VDC provides 24/7 access to the Innovation Atrium, Hardware Lab 104, high-speed 5GHz Wi-Fi, electricity spike guards, and faculty mentoring.
           </div>
         </div>
       </div>

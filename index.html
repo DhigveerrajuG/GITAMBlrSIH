@@ -34,7 +34,6 @@
       <nav>
         <ul class="comp-nav-links">
           <li><a href="#prizesSection" class="comp-nav-link">Prizes</a></li>
-          <li><a href="#winnersSection" class="comp-nav-link">Hall of Fame</a></li>
           <li><a href="#momentsSection" class="comp-nav-link">Moments</a></li>
           <li><a href="#scheduleSection" class="comp-nav-link">Schedule</a></li>
           <li><a href="#registerSection" class="comp-nav-link">Registration</a></li>
@@ -114,20 +113,12 @@
 
           <div class="hero-quick-details">
             <div class="quick-detail-item">
-              <span class="quick-detail-label">Eligibility</span>
-              <span class="quick-detail-val">GITAM Bengaluru Only</span>
-            </div>
-            <div class="quick-detail-item">
               <span class="quick-detail-label">Sprint Duration</span>
               <span class="quick-detail-val">24 Hours Continuous</span>
             </div>
             <div class="quick-detail-item">
               <span class="quick-detail-label">Campus Venue</span>
               <span class="quick-detail-val">Innovation Atrium (VDC)</span>
-            </div>
-            <div class="quick-detail-item">
-              <span class="quick-detail-label">Entry Fee</span>
-              <span class="quick-detail-val" style="color: var(--primary-green); font-weight: 700;">100% Free (Zero Fee)</span>
             </div>
           </div>
 
@@ -311,51 +302,6 @@
           <a href="resources/SIH2027_Idea_Presentation_Template_GITAM.pptx" download="SIH2027_Idea_Presentation_Template_GITAM.pptx" class="btn btn-outline" style="background: #FFFFFF; color: var(--primary-green-dark); font-weight: 700; border: none; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.15); font-size: 0.88rem; padding: 10px 16px;">
             Download Official SIH Idea PPT Template (.pptx)
           </a>
-        </div>
-      </div>
-    </section>
-
-        <!-- Section: Hall of Fame (Compact Single-Row Strip) -->
-    <section class="portal-section" id="winnersSection">
-      <div class="portal-section-head" style="margin-bottom: 20px;">
-        <span class="section-eyebrow">Hall of Fame</span>
-        <h2 class="section-heading">GITAM Bengaluru Past Campus Champions</h2>
-        <p class="section-subtext">
-          Past internal hackathon winners who represented GITAM Bengaluru at National SIH.
-        </p>
-      </div>
-
-      <div class="hof-compact-strip">
-        <!-- 2025 Champion -->
-        <div class="hof-compact-card">
-          <span class="hof-compact-badge">2026 Champion</span>
-          <div class="hof-compact-team">Team CleanWaterAI</div>
-          <div class="hof-compact-title">Smart IoT Water Quality Spectrophotometer</div>
-          <div class="hof-compact-dept">Dept of CSE &amp; Biotech &bull; National Finalist &bull; ₹50,000</div>
-        </div>
-
-        <!-- 2024 Champion -->
-        <div class="hof-compact-card">
-          <span class="hof-compact-badge">2024 Champion</span>
-          <div class="hof-compact-team">Team CyberMesh</div>
-          <div class="hof-compact-title">Zero-Trust Industrial SCADA Mesh Shield</div>
-          <div class="hof-compact-dept">Dept of Computer Science &bull; National Nominee &bull; ₹50,000</div>
-        </div>
-
-        <!-- 2025 1st Runner-Up -->
-        <div class="hof-compact-card">
-          <span class="hof-compact-badge" style="background: #E2E8F0; color: #334155;">2026 Runner-Up</span>
-          <div class="hof-compact-team">Team AgroDrone GITAM</div>
-          <div class="hof-compact-title">Autonomous Multispectral Crop Health Drone</div>
-          <div class="hof-compact-dept">School of Technology &bull; VDC Cohort &bull; ₹30,000</div>
-        </div>
-
-        <!-- 2024 1st Runner-Up -->
-        <div class="hof-compact-card">
-          <span class="hof-compact-badge" style="background: #E2E8F0; color: #334155;">2024 Runner-Up</span>
-          <div class="hof-compact-team">Team SmartGrid IoT</div>
-          <div class="hof-compact-title">Decentralized Solar Microgrid Power Controller</div>
-          <div class="hof-compact-dept">Dept of ECE &amp; Mech &bull; Campus Trophy &bull; ₹30,000</div>
         </div>
       </div>
     </section>
@@ -748,20 +694,12 @@
       <p style="font-size: 0.92rem; color: var(--text-main); font-weight: 600;">
         Venture Development Centre (VDC) &bull; GITAM Deemed to be University, Bengaluru
       </p>
-      <p style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 6px;">
-        Developed by <strong>DhigveerrajuG</strong> &bull; Smart India Hackathon 2027 Campus Edition
-      </p>
-      <p style="font-size: 0.74rem; color: var(--text-muted); margin-top: 6px;">
-        Official Palette: GITAM Green (#007366) &amp; Antique Beige (#F4E4C9) &bull; For GITAM Bengaluru Students Only
-      </p>
       <div style="display: flex; justify-content: center; gap: 16px; margin-top: 16px; font-size: 0.82rem;">
         <a href="report.html" style="color: var(--primary-green); font-weight: 600; text-decoration: none;">Support Desk</a>
         <span style="color: var(--border-color);">&bull;</span>
         <a href="admin.html" style="color: var(--primary-green); font-weight: 600; text-decoration: none;">Command Center</a>
         <span style="color: var(--border-color);">&bull;</span>
         <a href="#prizesSection" style="color: var(--primary-green); font-weight: 600; text-decoration: none;">Campus Prizes</a>
-        <span style="color: var(--border-color);">&bull;</span>
-        <a href="#winnersSection" style="color: var(--primary-green); font-weight: 600; text-decoration: none;">Hall of Fame</a>
       </div>
     </footer>
 
@@ -911,21 +849,6 @@
       });
     })();
 
-    // Hall of Fame Tab Switcher
-    function switchHofTab(year) {
-      document.querySelectorAll('.hof-tab-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-hof') === year);
-      });
-      const g2025 = document.getElementById('hof2025');
-      const g2024 = document.getElementById('hof2024');
-      if (year === '2025') {
-        if (g2025) g2025.style.display = 'grid';
-        if (g2024) g2024.style.display = 'none';
-      } else {
-        if (g2025) g2025.style.display = 'none';
-        if (g2024) g2024.style.display = 'grid';
-      }
-    }
 
     // Gallery Category Filter
     function filterGallery(category) {

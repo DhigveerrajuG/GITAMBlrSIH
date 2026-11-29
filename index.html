@@ -31,11 +31,13 @@
 
       <nav>
         <ul class="comp-nav-links">
-          <li><a href="#prizesSection" class="comp-nav-link">Prizes &amp; Pathway</a></li>
-          <li><a href="#tracksSection" class="comp-nav-link">Tracks</a></li>
+          <li><a href="#prizesSection" class="comp-nav-link">Prizes</a></li>
+          <li><a href="#winnersSection" class="comp-nav-link">Hall of Fame</a></li>
           <li><a href="#scheduleSection" class="comp-nav-link">Schedule</a></li>
-          <li><a href="#registerSection" class="comp-nav-link">Registration</a></li>
-          <li><a href="#faqSection" class="comp-nav-link">Guidelines &amp; FAQ</a></li>
+          <li><a href="#tracksSection" class="comp-nav-link">Tracks</a></li>
+          <li><a href="#registerSection" class="comp-nav-link">Register</a></li>
+          <li><a href="#helpdeskSection" class="comp-nav-link">Support Desk</a></li>
+          <li><a href="#faqSection" class="comp-nav-link">FAQ</a></li>
         </ul>
       </nav>
 
@@ -299,7 +301,52 @@
       </div>
     </section>
 
-    <!-- Section: 24-Hour Hackathon Schedule & Milestones -->
+        <!-- Section: Hall of Fame (Compact Single-Row Strip) -->
+    <section class="portal-section" id="winnersSection">
+      <div class="portal-section-head" style="margin-bottom: 20px;">
+        <span class="section-eyebrow">Hall of Fame</span>
+        <h2 class="section-heading">GITAM Bengaluru Past Campus Champions</h2>
+        <p class="section-subtext">
+          Past internal hackathon winners who represented GITAM Bengaluru at National SIH.
+        </p>
+      </div>
+
+      <div class="hof-compact-strip">
+        <!-- 2025 Champion -->
+        <div class="hof-compact-card">
+          <span class="hof-compact-badge">🥇 2025 Champion</span>
+          <div class="hof-compact-team">Team CleanWaterAI</div>
+          <div class="hof-compact-title">Smart IoT Water Quality Spectrophotometer</div>
+          <div class="hof-compact-dept">Dept of CSE &amp; Biotech &bull; National Finalist &bull; ₹50,000</div>
+        </div>
+
+        <!-- 2024 Champion -->
+        <div class="hof-compact-card">
+          <span class="hof-compact-badge">🥇 2024 Champion</span>
+          <div class="hof-compact-team">Team CyberMesh</div>
+          <div class="hof-compact-title">Zero-Trust Industrial SCADA Mesh Shield</div>
+          <div class="hof-compact-dept">Dept of Computer Science &bull; National Nominee &bull; ₹50,000</div>
+        </div>
+
+        <!-- 2025 1st Runner-Up -->
+        <div class="hof-compact-card">
+          <span class="hof-compact-badge" style="background: #E2E8F0; color: #334155;">🥈 2025 Runner-Up</span>
+          <div class="hof-compact-team">Team AgroDrone GITAM</div>
+          <div class="hof-compact-title">Autonomous Multispectral Crop Health Drone</div>
+          <div class="hof-compact-dept">School of Technology &bull; VDC Cohort &bull; ₹30,000</div>
+        </div>
+
+        <!-- 2024 1st Runner-Up -->
+        <div class="hof-compact-card">
+          <span class="hof-compact-badge" style="background: #E2E8F0; color: #334155;">🥈 2024 Runner-Up</span>
+          <div class="hof-compact-team">Team SmartGrid IoT</div>
+          <div class="hof-compact-title">Decentralized Solar Microgrid Power Controller</div>
+          <div class="hof-compact-dept">Dept of ECE &amp; Mech &bull; Campus Trophy &bull; ₹30,000</div>
+        </div>
+      </div>
+    </section>
+
+<!-- Section: 24-Hour Hackathon Schedule & Milestones -->
     <section class="portal-section" id="scheduleSection">
       <div class="portal-section-head">
         <span class="section-eyebrow">Campus Roadmap</span>
@@ -413,33 +460,6 @@
           <a href="https://www.sih.gov.in/" target="_blank" rel="noopener noreferrer" class="gov-ps-btn">
             View Official Problem Statements on sih.gov.in &nearr;
           </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section: Arena Broadcast & Updates Feed -->
-    <section class="portal-section" id="updatesSection">
-      <div class="portal-section-head">
-        <span class="section-eyebrow">Campus Wire</span>
-        <h2 class="section-heading">Arena Updates &amp; Organizer Broadcasts</h2>
-        <p class="section-subtext">
-          Real-time announcements streamed directly from the Command Center for mentoring callouts, judging rounds, and support desk updates.
-        </p>
-      </div>
-
-      <div class="updates-feed-wrapper">
-        <div class="updates-filter-pills">
-          <button class="updates-pill-btn active" data-update-filter="all" onclick="filterUpdates('all')">All Updates</button>
-          <button class="updates-pill-btn" data-update-filter="Evaluation" onclick="filterUpdates('Evaluation')">Evaluation &amp; Mentoring</button>
-          <button class="updates-pill-btn" data-update-filter="Logistics" onclick="filterUpdates('Logistics')">Arena Logistics</button>
-          <button class="updates-pill-btn" data-update-filter="Helpdesk" onclick="filterUpdates('Helpdesk')">Support Desk</button>
-          <button class="updates-pill-btn" data-update-filter="Milestones" onclick="filterUpdates('Milestones')">Milestones</button>
-        </div>
-
-        <div class="updates-feed-list" id="updatesFeedList">
-          <div style="text-align: center; padding: 24px; color: var(--text-muted);">
-            Connecting to arena broadcast stream...
-          </div>
         </div>
       </div>
     </section>
@@ -660,24 +680,86 @@
       </div>
     </section>
 
-    <!-- Section: Support Desk & Table Dispatch -->
+    <!-- Section: Support Desk & On-Ground Operations -->
     <section class="portal-section" id="helpdeskSection">
-      <div style="background: linear-gradient(135deg, #00433B 0%, var(--primary-green) 100%); color: #FFFFFF; border-radius: var(--radius-lg); padding: 32px 36px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; box-shadow: 0 8px 30px rgba(0, 115, 102, 0.15);">
-        <div style="max-width: 680px;">
-          <span style="font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; background: rgba(255, 255, 255, 0.2); padding: 4px 12px; border-radius: var(--radius-full); display: inline-block; margin-bottom: 10px;">
-            24/7 Table Support Dispatch
-          </span>
-          <h2 style="font-family: var(--font-display); font-size: 1.55rem; font-weight: 800; margin-bottom: 8px;">
-            Facing Power, Network, or Hardware Issues at Your Table?
-          </h2>
-          <p style="font-size: 0.92rem; opacity: 0.95; line-height: 1.55; margin: 0;">
-            Our on-ground student volunteers dispatch directly to your allocated table within 3 minutes for Wi-Fi resets, spike guards, ESP32/sensor checkouts, and mentor reviews.
-          </p>
+      <div class="portal-section-head">
+        <span class="section-eyebrow">On-Ground Support</span>
+        <h2 class="section-heading">24/7 Campus Support Desk &amp; Rapid Table Support</h2>
+        <p class="section-subtext">
+          Facing hardware faults, power breaker trips, network drops, or need mentor evaluation? Our on-ground volunteer squad dispatches to your table within 3 minutes.
+        </p>
+      </div>
+
+      <!-- Quick Issue Categories to report.html -->
+      <div class="categories-grid" style="margin-bottom: 28px;">
+        <!-- 1. Wi-Fi & Network -->
+        <div class="category-card">
+          <div>
+            <div class="category-icon-wrap">🌐</div>
+            <h4>Internet &amp; Wi-Fi</h4>
+            <p>Access point restarts, 5GHz credentials, DNS configuration, and GitHub push network troubleshooting.</p>
+          </div>
+          <a href="report.html?cat=wifi" class="category-link">Report Wi-Fi Issue &rarr;</a>
         </div>
-        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-          <a href="report.html" class="btn btn-secondary" style="background: #FFFFFF; color: var(--primary-green-dark); font-weight: 700; padding: 12px 22px;">
-            🛟 Open Table Support Desk &rarr;
-          </a>
+
+        <!-- 2. Power & Electrical -->
+        <div class="category-card">
+          <div>
+            <div class="category-icon-wrap">⚡</div>
+            <h4>Power &amp; Spike Guards</h4>
+            <p>Tripped circuit breakers, loose sockets, spark hazards, and replacement heavy-duty spike guards.</p>
+          </div>
+          <a href="report.html?cat=power" class="category-link">Report Power Issue &rarr;</a>
+        </div>
+
+        <!-- 3. Hardware & Components -->
+        <div class="category-card">
+          <div>
+            <div class="category-icon-wrap">🔌</div>
+            <h4>Hardware &amp; Spares</h4>
+            <p>ESP32, Arduino boards, sensor modules, jumper cables, multimeters, and soldering station in Room 104.</p>
+          </div>
+          <a href="report.html?cat=hardware" class="category-link">Request Hardware &rarr;</a>
+        </div>
+
+        <!-- 4. Mentorship & Judging -->
+        <div class="category-card">
+          <div>
+            <div class="category-icon-wrap">👥</div>
+            <h4>Mentors &amp; Support</h4>
+            <p>Technical architecture review, Docker/cloud debugging, and table evaluation queue clarification.</p>
+          </div>
+          <a href="report.html?cat=tech" class="category-link">Request Tech Mentor &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Support Desk Guide Details -->
+      <div class="guide-two-col">
+        <div style="background: #FFFFFF; border: 1.5px solid var(--border-color); border-radius: var(--radius-lg); padding: 28px; box-shadow: 0 4px 16px rgba(0, 115, 102, 0.04);">
+          <div style="font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary-green); margin-bottom: 6px;">On-Ground Presence</div>
+          <h4 style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 12px;">Central Support Desk &amp; Labs</h4>
+          <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px;">
+            The central Support Desk is situated in the <strong>Ground Floor Academic Atrium</strong>, staffed 24/7 by VDC student volunteers.
+            Spare electronic components, sensors, oscilloscopes, and soldering equipment can be checked out at <strong>Hardware Lab 104</strong> with your Student ID.
+          </p>
+          <div style="font-size: 0.82rem; color: var(--text-muted); padding-top: 12px; border-top: 1px solid var(--border-color);">
+            Safety Alert: Report damaged sockets or sparking cables immediately via <a href="report.html?cat=power" style="color: var(--primary-green); font-weight: 600;">Report Form</a>.
+          </div>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1.5px solid var(--border-color); border-radius: var(--radius-lg); padding: 28px; box-shadow: 0 4px 16px rgba(0, 115, 102, 0.04); display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 6px;">Staff Triage</div>
+            <h4 style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 12px;">Volunteer &amp; Mentor Console</h4>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px;">
+              Table support volunteers and technical mentors claim open table complaints, post live dispatch status, broadcast arena announcements, and log resolution remarks from the Command Center.
+            </p>
+          </div>
+          <div>
+            <a href="admin.html" class="btn btn-outline" style="width: 100%; font-weight: 600; justify-content: center;">
+              Launch Command Center &rarr;
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -785,16 +867,14 @@
       <p style="font-size: 0.74rem; color: var(--text-muted); margin-top: 6px;">
         Official Palette: GITAM Green (#007366) &amp; Antique Beige (#F4E4C9) &bull; For GITAM Bengaluru Students Only
       </p>
-      <div style="display: flex; justify-content: center; gap: 16px; margin-top: 16px; font-size: 0.82rem; flex-wrap: wrap;">
-        <a href="#prizesSection" style="color: var(--primary-green); font-weight: 600; text-decoration: none;">Prizes &amp; Pathway</a>
-        <span style="color: var(--border-color);">&bull;</span>
-        <a href="#tracksSection" style="color: var(--primary-green); font-weight: 600; text-decoration: none;">Tracks</a>
-        <span style="color: var(--border-color);">&bull;</span>
-        <a href="#scheduleSection" style="color: var(--primary-green); font-weight: 600; text-decoration: none;">24H Schedule</a>
-        <span style="color: var(--border-color);">&bull;</span>
-        <a href="#registerSection" style="color: var(--primary-green); font-weight: 600; text-decoration: none;">Registration</a>
-        <span style="color: var(--border-color);">&bull;</span>
+      <div style="display: flex; justify-content: center; gap: 16px; margin-top: 16px; font-size: 0.82rem;">
         <a href="report.html" style="color: var(--primary-green); font-weight: 600; text-decoration: none;">Support Desk</a>
+        <span style="color: var(--border-color);">&bull;</span>
+        <a href="admin.html" style="color: var(--primary-green); font-weight: 600; text-decoration: none;">Command Center</a>
+        <span style="color: var(--border-color);">&bull;</span>
+        <a href="#prizesSection" style="color: var(--primary-green); font-weight: 600; text-decoration: none;">Campus Prizes</a>
+        <span style="color: var(--border-color);">&bull;</span>
+        <a href="#winnersSection" style="color: var(--primary-green); font-weight: 600; text-decoration: none;">Hall of Fame</a>
       </div>
     </footer>
 
@@ -837,6 +917,61 @@
       setInterval(update, 1000);
       update();
     })();
+
+    // Hall of Fame Tab Switcher
+    function switchHofTab(year) {
+      document.querySelectorAll('.hof-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-hof') === year);
+      });
+      const g2025 = document.getElementById('hof2025');
+      const g2024 = document.getElementById('hof2024');
+      if (year === '2025') {
+        if (g2025) g2025.style.display = 'grid';
+        if (g2024) g2024.style.display = 'none';
+      } else {
+        if (g2025) g2025.style.display = 'none';
+        if (g2024) g2024.style.display = 'grid';
+      }
+    }
+
+    // Gallery Category Filter
+    function filterGallery(category) {
+      document.querySelectorAll('.gallery-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-cat') === category);
+      });
+      document.querySelectorAll('.gallery-item').forEach(item => {
+        if (category === 'all' || item.getAttribute('data-cat') === category) {
+          item.style.display = 'flex';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    // Lightbox modal handler
+    function openLightbox(title, desc, visualType) {
+      const modal = document.getElementById('galleryLightbox');
+      const visualEl = document.getElementById('lightboxVisual');
+      const titleEl = document.getElementById('lightboxTitle');
+      const descEl = document.getElementById('lightboxDesc');
+
+      titleEl.textContent = title;
+      descEl.textContent = desc;
+
+      visualEl.innerHTML = `
+        <svg viewBox="0 0 740 420" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:100%;">
+          <rect width="740" height="420" fill="#00433B"/>
+          <rect x="20" y="20" width="700" height="380" rx="12" fill="#005A50"/>
+          <text x="370" y="200" fill="#F4E4C9" font-family="Space Grotesk" font-weight="700" font-size="24" text-anchor="middle">${title}</text>
+          <text x="370" y="235" fill="#E0F2EF" font-family="Inter" font-size="14" text-anchor="middle">Smart India Hackathon 2026 &bull; GITAM University Bengaluru</text>
+        </svg>
+      `;
+      modal.classList.add('active');
+    }
+
+    function closeLightbox(e) {
+      document.getElementById('galleryLightbox')?.classList.remove('active');
+    }
 
     // Schedule 24H Timeline Data (Strictly No Meal Logistics)
     const scheduleData = {
@@ -1114,100 +1249,6 @@
         let catIcon = '📢';
         if (item.category === 'Evaluation') catIcon = '⚖️';
         if (item.category === 'Logistics') catIcon = '⚙️';
-        if (item.category === 'Helpdesk') catIcon = '🛟';
-        if (item.category === 'Milestones') catIcon = '🏁';
-
-        const timeStr = item.timestamp ? new Date(item.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Live';
-
-        return `
-          <div class="update-feed-item" data-category="${item.category}">
-            <div class="update-item-icon">${catIcon}</div>
-            <div class="update-item-content">
-              <div class="update-item-header">
-                <span class="update-item-title">${item.title}</span>
-                <span class="update-item-time">${timeStr}</span>
-              </div>
-              <div class="update-item-msg">${item.message}</div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function filterUpdates(cat) {
-      document.querySelectorAll('.updates-pill-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-update-filter') === cat);
-      });
-      if (cat === 'all') {
-        renderAnnouncements(cachedAnnouncements);
-      } else {
-        renderAnnouncements(cachedAnnouncements.filter(a => a.category === cat));
-      }
-    }
-
-    // Connect to Server-Sent Events (SSE)
-    (function connectSSE() {
-      try {
-        const evtSource = new EventSource('/api/events');
-        evtSource.addEventListener('announcement_created', (e) => {
-          try {
-            const newAnn = JSON.parse(e.data);
-            cachedAnnouncements.unshift(newAnn);
-            renderAnnouncements(cachedAnnouncements);
-            const tickerEl = document.getElementById('tickerMessage');
-            if (tickerEl) tickerEl.textContent = newAnn.title + ': ' + newAnn.message;
-            if (window.ui && window.ui.toast) {
-              window.ui.toast('New Announcement: ' + newAnn.title, 'info');
-            }
-          } catch (err) {}
-        });
-        evtSource.addEventListener('team_registered', (e) => {
-          try {
-            const reg = JSON.parse(e.data);
-            if (window.ui && window.ui.toast) {
-              window.ui.toast(`Team ${reg.team_name} from GITAM Bengaluru just registered!`, 'info');
-            }
-          } catch (err) {}
-        });
-      } catch (err) {}
-    })();
-
-    loadAnnouncements();
-  </script>
-</body>
-</html>
-
-    // Broadcast Feed Loader
-    let cachedAnnouncements = [];
-    async function loadAnnouncements() {
-      try {
-        const res = await fetch('/api/announcements');
-        if (res.ok) {
-          const data = await res.json();
-          cachedAnnouncements = data.announcements || [];
-          renderAnnouncements(cachedAnnouncements);
-          if (cachedAnnouncements.length > 0) {
-            const tickerEl = document.getElementById('tickerMessage');
-            if (tickerEl) tickerEl.textContent = cachedAnnouncements[0].title + ': ' + cachedAnnouncements[0].message;
-          }
-        }
-      } catch (err) {
-        console.warn('Could not fetch announcements:', err);
-      }
-    }
-
-    function renderAnnouncements(items) {
-      const listEl = document.getElementById('updatesFeedList');
-      if (!listEl) return;
-      if (!items || items.length === 0) {
-        listEl.innerHTML = '<div style="padding: 20px; text-align: center; color: var(--text-muted);">No arena announcements yet. Check back during the hackathon.</div>';
-        return;
-      }
-
-      listEl.innerHTML = items.map(item => {
-        let catIcon = '📢';
-        if (item.category === 'Evaluation') catIcon = '⚖️';
-        if (item.category === 'Logistics') catIcon = '☕';
         if (item.category === 'Helpdesk') catIcon = '🛟';
         if (item.category === 'Milestones') catIcon = '🏁';
 

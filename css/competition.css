@@ -1651,6 +1651,78 @@
   margin-bottom: 14px;
 }
 
+/* Compact Single-Row Hall of Fame Strip */
+.hof-compact-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 1100px) {
+  .hof-compact-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .hof-compact-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hof-compact-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: all var(--transition-fast);
+  box-shadow: 0 2px 10px rgba(0, 115, 102, 0.04);
+}
+
+.hof-compact-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary-green);
+  box-shadow: 0 6px 20px rgba(0, 115, 102, 0.1);
+}
+
+.hof-compact-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #B45309;
+  background: #FEF3C7;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  display: inline-block;
+  align-self: flex-start;
+}
+
+.hof-compact-team {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+
+.hof-compact-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary-green);
+  line-height: 1.35;
+}
+
+.hof-compact-dept {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border-color);
+}
+
 /* ==========================================================================
    CROSS-PLATFORM OPTIMIZATIONS: LAPTOPS, IOS, & ANDROID
    ========================================================================== */

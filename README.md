@@ -88,18 +88,6 @@ python test_system.py
 
 ---
 
-## 🔑 Default Organizer Access Keys
-
-| Role | Access Key | Permissions |
-| :--- | :--- | :--- |
-| **Lead Organizer (Superadmin)** | `SIH-OWNER-2026` | Full access, user creation, CSV export, audit trail |
-| **Support Volunteer (Alex)** | `VOL-ALEX-2026` | Claim tickets, update status, add resolution remarks |
-| **Support Volunteer (Priya)** | `VOL-PRIYA-2026` | Claim tickets, update status, add resolution remarks |
-| **Tech Mentor (Dr. Ramesh)** | `MNT-RAMESH-2026` | Claim tickets, resolve technical and hardware issues |
-| **Tech Mentor (Sarah)** | `MNT-SARAH-2026` | Claim tickets, resolve software and cloud issues |
-
----
-
 ## 📂 Repository Structure
 
 ```text

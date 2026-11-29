@@ -387,6 +387,116 @@
       </div>
     </section>
 
+
+    <!-- Section: Campus Hackathon Moments (Lightweight Photo Carousel) -->
+    <section class="portal-section" id="momentsSection">
+      <div class="moments-header-row">
+        <div>
+          <span class="section-eyebrow">Past Editions in Action</span>
+          <h2 class="section-heading" style="margin-bottom: 4px;">Campus Hackathon Moments</h2>
+          <p class="section-subtext" style="margin: 0;">
+            Highlights from past GITAM Bengaluru Smart India Hackathon internal rounds.
+          </p>
+        </div>
+        <div class="moments-nav-btns" aria-label="Gallery navigation">
+          <button type="button" class="moments-nav-btn" onclick="scrollMoments(-1)" aria-label="Previous photos">&larr;</button>
+          <button type="button" class="moments-nav-btn" onclick="scrollMoments(1)" aria-label="Next photos">&rarr;</button>
+        </div>
+      </div>
+
+      <div class="moments-strip" id="momentsStrip">
+        <div class="moment-card">
+          <div class="moment-img-wrap">
+            <img src="images/gallery/sih-inauguration.jpg" alt="Opening ceremony ribbon cutting and 24-hour countdown timer">
+          </div>
+          <div class="moment-caption">
+            <span class="moment-tag">Inauguration</span>
+            <div class="moment-title">Opening Ceremony &amp; 24H Countdown</div>
+          </div>
+        </div>
+
+        <div class="moment-card">
+          <div class="moment-img-wrap">
+            <img src="images/gallery/sih-checkin.jpg" alt="Student teams completing registration and check-in at campus desk">
+          </div>
+          <div class="moment-caption">
+            <span class="moment-tag">On-Ground Ops</span>
+            <div class="moment-title">Campus Registration &amp; Team Check-In</div>
+          </div>
+        </div>
+
+        <div class="moment-card">
+          <div class="moment-img-wrap">
+            <img src="images/gallery/sih-coding-arena.jpg" alt="Students collaborating on laptops inside the coding arena">
+          </div>
+          <div class="moment-caption">
+            <span class="moment-tag">Software Track</span>
+            <div class="moment-title">24-Hour Continuous Coding Arena</div>
+          </div>
+        </div>
+
+        <div class="moment-card">
+          <div class="moment-img-wrap">
+            <img src="images/gallery/sih-hardware-lab.jpg" alt="Teams building hardware circuits and electronics in the lab" loading="lazy">
+          </div>
+          <div class="moment-caption">
+            <span class="moment-tag">Hardware Track</span>
+            <div class="moment-title">Hardware Prototyping &amp; Makerspace</div>
+          </div>
+        </div>
+
+        <div class="moment-card">
+          <div class="moment-img-wrap">
+            <img src="images/gallery/sih-mentoring.jpg" alt="Faculty and industry mentors reviewing team architectures" loading="lazy">
+          </div>
+          <div class="moment-caption">
+            <span class="moment-tag">Mentoring Rounds</span>
+            <div class="moment-title">Faculty &amp; Jury Architecture Reviews</div>
+          </div>
+        </div>
+
+        <div class="moment-card">
+          <div class="moment-img-wrap">
+            <img src="images/gallery/sih-models.jpg" alt="Teams presenting working physical models and IoT prototypes" loading="lazy">
+          </div>
+          <div class="moment-caption">
+            <span class="moment-tag">Prototypes</span>
+            <div class="moment-title">Working Prototypes &amp; Scale Models</div>
+          </div>
+        </div>
+
+        <div class="moment-card">
+          <div class="moment-img-wrap">
+            <img src="images/gallery/sih-team-builds.jpg" alt="Hardware team testing robotic chassis and power supply" loading="lazy">
+          </div>
+          <div class="moment-caption">
+            <span class="moment-tag">Engineering</span>
+            <div class="moment-title">Robotics &amp; Embedded Team Builds</div>
+          </div>
+        </div>
+
+        <div class="moment-card">
+          <div class="moment-img-wrap">
+            <img src="images/gallery/sih-briefing.jpg" alt="Dignitaries and jury members addressing participating teams" loading="lazy">
+          </div>
+          <div class="moment-caption">
+            <span class="moment-tag">Evaluation</span>
+            <div class="moment-title">Dignitaries &amp; Jury Briefing</div>
+          </div>
+        </div>
+
+        <div class="moment-card">
+          <div class="moment-img-wrap">
+            <img src="images/gallery/sih-finale-cohort.jpg" alt="Organizing committee and student teams on the auditorium stage" loading="lazy">
+          </div>
+          <div class="moment-caption">
+            <span class="moment-tag">Grand Finale</span>
+            <div class="moment-title">GITAM Bengaluru Organizing Cohort</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
 <!-- Section: 24-Hour Hackathon Schedule & Milestones -->
     <section class="portal-section" id="scheduleSection">
       <div class="portal-section-head">
@@ -1198,6 +1308,14 @@
 
     loadAnnouncements();
     updateRegistrationCounter();
+
+    
+    function scrollMoments(direction) {
+      const strip = document.getElementById('momentsStrip');
+      if (!strip) return;
+      const step = Math.min(320, strip.clientWidth * 0.8);
+      strip.scrollBy({ left: direction * step, behavior: 'smooth' });
+    }
 
     // Real-Time Campus Registration Counter
     async function updateRegistrationCounter() {

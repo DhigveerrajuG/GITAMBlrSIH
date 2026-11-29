@@ -1650,3 +1650,282 @@
   line-height: 1.55;
   margin-bottom: 14px;
 }
+
+/* ==========================================================================
+   CROSS-PLATFORM OPTIMIZATIONS: LAPTOPS, IOS, & ANDROID
+   ========================================================================== */
+
+/* 1. Laptop Displays (1024px – 1600px) */
+@media (min-width: 1024px) {
+  .comp-hero-grid {
+    grid-template-columns: 1.22fr 0.88fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .prizes-two-track-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 28px !important;
+    align-items: stretch !important;
+  }
+
+  .tracks-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 28px !important;
+    align-items: stretch !important;
+  }
+
+  .scale-metrics-grid {
+    grid-template-columns: repeat(6, 1fr) !important;
+    gap: 16px !important;
+  }
+
+  .comp-hero-title {
+    font-size: 2.85rem;
+    line-height: 1.18;
+  }
+
+  .past-prizes-box {
+    padding: 32px 36px;
+  }
+
+  .gov-ps-banner {
+    padding: 28px 36px;
+  }
+}
+
+/* 2. Tablet & Medium Screens (769px – 1023px) */
+@media (min-width: 769px) and (max-width: 1023px) {
+  .scale-metrics-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 14px !important;
+  }
+
+  .comp-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+/* 3. iOS & Android Mobile Screens (<= 768px) */
+@media (max-width: 768px) {
+  /* Dynamic viewport & Safe-area margins */
+  .portal-hub {
+    padding-left: max(14px, env(safe-area-inset-left));
+    padding-right: max(14px, env(safe-area-inset-right));
+    margin-top: 10px;
+    margin-bottom: 40px;
+  }
+
+  /* Hero Section */
+  .comp-hero {
+    padding: 24px 16px;
+    border-radius: var(--radius-md);
+    margin-bottom: 24px;
+  }
+
+  .comp-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .comp-hero-title {
+    font-size: clamp(1.65rem, 6.2vw, 2.15rem);
+    line-height: 1.22;
+    margin-bottom: 14px;
+  }
+
+  .comp-hero-desc {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    margin-bottom: 20px;
+  }
+
+  .comp-hero-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .btn-hero-primary,
+  .btn-hero-secondary,
+  .btn-hero-helpdesk {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+    font-size: 0.94rem;
+    padding: 12px 18px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Countdown & Quick Ops on Mobile (Android & iPhone) */
+  .hero-countdown-box {
+    padding: 18px 14px;
+    gap: 14px;
+  }
+
+  .countdown-digits-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .countdown-card {
+    padding: 10px 4px;
+  }
+
+  .countdown-num {
+    font-size: clamp(1.2rem, 5vw, 1.55rem);
+  }
+
+  .countdown-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.03em;
+  }
+
+  .hero-quick-details {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-size: 0.78rem;
+    padding-top: 10px;
+  }
+
+  /* Prizes & Tracks 1-column Stack on Mobile */
+  .prizes-two-track-grid,
+  .tracks-grid {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+
+  .prize-track-card,
+  .track-card {
+    padding: 22px 16px;
+  }
+
+  /* Metrics 2-column Grid */
+  .scale-metrics-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  .scale-metric-card {
+    padding: 16px 10px;
+  }
+
+  .scale-metric-val {
+    font-size: 1.5rem;
+  }
+
+  .scale-metric-lbl {
+    font-size: 0.75rem;
+  }
+
+  /* Government PS Banner & Past Prizes */
+  .gov-ps-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 16px;
+    gap: 16px;
+  }
+
+  .gov-ps-btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 46px;
+    text-align: center;
+  }
+
+  .past-prizes-box {
+    padding: 20px 16px;
+  }
+
+  .past-prizes-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  /* Smooth Touch Momentum Scrolling */
+  .reg-steps-nav,
+  .schedule-track-tabs,
+  .update-filter-pills,
+  .gallery-filter-bar {
+    -webkit-overflow-scrolling: touch;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    touch-action: pan-x;
+  }
+
+  .reg-steps-nav::-webkit-scrollbar,
+  .schedule-track-tabs::-webkit-scrollbar,
+  .update-filter-pills::-webkit-scrollbar,
+  .gallery-filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Touch Target & Form Handling (iOS Zoom Prevention & Material Tap Targets) */
+  .form-input,
+  .form-select,
+  .form-textarea {
+    font-size: 16px !important;
+    min-height: 46px;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+    gap: 10px;
+  }
+
+  .form-actions .btn {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+  }
+
+  /* Registration Member Info Cards */
+  .member-card-body .grid-2 {
+    grid-template-columns: 1fr !important;
+    gap: 12px;
+  }
+
+  /* Updates & Helpdesk Tabs / Modals */
+  .ticket-actions-bar {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .ticket-actions-bar .btn {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+  }
+}
+
+/* 4. Ultra-Narrow Devices (<= 360px: e.g. iPhone SE 1st gen, Galaxy Fold outer, small Androids) */
+@media (max-width: 360px) {
+  .countdown-digits-grid {
+    gap: 4px;
+  }
+
+  .countdown-card {
+    padding: 8px 2px;
+  }
+
+  .countdown-num {
+    font-size: 1.15rem;
+  }
+
+  .scale-metrics-grid {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+
+  .hero-quick-details {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .past-prizes-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

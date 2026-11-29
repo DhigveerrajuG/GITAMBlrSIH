@@ -63,6 +63,12 @@
   --radius-lg: 16px;
   --radius-full: 9999px;
 
+  /* Safe Area Insets for iOS & Android Notches / Gestures */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
   /* Elevation */
   --shadow-sm: 0 1px 3px rgba(0, 115, 102, 0.05);
   --shadow-md: 0 4px 14px rgba(0, 115, 102, 0.08);
@@ -76,25 +82,35 @@
 
 /* Locked to Light Mode — Clean Emerald & Crisp White */
 
-/* Reset & Base Elements */
+/* Reset & Base Elements — Laptop, iOS, and Android Optimized */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html {
   font-size: 16px;
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   min-height: 100vh;
+  min-height: 100dvh;
   background: var(--bg-gradient);
   background-attachment: fixed;
   color: var(--text-main);
   font-family: var(--font-body);
   line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
   transition: background var(--transition-normal), color var(--transition-normal);
 }
 
@@ -106,14 +122,23 @@ body {
 a {
   color: var(--primary-green);
   text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 button {
   font-family: inherit;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 input, select, textarea {
   font-family: inherit;
   font-size: 1rem;
+}
+
+/* iOS Safari Fix: Prevent automatic zooming when tapping inputs on iPhone/iPad */
+@media (max-width: 768px) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
 }

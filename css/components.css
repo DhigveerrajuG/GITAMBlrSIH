@@ -44,8 +44,24 @@
   border: 1.5px solid var(--border-color);
   border-radius: var(--radius-sm);
   color: var(--text-main);
-  font-size: 0.95rem;
+  font-size: 16px; /* 16px prevents iOS Safari auto-zoom on mobile */
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+@media (min-width: 769px) {
+  .form-input, .form-select, .form-textarea {
+    font-size: 0.95rem;
+  }
+}
+
+.form-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23007366' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 40px;
+  cursor: pointer;
 }
 
 .form-input:focus, .form-select:focus, .form-textarea:focus {
@@ -56,7 +72,7 @@
 }
 
 .form-textarea {
-  min-height: 96px;
+  min-height: 104px;
   line-height: 1.55;
   resize: vertical;
 }
@@ -68,14 +84,15 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 10px 18px;
+  padding: 11px 18px;
   font-size: 0.9rem;
   font-weight: 600;
   border-radius: var(--radius-sm);
   border: 1.5px solid transparent;
   transition: all var(--transition-fast);
-  min-height: 42px;
+  min-height: 44px; /* Touch target size per iOS HIG & Android Material */
   white-space: nowrap;
+  touch-action: manipulation;
 }
 
 .btn:active:not(:disabled) {

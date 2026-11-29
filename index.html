@@ -959,87 +959,6 @@
       if (item) item.classList.toggle('open');
     }
 
-    // Schedule 24H Timeline Data (Strictly No Meal Logistics)
-    const scheduleData = {
-      1: [
-        { time: '08:30 AM', title: 'GITAM Student Check-in & Table Allotment', desc: 'Badge verification, team desk allocations, and 5G network table bindings in Innovation Atrium.', status: 'completed' },
-        { time: '09:30 AM', title: 'Campus Opening & Keynote', desc: 'Opening address by VDC Director on judging guidelines and Government problem statements.', status: 'completed' },
-        { time: '10:00 AM', title: '24-Hour Hackathon Commences (Timer Starts)', desc: 'Official 24-hour sprint countdown begins across Hardware and Software tracks.', status: 'completed' },
-        { time: '02:00 PM', title: 'Mentoring Round 1 (Architecture & System Design)', desc: 'Faculty guides and domain mentors review circuit designs, tech stacks, and prototype feasibility.', status: 'active' },
-        { time: '06:00 PM', title: 'Evening Progress Checkpoint & Diagnostic Review', desc: 'Volunteers and hardware lab staff assist teams with testing and API integrations.', status: 'upcoming' },
-        { time: '09:00 PM', title: 'Mentoring Round 2 (Code Review & Circuit Debugging)', desc: 'Technical stress test of running logic, firmware stability, and database schemas.', status: 'upcoming' },
-        { time: '11:30 PM', title: 'Midpoint Table Evaluation & Triage', desc: 'Faculty review teams midpoint readiness and resolve technical blockers.', status: 'upcoming' }
-      ],
-      2: [
-        { time: '02:00 AM', title: 'Deep Work Sprint & Hardware Testing', desc: 'Overnight prototyping in Atrium and Room 104 with active mentor desks.', status: 'upcoming' },
-        { time: '06:00 AM', title: 'Prototype Integration & API Stress Testing', desc: 'Teams verify end-to-end functionality and prepare demonstration workflows.', status: 'upcoming' },
-        { time: '08:30 AM', title: 'Pitch Deck & Documentation Handover', desc: 'Slide decks uploaded to the jury console; final live prototype validation.', status: 'upcoming' },
-        { time: '10:00 AM', title: 'Official Code Freeze (24h Clock Ends)', desc: 'Repositories locked. Git commit hashes frozen for evaluation.', status: 'upcoming' },
-        { time: '10:30 AM', title: 'Grand Finale Stage Demonstrations & Jury Evaluation', desc: 'Finalist teams pitch live working hardware and software before enterprise judges.', status: 'upcoming' },
-        { time: '01:00 PM', title: 'Jury Scoring & Consolidation', desc: 'Tabulation of scores across Innovation, Feasibility, Complexity, and UX.', status: 'upcoming' },
-        { time: '01:45 PM', title: 'Valedictory & ₹50,000 Cash Prize Disbursal', desc: 'Announcement of Hardware and Software Winners (₹15K) & Runners (₹10K), plus Top 50 nominations.', status: 'upcoming' }
-      ]
-    };
-
-    function switchDay(day) {
-      [1, 2].forEach(d => {
-        const btn = document.getElementById(`btnDay${d}`);
-        if (btn) {
-          if (d === day) {
-            btn.className = 'btn btn-primary btn-sm';
-          } else {
-            btn.className = 'btn btn-outline btn-sm';
-          }
-        }
-      });
-
-      const listEl = document.getElementById('scheduleTimelineList');
-      if (!listEl) return;
-      const items = scheduleData[day] || [];
-
-      listEl.innerHTML = items.map(item => {
-        let badgeStyle = 'background: var(--bg-subtle); color: var(--text-muted);';
-        let badgeLabel = 'Upcoming';
-        let rowBorder = 'border-color: var(--border-color);';
-        let activeBg = '';
-
-        if (item.status === 'completed') {
-          badgeStyle = 'background: #E5E7EB; color: #4B5563;';
-          badgeLabel = 'Completed';
-        } else if (item.status === 'active') {
-          badgeStyle = 'background: var(--primary-green-light); color: var(--primary-green); font-weight: 700;';
-          badgeLabel = 'In Progress';
-          rowBorder = 'border-color: var(--primary-green); border-width: 1.5px;';
-          activeBg = 'background: var(--bg-surface);';
-        }
-
-        return `
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 14px 16px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); ${rowBorder} ${activeBg}">
-            <div style="display: flex; align-items: flex-start; gap: 14px;">
-              <span style="font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; color: var(--primary-green); min-width: 95px; margin-top: 1px;">
-                ${item.time}
-              </span>
-              <div>
-                <strong style="font-size: 0.94rem; color: var(--text-main); display: block;">${item.title}</strong>
-                <span style="font-size: 0.82rem; color: var(--text-secondary);">${item.desc}</span>
-              </div>
-            </div>
-            <span style="font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 4px 10px; border-radius: var(--radius-full); ${badgeStyle}">
-              ${badgeLabel}
-            </span>
-          </div>
-        `;
-      }).join('');
-    }
-
-    switchDay(1);
-
-    // FAQ Toggle
-    function toggleFaq(btn) {
-      const item = btn.closest('.faq-item');
-      item.classList.toggle('open');
-    }
-
     // Preselect Track from Cards
     function preselectTrack(trackName) {
       const sel = document.getElementById('regTrackSelect');
@@ -1203,12 +1122,7 @@
           alert('Registration error: ' + (data.error || 'Please check your inputs'));
         }
       } catch (err) {
-        const fakeId = 'SIH27-G' + Math.floor(100 + Math.random() * 900);
-        document.getElementById('teamRegistrationForm').style.display = 'none';
-        const successCard = document.getElementById('regSuccessCard');
-        const idEl = document.getElementById('confirmedRegId');
-        if (idEl) idEl.textContent = fakeId;
-        if (successCard) successCard.style.display = 'block';
+        alert('Registration service is currently unavailable. Please try again later.');
       } finally {
         btn.disabled = false;
         btn.textContent = 'Complete Team Registration →';

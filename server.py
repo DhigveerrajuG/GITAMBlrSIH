@@ -270,6 +270,16 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
             })
             return
 
+        # Venue Heatmap Analytics
+        if path == '/api/analytics/heatmap':
+            tickets = db.list_tickets()
+            venue_counts = {}
+            for t in tickets:
+                v = t.get('venue') or 'Unspecified'
+                venue_counts[v] = venue_counts.get(v, 0) + 1
+            self.send_json(200, {"heatmap": venue_counts, "total_venues": len(venue_counts)})
+            return
+
         # Competition live announcements feed
         if path == '/api/announcements':
             announcements = db.list_announcements()
@@ -664,6 +674,7 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
 
 def run():
     db.init_db()
+    ThreadingHTTPServer.allow_reuse_address = True
     server_address = ('', PORT)
     httpd = ThreadingHTTPServer(server_address, SupportDeskHandler)
     print(f"""

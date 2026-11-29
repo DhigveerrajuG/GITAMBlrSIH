@@ -6,6 +6,13 @@
   <meta name="theme-color" content="#007366">
   <link rel="icon" type="image/png" href="images/sih_logo_transparent.png">
   <title>SIH 2027 Campus Hackathon — Venture Development Centre, GITAM Bengaluru</title>
+  <meta name="description" content="Official Smart India Hackathon (SIH) 2027 Internal Campus Edition portal for GITAM Deemed to be University, Bengaluru Campus, hosted by the Venture Development Centre (VDC).">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SIH 2027 Campus Hackathon — GITAM Bengaluru (VDC)">
+  <meta property="og:description" content="24-hour campus innovation sprint across Hardware & Software tracks. Top 50 teams nominated for outside campus hackathon rounds toward National SIH 2027.">
+  <meta property="og:url" content="https://dhigveerrajug.github.io/GITAMBlrSIH/">
+  <meta property="og:image" content="https://dhigveerrajug.github.io/GITAMBlrSIH/images/gallery/sih-finale-cohort.jpg">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,6 +44,7 @@
           <li><a href="#momentsSection" class="comp-nav-link">Moments</a></li>
           <li><a href="#scheduleSection" class="comp-nav-link">Schedule</a></li>
           <li><a href="#registerSection" class="comp-nav-link">Registration</a></li>
+          <li><a href="#faqSection" class="comp-nav-link">FAQ</a></li>
         </ul>
       </nav>
     </header>
@@ -689,6 +697,60 @@
       </div>
     </section>
 
+
+    <!-- Section: Compact FAQ -->
+    <section class="portal-section" id="faqSection">
+      <div class="portal-section-head">
+        <span class="section-eyebrow">Quick Answers</span>
+        <h2 class="section-heading">Frequently Asked Questions</h2>
+        <p class="section-subtext">
+          Essential details for GITAM Bengaluru students preparing for SIH 2027.
+        </p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            <span>Who can participate and what is the team size requirement?</span>
+            <span class="faq-chevron">+</span>
+          </button>
+          <div class="faq-a">
+            Strictly open to currently enrolled students of GITAM Deemed to be University, Bengaluru Campus across all branches. The internal campus round accepts teams of <strong>3 to 6 members</strong>, while <strong>6 members with at least 1 female teammate</strong> are mandatory for National SIH nomination.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            <span>Where do problem statements come from?</span>
+            <span class="faq-chevron">+</span>
+          </button>
+          <div class="faq-a">
+            All official problem statements are published by Government ministries, departments, and PSUs on <a href="https://www.sih.gov.in/" target="_blank" rel="noopener noreferrer" style="color: var(--primary-green); font-weight: 700;">sih.gov.in</a>. Teams select one Hardware or Software problem statement from the official portal and prepare their pitch using the official SIH PPT template.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            <span>Are meals provided during the 24-hour hackathon?</span>
+            <span class="faq-chevron">+</span>
+          </button>
+          <div class="faq-a">
+            No. There are no meal logistics provided by the organizers. Participants are advised to make their own food arrangements during the event.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            <span>How does the Top 50 selection pathway work?</span>
+            <span class="faq-chevron">+</span>
+          </button>
+          <div class="faq-a">
+            Alongside campus track prizes (to be announced), the <strong>Top 50 teams</strong> from the GITAM Bengaluru internal round are nominated by VDC to compete in outside campus hackathon rounds as a direct pathway toward the National Smart India Hackathon finals.
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Attribution Footer -->
     <footer class="app-footer" style="padding-top: 48px; border-top: 1.5px solid var(--border-color); text-align: center;">
       <p style="font-size: 0.92rem; color: var(--text-main); font-weight: 600;">
@@ -703,6 +765,21 @@
       </div>
     </footer>
 
+
+
+    <!-- Campus Moments Photo Lightbox Modal -->
+    <div class="moment-lightbox" id="momentLightbox" onclick="if(event.target===this) closeMomentLightbox()">
+      <div class="moment-lightbox-card">
+        <button type="button" class="moment-lightbox-close" onclick="closeMomentLightbox()" aria-label="Close photo">&times;</button>
+        <img id="momentLightboxImg" class="moment-lightbox-img" src="" alt="">
+        <div class="moment-lightbox-footer">
+          <div>
+            <span id="momentLightboxTag" class="moment-tag" style="margin-bottom: 2px;"></span>
+            <div id="momentLightboxTitle" class="moment-title"></div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- Registration Status Lookup Modal -->
     <div class="modal-backdrop" id="statusLookupModal" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(4px); z-index: 9999; align-items: center; justify-content: center; padding: 16px;" onclick="if(event.target===this) toggleStatusLookupModal(false)">
@@ -848,45 +925,38 @@
         if (el) el.textContent = '00';
       });
     })();
+    // Campus Moments Tap-to-Zoom Lightbox & FAQ Toggle
+    document.getElementById('momentsStrip')?.addEventListener('click', (e) => {
+      const card = e.target.closest('.moment-card');
+      if (!card) return;
+      const img = card.querySelector('img');
+      const tag = card.querySelector('.moment-tag')?.textContent || '';
+      const title = card.querySelector('.moment-title')?.textContent || '';
+      if (!img) return;
+      const lb = document.getElementById('momentLightbox');
+      const lbImg = document.getElementById('momentLightboxImg');
+      if (lbImg) {
+        lbImg.src = img.src;
+        lbImg.alt = img.alt || title;
+      }
+      const lbTag = document.getElementById('momentLightboxTag');
+      const lbTitle = document.getElementById('momentLightboxTitle');
+      if (lbTag) lbTag.textContent = tag;
+      if (lbTitle) lbTitle.textContent = title;
+      lb?.classList.add('active');
+    });
 
-
-    // Gallery Category Filter
-    function filterGallery(category) {
-      document.querySelectorAll('.gallery-tab-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-cat') === category);
-      });
-      document.querySelectorAll('.gallery-item').forEach(item => {
-        if (category === 'all' || item.getAttribute('data-cat') === category) {
-          item.style.display = 'flex';
-        } else {
-          item.style.display = 'none';
-        }
-      });
+    function closeMomentLightbox() {
+      document.getElementById('momentLightbox')?.classList.remove('active');
     }
 
-    // Lightbox modal handler
-    function openLightbox(title, desc, visualType) {
-      const modal = document.getElementById('galleryLightbox');
-      const visualEl = document.getElementById('lightboxVisual');
-      const titleEl = document.getElementById('lightboxTitle');
-      const descEl = document.getElementById('lightboxDesc');
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMomentLightbox();
+    });
 
-      titleEl.textContent = title;
-      descEl.textContent = desc;
-
-      visualEl.innerHTML = `
-        <svg viewBox="0 0 740 420" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:100%;">
-          <rect width="740" height="420" fill="#00433B"/>
-          <rect x="20" y="20" width="700" height="380" rx="12" fill="#005A50"/>
-          <text x="370" y="200" fill="#F4E4C9" font-family="Space Grotesk" font-weight="700" font-size="24" text-anchor="middle">${title}</text>
-          <text x="370" y="235" fill="#E0F2EF" font-family="Inter" font-size="14" text-anchor="middle">Smart India Hackathon 2027 &bull; GITAM University Bengaluru</text>
-        </svg>
-      `;
-      modal.classList.add('active');
-    }
-
-    function closeLightbox(e) {
-      document.getElementById('galleryLightbox')?.classList.remove('active');
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      if (item) item.classList.toggle('open');
     }
 
     // Schedule 24H Timeline Data (Strictly No Meal Logistics)

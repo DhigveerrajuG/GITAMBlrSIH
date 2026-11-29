@@ -1,5 +1,5 @@
-// SIH 2026 GITAM Bengaluru Service Worker (Offline Resilience & Caching)
-const CACHE_NAME = 'sih2026-gitam-v1';
+// SIH 2027 GITAM Bengaluru Service Worker (Offline Resilience & Caching)
+const CACHE_NAME = 'sih2027-gitam-v1';
 const STATIC_ASSETS = [
   './',
   './index.html',

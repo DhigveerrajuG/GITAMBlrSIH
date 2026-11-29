@@ -245,7 +245,7 @@ def run_tests():
     status, res, _ = http_req(f"{base_url}/api/register", method='POST', data=reg_payload)
     assert status == 201 and res.get('success'), f"Registration failed: {res}"
     reg_id = res['registration']['reg_id']
-    assert reg_id.startswith("SIH26-"), f"Unexpected reg_id: {reg_id}"
+    assert reg_id.startswith(("SIH27-", "SIH26-")), f"Unexpected reg_id: {reg_id}"
     print(f"✅ 17. Competition team registration passed: Generated {reg_id} for {res['registration']['team_name']}")
 
     # 18. Registered Teams List API

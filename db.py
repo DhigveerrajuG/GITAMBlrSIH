@@ -219,11 +219,13 @@ def seed_default_announcements():
 def seed_default_users():
     """Ensure baseline superadmin, volunteers, and mentors exist."""
     default_accounts = [
-        ("Organizer Lead", "SIH-OWNER-2026", "superadmin", "Command Center", "System"),
-        ("Floor Volunteer Alex", "VOL-ALEX-2026", "volunteer", "Hall A & B", "System"),
-        ("Floor Volunteer Priya", "VOL-PRIYA-2026", "volunteer", "Hall C & Hardware", "System"),
-        ("Mentor Dr. Ramesh", "MNT-RAMESH-2026", "mentor", "Hardware & IoT Lab", "System"),
-        ("Mentor Sarah", "MNT-SARAH-2026", "mentor", "Software & Cloud", "System")
+        ("Organizer Lead", "SIH-OWNER-2027", "superadmin", "Command Center", "System"),
+        ("Organizer Lead Legacy", "SIH-OWNER-2026", "superadmin", "Command Center", "System"),
+        ("Floor Volunteer Alex", "VOL-ALEX-2027", "volunteer", "Hall A & B", "System"),
+        ("Floor Volunteer Alex Legacy", "VOL-ALEX-2026", "volunteer", "Hall A & B", "System"),
+        ("Floor Volunteer Priya", "VOL-PRIYA-2027", "volunteer", "Hall C & Hardware", "System"),
+        ("Mentor Dr. Ramesh", "MNT-RAMESH-2027", "mentor", "Hardware & IoT Lab", "System"),
+        ("Mentor Sarah", "MNT-SARAH-2027", "mentor", "Software & Cloud", "System")
     ]
 
     with get_connection() as conn:
@@ -765,7 +767,7 @@ def create_registration(
         cursor = conn.cursor()
         now = datetime.now(timezone.utc).isoformat()
         rand_suffix = secrets.token_hex(2).upper()
-        reg_id = f"SIH26-{rand_suffix}"
+        reg_id = f"SIH27-{rand_suffix}"
         cursor.execute("""
             INSERT INTO registrations (
                 reg_id, team_name, college, leader_name, leader_email,

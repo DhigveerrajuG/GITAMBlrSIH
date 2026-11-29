@@ -35,23 +35,11 @@
         <ul class="comp-nav-links">
           <li><a href="#prizesSection" class="comp-nav-link">Prizes</a></li>
           <li><a href="#winnersSection" class="comp-nav-link">Hall of Fame</a></li>
+          <li><a href="#momentsSection" class="comp-nav-link">Moments</a></li>
           <li><a href="#scheduleSection" class="comp-nav-link">Schedule</a></li>
-          <li><a href="#registerSection" class="comp-nav-link">Register</a></li>
-          <li><a href="report.html" class="comp-nav-link">Support Desk</a></li>
+          <li><a href="#registerSection" class="comp-nav-link">Registration</a></li>
         </ul>
       </nav>
-
-      <div class="comp-nav-ctas">
-        <a href="#registerSection" class="btn btn-primary btn-sm" style="font-weight: 700; padding: 8px 16px;">
-          Register Team &rarr;
-        </a>
-        <a href="report.html" class="btn btn-outline btn-sm" style="font-weight: 600;">
-          Support Desk
-        </a>
-        <a href="admin.html" class="btn btn-outline btn-sm" style="font-weight: 600; padding: 6px 10px;" title="Organizer Console">
-          Admin
-        </a>
-      </div>
     </header>
 
     <!-- Real-Time Announcement Ticker Bar (Clean, no flashing dots) -->
@@ -60,7 +48,7 @@
         <span>Arena Broadcast</span>
       </div>
       <div class="ticker-text" id="tickerMessage">
-        Mentoring Round 1 commences at 02:00 PM across Innovation Arena Hall A &amp; B. Keep architecture slides ready!
+        SIH 2027 Campus Edition details &mdash; registration dates, prize pool, and 24-hour schedule &mdash; will be announced soon.
       </div>
       <a href="#scheduleSection" class="ticker-btn">View Updates &darr;</a>
     </div>
@@ -85,18 +73,15 @@
 
           <p class="comp-hero-desc">
             The official internal campus hackathon for <strong>Smart India Hackathon 2027</strong>, organized exclusively for students of <strong>GITAM Deemed to be University, Bengaluru Campus</strong> by the <strong>Venture Development Centre (VDC)</strong>. 
-            For 24 continuous hours at the Innovation Atrium, student teams compete in <strong>Hardware</strong> and <strong>Software</strong> tracks for up to <strong>₹50,000</strong> in cash prizes, with the <strong>Top 50 teams selected for the outside campus hackathon</strong> as an opportunity for national selection.
+            For 24 continuous hours at the Innovation Atrium, student teams compete in <strong>Hardware</strong> and <strong>Software</strong> tracks for cash prizes (to be announced), with the <strong>Top 50 teams selected for the outside campus hackathon</strong> as an opportunity for national selection.
           </p>
 
           <div class="comp-hero-actions">
             <a href="#registerSection" class="btn-hero-primary" id="btnHeroRegister">
-              Register GITAM Team (Free) &rarr;
+              Registration Details &rarr;
             </a>
-            <a href="#scheduleSection" class="btn-hero-secondary">
-              Explore Cash Prizes &rarr;
-            </a>
-            <a href="report.html" class="btn-hero-helpdesk">
-              Support Desk &rarr;
+            <a href="#prizesSection" class="btn-hero-secondary">
+              Prizes &amp; Pathway &rarr;
             </a>
           </div>
         </div>
@@ -104,13 +89,13 @@
         <!-- Hero Right Countdown & Quick Ops -->
         <div class="hero-countdown-box">
           <div class="countdown-head">
-            <span class="countdown-title">24H Code Freeze Countdown</span>
-            <span class="badge" style="background: var(--primary-green-light); color: var(--primary-green); font-size: 0.7rem; font-weight: 700;">Campus Arena</span>
+            <span class="countdown-title">Competition Countdown</span>
+            <span class="badge" style="background: #FEF3C7; color: #B45309; font-size: 0.7rem; font-weight: 700;">Dates TBA</span>
           </div>
 
           <div class="countdown-digits-grid">
             <div class="countdown-card">
-              <div class="countdown-num" id="cdDays">01</div>
+              <div class="countdown-num" id="cdDays">00</div>
               <div class="countdown-label">Days</div>
             </div>
             <div class="countdown-card">
@@ -149,26 +134,14 @@
           <div style="background: var(--bg-surface); border: 1.5px solid var(--border-color); border-radius: var(--radius-sm); padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
             <div>
               <span style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; display: block;">Registration Status</span>
-              <span style="font-size: 0.84rem; font-weight: 700; color: var(--primary-green); display: flex; align-items: center; gap: 6px;">
-                <span style="width: 8px; height: 8px; border-radius: 50%; background: #10B981; display: inline-block;"></span>
-                Online Portal Active &bull; Open Registration
+              <span style="font-size: 0.84rem; font-weight: 700; color: #B45309; display: flex; align-items: center; gap: 6px;">
+                <span style="width: 8px; height: 8px; border-radius: 50%; background: #F59E0B; display: inline-block;"></span>
+                Not Started Yet &bull; Opening Soon
               </span>
             </div>
-            <a href="#registerSection" class="btn btn-primary btn-sm" style="font-weight: 700; padding: 6px 14px; font-size: 0.82rem;">
-              Register Team &rarr;
-            </a>
-          </div>
-
-          <!-- Live Campus Registration Counter -->
-          <div style="background: rgba(0, 115, 102, 0.05); border: 1.5px solid rgba(0, 115, 102, 0.2); border-radius: var(--radius-sm); padding: 12px 14px;">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span style="font-size: 0.84rem; font-weight: 700; color: var(--primary-green);">
-                Registered Campus Teams: <span id="regCountNum" style="font-family: var(--font-mono); font-size: 1rem; color: var(--accent-orange);">--</span>
-              </span>
-              <span id="regSlotsRemaining" style="font-size: 0.72rem; font-weight: 700; color: #166534; background: #DCFCE7; padding: 2px 8px; border-radius: 4px;">
-                Registrations Open
-              </span>
-            </div>
+            <span style="font-size: 0.74rem; font-weight: 700; color: var(--text-muted); background: var(--bg-subtle); padding: 5px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+              To Be Announced
+            </span>
           </div>
         </div>
       </div>
@@ -180,7 +153,7 @@
         <span class="section-eyebrow">Rewards &amp; Pathway</span>
         <h2 class="section-heading">Cash Prizes &amp; National SIH Pathway</h2>
         <p class="section-subtext">
-          Total cash prize is up to <strong>₹50,000</strong> across Hardware and Software categories. In addition, the <strong>Top 50 teams are selected for outside campus hackathon rounds as an opportunity for selecting for nationals</strong>.
+          The official cash prize pool across Hardware and Software categories is <strong>yet to be announced</strong>. In addition, the <strong>Top 50 teams are selected for outside campus hackathon rounds as an opportunity for selecting for nationals</strong>.
         </p>
       </div>
 
@@ -194,7 +167,7 @@
                 Hardware Track
               </span>
               <span style="font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: #B45309;">
-                ₹25,000 Sub-Pool
+                Prize Pool TBA
               </span>
             </div>
 
@@ -213,7 +186,7 @@
                 </span>
                 <strong style="font-size: 0.96rem; color: var(--text-main);">Hardware Champion</strong>
               </div>
-              <div class="tier-amount">₹15K</div>
+              <div class="tier-amount" style="font-size: 0.95rem;">TBA</div>
             </div>
 
             <!-- Runner-Up Tier -->
@@ -224,11 +197,11 @@
                 </span>
                 <strong style="font-size: 0.96rem; color: var(--text-main);">Hardware Runner-Up</strong>
               </div>
-              <div class="tier-amount">₹10K</div>
+              <div class="tier-amount" style="font-size: 0.95rem;">TBA</div>
             </div>
 
             <ul class="prize-perks-list" style="margin-top: 18px;">
-              <li><strong>Direct Cash Disbursal (₹15,000 / ₹10,000)</strong></li>
+              <li><strong>Cash Prize (To Be Announced)</strong></li>
               <li><strong>Outside Campus Hackathon Nomination</strong></li>
               <li>Opportunity for National SIH Selection</li>
               <li>VDC Hardware Lab 104 component sponsorship</li>
@@ -237,7 +210,7 @@
           </div>
 
           <a href="#registerSection" onclick="preselectTrack('Hardware')" class="btn btn-outline" style="width: 100%; font-weight: 700; margin-top: 18px; text-align: center; justify-content: center;">
-            Register for Hardware Track &rarr;
+            Hardware Track (Opening Soon) &rarr;
           </a>
         </div>
 
@@ -249,7 +222,7 @@
                 Software Track
               </span>
               <span style="font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--primary-green);">
-                ₹25,000 Sub-Pool
+                Prize Pool TBA
               </span>
             </div>
 
@@ -268,7 +241,7 @@
                 </span>
                 <strong style="font-size: 0.96rem; color: var(--text-main);">Software Champion</strong>
               </div>
-              <div class="tier-amount">₹15K</div>
+              <div class="tier-amount" style="font-size: 0.95rem;">TBA</div>
             </div>
 
             <!-- Runner-Up Tier -->
@@ -279,11 +252,11 @@
                 </span>
                 <strong style="font-size: 0.96rem; color: var(--text-main);">Software Runner-Up</strong>
               </div>
-              <div class="tier-amount">₹10K</div>
+              <div class="tier-amount" style="font-size: 0.95rem;">TBA</div>
             </div>
 
             <ul class="prize-perks-list" style="margin-top: 18px;">
-              <li><strong>Direct Cash Disbursal (₹15,000 / ₹10,000)</strong></li>
+              <li><strong>Cash Prize (To Be Announced)</strong></li>
               <li><strong>Outside Campus Hackathon Nomination</strong></li>
               <li>Opportunity for National SIH Selection</li>
               <li>VDC Pre-Incubation Cohort &amp; Startup Desk</li>
@@ -292,7 +265,7 @@
           </div>
 
           <a href="#registerSection" onclick="preselectTrack('Software')" class="btn btn-primary" style="width: 100%; font-weight: 700; margin-top: 18px; text-align: center; justify-content: center;">
-            Register for Software Track &rarr;
+            Software Track (Opening Soon) &rarr;
           </a>
         </div>
       </div>
@@ -312,7 +285,7 @@
         </div>
         <div>
           <a href="#registerSection" class="btn btn-primary" style="font-weight: 700; white-space: nowrap;">
-            Secure Your Team's Spot &rarr;
+            Registration Updates &rarr;
           </a>
         </div>
       </div>
@@ -503,24 +476,23 @@
         <span class="section-eyebrow">Campus Roadmap</span>
         <h2 class="section-heading">24-Hour Continuous Hackathon Timeline</h2>
         <p class="section-subtext">
-          A precisely timed 24-hour schedule guiding GITAM teams from kickoff and mentoring reviews to code freeze and stage demos.
+          The 24-hour hackathon timeline and milestone schedule have not been scheduled yet and will be announced later.
         </p>
       </div>
 
-      <div style="background: #FFFFFF; border: 1.5px solid var(--border-color); border-radius: var(--radius-lg); padding: 32px; box-shadow: 0 4px 20px rgba(0, 115, 102, 0.05);">
-        <!-- Day Selector Tabs (2 Days Only) -->
-        <div style="display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 1.5px solid var(--border-color); padding-bottom: 14px; overflow-x: auto;">
-          <button class="btn btn-primary btn-sm" id="btnDay1" onclick="switchDay(1)">Day 1 (Kickoff &amp; Mentoring)</button>
-          <button class="btn btn-outline btn-sm" id="btnDay2" onclick="switchDay(2)">Day 2 (Sprint, Code Freeze &amp; Finale)</button>
+      <div style="background: #FFFFFF; border: 1.5px solid var(--border-color); border-radius: var(--radius-lg); padding: 32px; box-shadow: 0 4px 20px rgba(0, 115, 102, 0.05); text-align: center;">
+        <span style="display: inline-block; font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; background: #FEF3C7; color: #B45309; padding: 4px 12px; border-radius: var(--radius-full); margin-bottom: 12px;">
+          Schedule Not Scheduled Yet
+        </span>
+        <h3 style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; color: var(--text-main); margin-bottom: 8px;">
+          24-Hour Timeline Will Be Announced Later
+        </h3>
+        <p style="font-size: 0.9rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto 18px; line-height: 1.55;">
+          Check-in timings, mentoring rounds, code freeze, and finale demo slots will be published here once the SIH 2027 campus dates are finalized.
+        </p>
+        <div style="background: var(--bg-subtle); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 0.82rem; color: var(--text-secondary); display: inline-block; text-align: left;">
+          <strong>Notice on Meals:</strong> There will be no logistics for meals provided by the organizers. Participants are advised to make their own arrangements.
         </div>
-
-        <div style="background: var(--bg-subtle); border-radius: var(--radius-sm); padding: 10px 14px; margin-bottom: 18px; font-size: 0.82rem; color: var(--text-secondary); display: flex; align-items: center; gap: 8px;">
-          
-          <span><strong>Notice on Meals:</strong> There will be no logistics for meals provided by the organizers. Participants are advised to make their own arrangements.</span>
-        </div>
-
-        <!-- Schedule Items List -->
-        <div id="scheduleTimelineList" style="display: grid; gap: 12px;"></div>
       </div>
     </section>
 
@@ -528,9 +500,9 @@
     <section class="portal-section" id="registerSection">
       <div class="portal-section-head">
         <span class="section-eyebrow">GITAM Internal Registration</span>
-        <h2 class="section-heading">Register Your GITAM Team</h2>
+        <h2 class="section-heading">Team Registration &mdash; Opening Soon</h2>
         <p class="section-subtext">
-          Exclusively for currently enrolled students of GITAM Deemed to be University, Bengaluru Campus. Zero registration fee.
+          Registrations have not started yet. Dates and the team registration portal will be announced soon for GITAM Bengaluru students.
         </p>
       </div>
 
@@ -558,7 +530,19 @@
         </div>
       </div>
 
-      <div class="registration-card">
+      <div class="registration-card" style="text-align: center; padding: 36px 24px;">
+        <span style="display: inline-block; font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; background: #FEF3C7; color: #B45309; padding: 4px 12px; border-radius: var(--radius-full); margin-bottom: 12px;">
+          Registrations Not Started Yet
+        </span>
+        <h3 style="font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; color: var(--text-main); margin-bottom: 8px;">
+          Team Registrations Will Be Announced Later
+        </h3>
+        <p style="font-size: 0.9rem; color: var(--text-secondary); max-width: 580px; margin: 0 auto; line-height: 1.55;">
+          In the meantime, students can form teams of 3&ndash;6 members, explore official Government problem statements on <a href="https://www.sih.gov.in/" target="_blank" rel="noopener noreferrer" style="color: var(--primary-green); font-weight: 700;">sih.gov.in</a>, and download the official SIH Idea PPT Template above to prepare early.
+        </p>
+      </div>
+
+      <div class="registration-card" style="display: none;">
         <!-- Progress Steps -->
         <div class="reg-steps-nav">
           <button class="reg-step-btn active" id="stepBtn1" onclick="showRegStep(1)">
@@ -919,29 +903,12 @@
       }
     }
 
-    // Countdown Timer Logic (24-Hour Code Freeze)
+    // Countdown Timer Logic (Paused at 00:00:00:00 until event dates are announced)
     (function initCountdown() {
-      let targetTime = Date.now() + (24 * 3600 * 1000);
-      const daysEl = document.getElementById('cdDays');
-      const hoursEl = document.getElementById('cdHours');
-      const minsEl = document.getElementById('cdMins');
-      const secsEl = document.getElementById('cdSecs');
-
-      function update() {
-        const diff = Math.max(0, targetTime - Date.now());
-        const totalSecs = Math.floor(diff / 1000);
-        const days = Math.floor(totalSecs / 86400);
-        const hours = Math.floor((totalSecs % 86400) / 3600);
-        const mins = Math.floor((totalSecs % 3600) / 60);
-        const secs = totalSecs % 60;
-
-        if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
-        if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
-        if (minsEl) minsEl.textContent = String(mins).padStart(2, '0');
-        if (secsEl) secsEl.textContent = String(secs).padStart(2, '0');
-      }
-      setInterval(update, 1000);
-      update();
+      ['cdDays', 'cdHours', 'cdMins', 'cdSecs'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = '00';
+      });
     })();
 
     // Hall of Fame Tab Switcher
@@ -1306,8 +1273,7 @@
       } catch (err) {}
     })();
 
-    loadAnnouncements();
-    updateRegistrationCounter();
+    // Pre-announcement mode: registrations & schedule TBA
 
     
     function scrollMoments(direction) {

@@ -96,10 +96,8 @@ GITAMBlrSIH/
 ├── report.html                 # Support desk & table issue reporting portal (strict: unchanged)
 ├── admin.html                  # Organizer Command Center & triage dashboard
 ├── server.py                   # Python standard-library HTTP + SSE + SQLite WAL server
-├── server.js                   # Node.js alternative server implementation
 ├── db.py                       # SQLite database module, migrations & seeders
 ├── test_system.py              # Automated 19-stage verification test suite
-├── package.json                # Project metadata & npm run scripts
 ├── css/
 │   ├── theme.css               # Official GITAM University brand design tokens
 │   ├── layout.css              # Grid system, shells, navigation, tabs

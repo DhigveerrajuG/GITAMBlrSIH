@@ -13,6 +13,8 @@ Features:
 import os
 import sys
 import json
+import gzip
+import hashlib
 import csv
 import io
 import time
@@ -27,6 +29,50 @@ import db
 
 PORT = int(os.environ.get('PORT', 8000))
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# High-Performance In-Memory Static Asset Cache with Gzip Compression
+STATIC_CACHE: Dict[str, Dict[str, Any]] = {}
+CACHE_LOCK = threading.Lock()
+
+def get_cached_asset(file_path: str, mime_type: str) -> Optional[Dict[str, Any]]:
+    """Return in-memory cached static asset with pre-compressed gzip payload and ETag."""
+    try:
+        mtime = os.path.getmtime(file_path)
+    except OSError:
+        return None
+
+    with CACHE_LOCK:
+        cached = STATIC_CACHE.get(file_path)
+        if cached and cached.get('mtime') == mtime:
+            return cached
+
+        try:
+            with open(file_path, 'rb') as f:
+                raw_bytes = f.read()
+
+            is_compressible = (
+                mime_type.startswith('text/') or
+                'javascript' in mime_type or
+                'json' in mime_type or
+                'svg' in mime_type or
+                'xml' in mime_type
+            )
+
+            gzipped_bytes = gzip.compress(raw_bytes, compresslevel=6) if is_compressible else None
+            etag = f'"{hashlib.md5(raw_bytes).hexdigest()}"'
+
+            entry = {
+                'raw': raw_bytes,
+                'gzip': gzipped_bytes,
+                'mtime': mtime,
+                'etag': etag,
+                'len_raw': len(raw_bytes),
+                'len_gzip': len(gzipped_bytes) if gzipped_bytes else len(raw_bytes)
+            }
+            STATIC_CACHE[file_path] = entry
+            return entry
+        except Exception:
+            return None
 
 # Thread-safe SSE client manager
 class SSEManager:
@@ -92,9 +138,16 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
         self.send_header('Access-Control-Max-Age', '86400')
 
     def send_json(self, status: int, data: Any):
-        body = json.dumps(data).encode('utf-8')
+        raw_body = json.dumps(data).encode('utf-8')
+        accept_encoding = self.headers.get('Accept-Encoding', '') if hasattr(self, 'headers') and self.headers else ''
+        can_gzip = 'gzip' in accept_encoding and len(raw_body) > 1024
+
+        body = gzip.compress(raw_body, compresslevel=6) if can_gzip else raw_body
+
         self.send_response(status)
         self.send_header('Content-Type', 'application/json; charset=utf-8')
+        if can_gzip:
+            self.send_header('Content-Encoding', 'gzip')
         self.send_header('Content-Length', str(len(body)))
         self.send_cors_headers()
         self.end_headers()
@@ -348,6 +401,70 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header('Content-Type', 'text/csv; charset=utf-8')
             self.send_header('Content-Disposition', 'attachment; filename="sih_tickets_export.csv"')
+            self.send_header('Content-Length', str(len(csv_data)))
+            self.send_cors_headers()
+            self.end_headers()
+            self.wfile.write(csv_data)
+            return
+
+        # Export registered teams as CSV
+        if path in ('/api/export/registrations', '/api/admin/export-registrations'):
+            session = self.get_auth_session()
+            if not session:
+                self.send_error_json(401, "Authentication required to export registration data.")
+                return
+            registrations = db.list_registrations()
+            output = io.StringIO()
+            writer = csv.writer(output)
+            writer.writerow([
+                "Reg ID", "Registered Timestamp", "Team Name", "Track", "College",
+                "Leader Name", "Leader Roll", "Leader Department", "Leader Year",
+                "Leader WhatsApp", "Leader Email", "Total Members", "Member 2", "Member 3",
+                "Member 4", "Member 5", "Member 6", "Problem Title", "Abstract", "GitHub URL"
+            ])
+            for r in registrations:
+                members_raw = r.get('members', [])
+                if isinstance(members_raw, str):
+                    try:
+                        members_raw = json.loads(members_raw)
+                    except Exception:
+                        members_raw = []
+                mem_strings = []
+                for m in members_raw:
+                    if isinstance(m, dict):
+                        m_info = f"{m.get('name', '')} ({m.get('roll', '')}, {m.get('department', '')}, {m.get('whatsapp', '')})"
+                        mem_strings.append(m_info)
+                    else:
+                        mem_strings.append(str(m))
+                while len(mem_strings) < 5:
+                    mem_strings.append("")
+
+                writer.writerow([
+                    r.get('reg_id', ''),
+                    r.get('timestamp', ''),
+                    r.get('team_name', ''),
+                    r.get('track', ''),
+                    r.get('college', ''),
+                    r.get('leader_name', ''),
+                    r.get('leader_roll', ''),
+                    r.get('dept', ''),
+                    r.get('leader_year', ''),
+                    r.get('leader_phone', ''),
+                    r.get('leader_email', ''),
+                    r.get('member_count', ''),
+                    mem_strings[0],
+                    mem_strings[1],
+                    mem_strings[2],
+                    mem_strings[3],
+                    mem_strings[4],
+                    r.get('problem_title', ''),
+                    r.get('abstract', ''),
+                    r.get('github_link', '')
+                ])
+            csv_data = output.getvalue().encode('utf-8')
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/csv; charset=utf-8')
+            self.send_header('Content-Disposition', 'attachment; filename="sih_registered_teams.csv"')
             self.send_header('Content-Length', str(len(csv_data)))
             self.send_cors_headers()
             self.end_headers()
@@ -654,23 +771,45 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
                 mime_type = 'text/css'
             elif file_path.endswith('.js'):
                 mime_type = 'application/javascript'
+            elif file_path.endswith('.json') or file_path.endswith('.webmanifest'):
+                mime_type = 'application/manifest+json'
+            elif file_path.endswith('.pptx'):
+                mime_type = 'application/vnd.openxmlformats-officedocument.presentationml.presentation'
             else:
                 mime_type = 'application/octet-stream'
 
-        try:
-            with open(file_path, 'rb') as f:
-                content = f.read()
-            self.send_response(200)
-            self.send_header('Content-Type', f"{mime_type}; charset=utf-8" if mime_type.startswith('text') or 'javascript' in mime_type or 'json' in mime_type else mime_type)
-            self.send_header('Content-Length', str(len(content)))
-            self.send_header('X-Content-Type-Options', 'nosniff')
-            self.send_header('X-Frame-Options', 'SAMEORIGIN')
-            self.send_header('Cache-Control', 'no-cache' if file_path.endswith(('.html', '.js', '.css')) else 'public, max-age=86400')
+        asset = get_cached_asset(file_path, mime_type)
+        if not asset:
+            self.send_error_json(500, f"Error reading file: {path}")
+            return
+
+        # Check ETag / conditional request for 304 Not Modified
+        if_none_match = self.headers.get('If-None-Match')
+        if if_none_match and if_none_match == asset['etag']:
+            self.send_response(304)
+            self.send_header('ETag', asset['etag'])
             self.send_cors_headers()
             self.end_headers()
-            self.wfile.write(content)
-        except Exception as e:
-            self.send_error_json(500, f"Error reading file: {str(e)}")
+            return
+
+        # Check if client accepts Gzip compression
+        accept_encoding = self.headers.get('Accept-Encoding', '')
+        can_gzip = 'gzip' in accept_encoding and asset['gzip'] is not None
+
+        content = asset['gzip'] if can_gzip else asset['raw']
+
+        self.send_response(200)
+        self.send_header('Content-Type', f"{mime_type}; charset=utf-8" if mime_type.startswith('text') or 'javascript' in mime_type or 'json' in mime_type else mime_type)
+        if can_gzip:
+            self.send_header('Content-Encoding', 'gzip')
+        self.send_header('Content-Length', str(len(content)))
+        self.send_header('ETag', asset['etag'])
+        self.send_header('X-Content-Type-Options', 'nosniff')
+        self.send_header('X-Frame-Options', 'SAMEORIGIN')
+        self.send_header('Cache-Control', 'no-cache' if file_path.endswith(('.html', '.js', '.css')) else 'public, max-age=86400')
+        self.send_cors_headers()
+        self.end_headers()
+        self.wfile.write(content)
 
 def run():
     db.init_db()

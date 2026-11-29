@@ -15,6 +15,7 @@ import json
 import sqlite3
 import hashlib
 import secrets
+import threading
 from datetime import datetime, timezone, timedelta
 from typing import Optional, Dict, Any, List, Tuple
 
@@ -23,18 +24,28 @@ DATA_DIR = os.path.join(BASE_DIR, 'data')
 DB_PATH = os.path.join(DATA_DIR, 'support_desk.db')
 LEGACY_JSON_PATH = os.path.join(DATA_DIR, 'database.json')
 
+# Thread-local storage for isolated connection-per-thread pattern
+_thread_local = threading.local()
+
 def hash_key(key: str) -> str:
     """Hash an access key using SHA-256."""
     return hashlib.sha256(key.strip().encode('utf-8')).hexdigest()
 
 def get_connection() -> sqlite3.Connection:
-    """Return an SQLite connection configured with WAL mode and foreign keys."""
-    os.makedirs(DATA_DIR, exist_ok=True)
-    conn = sqlite3.connect(DB_PATH, timeout=10.0)
-    conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA journal_mode = WAL;")
-    conn.execute("PRAGMA foreign_keys = ON;")
-    conn.execute("PRAGMA busy_timeout = 5000;")
+    """Return an isolated SQLite connection per thread with WAL mode and high-concurrency PRAGMAs."""
+    conn = getattr(_thread_local, 'conn', None)
+    if conn is None:
+        os.makedirs(DATA_DIR, exist_ok=True)
+        conn = sqlite3.connect(DB_PATH, timeout=15.0, check_same_thread=False)
+        conn.row_factory = sqlite3.Row
+        # High-concurrency performance tuning
+        conn.execute("PRAGMA journal_mode = WAL;")
+        conn.execute("PRAGMA synchronous = NORMAL;")
+        conn.execute("PRAGMA busy_timeout = 10000;")
+        conn.execute("PRAGMA foreign_keys = ON;")
+        conn.execute("PRAGMA cache_size = -64000;")  # 64MB RAM page cache
+        conn.execute("PRAGMA temp_store = MEMORY;")
+        _thread_local.conn = conn
     return conn
 
 def init_db():

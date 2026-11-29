@@ -219,6 +219,30 @@ class SIHApiClient {
     URL.revokeObjectURL(downloadUrl);
   }
 
+  async downloadRegistrationsExport() {
+    const url = (window.SIH_CONFIG.API_BASE || '') + '/api/export/registrations';
+    const res = await fetch(url, {
+      headers: {
+        'Authorization': `Bearer ${this.authToken}`
+      }
+    });
+
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error || `Export failed with status ${res.status}`);
+    }
+
+    const blob = await res.blob();
+    const downloadUrl = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = downloadUrl;
+    link.download = `sih_registered_teams_${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(downloadUrl);
+  }
+
   // --- Real-time Server-Sent Events (SSE) ---
   subscribeEvents(callbacks = {}) {
     if (this.sseSource) {

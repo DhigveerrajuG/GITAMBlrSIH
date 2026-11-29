@@ -1,0 +1,19 @@
+{
+  "name": "Smart India Hackathon 2026 — GITAM Bengaluru",
+  "short_name": "SIH26 GITAM",
+  "description": "Campus Hackathon Portal & Support Desk at Venture Development Centre (VDC), GITAM Bengaluru",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#00433B",
+  "theme_color": "#007366",
+  "icons": [
+    {
+      "src": "images/sih_logo_transparent.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -727,6 +727,15 @@ class AdminConsole {
         window.ui.showToast(`Export failed: ${err.message}`, 'error');
       }
     });
+
+    document.getElementById('btnExportRegistrationsCsv')?.addEventListener('click', async () => {
+      try {
+        await window.api.downloadRegistrationsExport();
+        window.ui.showToast('Registered teams exported successfully!', 'success');
+      } catch (err) {
+        window.ui.showToast(`Export failed: ${err.message}`, 'error');
+      }
+    });
   }
 
   async loadRosterList() {

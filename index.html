@@ -127,29 +127,34 @@
 
           <div class="hero-quick-details">
             <div class="quick-detail-item">
-              <span class="quick-detail-label">Current Phase</span>
-              <span class="quick-detail-val" id="heroPhaseLabel">Sprint Mentoring 1</span>
+              <span class="quick-detail-label">Eligibility</span>
+              <span class="quick-detail-val">GITAM Bengaluru Only</span>
             </div>
             <div class="quick-detail-item">
-              <span class="quick-detail-label">Arena Wi-Fi</span>
-              <span class="quick-detail-val" style="font-family: var(--font-mono);">SIH-GITAM-5G</span>
+              <span class="quick-detail-label">Sprint Duration</span>
+              <span class="quick-detail-val">24 Hours Continuous</span>
             </div>
             <div class="quick-detail-item">
-              <span class="quick-detail-label">Hardware Lab</span>
-              <span class="quick-detail-val">Room 104 (Open 24/7)</span>
+              <span class="quick-detail-label">Campus Venue</span>
+              <span class="quick-detail-val">Innovation Atrium (VDC)</span>
             </div>
             <div class="quick-detail-item">
-              <span class="quick-detail-label">Support Desk SLA</span>
-              <span class="quick-detail-val" style="color: var(--primary-green); font-weight: 700;">&lt; 3 Min Dispatch</span>
+              <span class="quick-detail-label">Entry Fee</span>
+              <span class="quick-detail-val" style="color: var(--primary-green); font-weight: 700;">100% Free (Zero Fee)</span>
             </div>
           </div>
 
-          <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;">
+          <div style="background: var(--bg-surface); border: 1.5px solid var(--border-color); border-radius: var(--radius-sm); padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
             <div>
-              <span style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; display: block;">Arena Wi-Fi Password</span>
-              <code style="font-family: var(--font-mono); font-weight: 700; font-size: 0.86rem; color: var(--text-main);">HackAtGITAM2026#</code>
+              <span style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; display: block;">Registration Status</span>
+              <span style="font-size: 0.84rem; font-weight: 700; color: var(--primary-green); display: flex; align-items: center; gap: 6px;">
+                <span style="width: 8px; height: 8px; border-radius: 50%; background: #10B981; display: inline-block;"></span>
+                Online Portal Active &bull; Limited Slots
+              </span>
             </div>
-            <button class="btn btn-outline btn-sm" id="copyHeroWifiBtn" style="padding: 4px 10px; font-size: 0.76rem;">Copy</button>
+            <a href="#registerSection" class="btn btn-primary btn-sm" style="font-weight: 700; padding: 6px 14px; font-size: 0.82rem;">
+              Register Team &rarr;
+            </a>
           </div>
         </div>
       </div>
@@ -312,9 +317,12 @@
             Student teams must select a verified problem statement from either the Hardware or Software category directly from the Government website.
           </p>
         </div>
-        <div>
-          <a href="https://www.sih.gov.in/" target="_blank" rel="noopener noreferrer" class="gov-ps-btn">
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <a href="https://www.sih.gov.in/" target="_blank" rel="noopener noreferrer" class="gov-ps-btn" style="text-align: center; justify-content: center;">
             View Official Problem Statements on sih.gov.in &nearr;
+          </a>
+          <a href="resources/SIH2026_Idea_Presentation_Template_GITAM.pptx" download="SIH2026_Idea_Presentation_Template_GITAM.pptx" class="btn btn-outline" style="background: #FFFFFF; color: var(--primary-green-dark); font-weight: 700; border: none; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.15); font-size: 0.88rem; padding: 10px 16px;">
+            📥 Download Official SIH Idea PPT Template (.pptx)
           </a>
         </div>
       </div>
@@ -400,6 +408,30 @@
         <p class="section-subtext">
           Exclusively for currently enrolled students of GITAM Deemed to be University, Bengaluru Campus. Zero registration fee.
         </p>
+      </div>
+
+      <!-- Pre-Registration Mandates & Check Status Quick Action -->
+      <div style="background: #FFFFFF; border: 1.5px solid var(--border-color); border-left: 5px solid var(--primary-green); border-radius: var(--radius-md); padding: 18px 22px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0, 115, 102, 0.04);">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+          <div style="max-width: 760px;">
+            <div style="font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary-green); margin-bottom: 4px;">
+              Team Composition &amp; Eligibility Mandate
+            </div>
+            <div style="font-size: 0.88rem; color: var(--text-main); line-height: 1.6;">
+              &bull; <strong>Eligibility:</strong> Strictly open to currently enrolled GITAM Bengaluru students (all engineering &amp; management branches).<br>
+              &bull; <strong>Team Size (3 to 6 Members):</strong> Internal campus round accepts teams of <strong>3 to 6 members</strong>. However, <strong>exactly 6 members with at least 1 female teammate</strong> are strictly required to be eligible for the <strong>Top 50 National SIH nomination</strong>.<br>
+              &bull; <strong>Official PPT Format:</strong> Teams must pitch their solutions using the official SIH slide structure.
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px; flex-shrink: 0;">
+            <button type="button" onclick="toggleStatusLookupModal(true)" class="btn btn-outline btn-sm" style="font-weight: 700; white-space: nowrap; padding: 10px 16px;">
+              🔍 Check Registration Status
+            </button>
+            <a href="resources/SIH2026_Idea_Presentation_Template_GITAM.pptx" download="SIH2026_Idea_Presentation_Template_GITAM.pptx" class="btn btn-primary btn-sm" style="font-weight: 700; white-space: nowrap; padding: 10px 16px; text-decoration: none; justify-content: center;">
+              📥 Download SIH PPT Template
+            </a>
+          </div>
+        </div>
       </div>
 
       <div class="registration-card">
@@ -498,11 +530,10 @@
               <div class="form-group">
                 <label class="form-label" for="regMemberCount">Total Team Size (Including Leader) <span class="required">*</span></label>
                 <select id="regMemberCount" class="form-select" onchange="renderMemberRows()" required>
-                  <option value="2">2 Members</option>
-                  <option value="3">3 Members</option>
-                  <option value="4" selected>4 Members (Standard)</option>
-                  <option value="5">5 Members</option>
-                  <option value="6">6 Members (Max Permitted)</option>
+                  <option value="6" selected>6 Members (Mandatory for National SIH Nomination)</option>
+                  <option value="5">5 Members (Campus Round Only)</option>
+                  <option value="4">4 Members (Campus Round Only)</option>
+                  <option value="3">3 Members (Minimum Permitted)</option>
                 </select>
               </div>
 
@@ -630,20 +661,143 @@
       </div>
     </footer>
 
+
+    <!-- Registration Status Lookup Modal -->
+    <div class="modal-backdrop" id="statusLookupModal" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(4px); z-index: 9999; align-items: center; justify-content: center; padding: 16px;" onclick="if(event.target===this) toggleStatusLookupModal(false)">
+      <div style="background: #FFFFFF; border-radius: var(--radius-lg); max-width: 620px; width: 100%; box-shadow: 0 10px 40px rgba(0,0,0,0.25); border: 1.5px solid var(--border-color); overflow: hidden;">
+        <div style="padding: 18px 24px; border-bottom: 1.5px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; background: var(--bg-subtle);">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span style="font-size: 1.3rem;">🔍</span>
+            <div>
+              <h3 style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; color: var(--text-main); margin: 0;">Check Registration Status</h3>
+              <p style="font-size: 0.76rem; color: var(--text-muted); margin: 0;">Instant lookup for verified GITAM Bengaluru campus teams</p>
+            </div>
+          </div>
+          <button type="button" onclick="toggleStatusLookupModal(false)" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-muted); line-height: 1;">&times;</button>
+        </div>
+        <div style="padding: 24px;">
+          <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+            <input type="text" id="statusSearchInput" class="form-input" placeholder="Enter Team Name, Leader WhatsApp or Roll No..." onkeyup="if(event.key==='Enter') executeStatusLookup()" style="font-size: 0.94rem;">
+            <button type="button" class="btn btn-primary" onclick="executeStatusLookup()" style="padding: 0 20px; font-weight: 700; white-space: nowrap;">
+              Search
+            </button>
+          </div>
+          <div id="statusSearchResult" style="min-height: 90px;">
+            <div style="text-align: center; color: var(--text-muted); padding: 24px 10px; font-size: 0.88rem;">
+              Type your registered Team Name or Team Leader's WhatsApp / Roll number above and click <strong>Search</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <script src="js/config.js"></script>
   <script src="js/ui-fx.js"></script>
   <script>
-    // Copy Wi-Fi action
-    document.getElementById('copyHeroWifiBtn')?.addEventListener('click', () => {
-      if (window.ui && window.ui.copyText) {
-        window.ui.copyText('HackAtGITAM2026#', 'Arena Wi-Fi Password copied!');
-      } else {
-        navigator.clipboard.writeText('HackAtGITAM2026#');
-        alert('Arena Wi-Fi Password copied to clipboard: HackAtGITAM2026#');
+    // Registration Status Lookup Logic
+    function toggleStatusLookupModal(show) {
+      const modal = document.getElementById('statusLookupModal');
+      if (!modal) return;
+      modal.style.display = show ? 'flex' : 'none';
+      if (show) {
+        setTimeout(function() {
+          const inp = document.getElementById('statusSearchInput');
+          if (inp) inp.focus();
+        }, 50);
       }
-    });
+    }
+
+    async function executeStatusLookup() {
+      const q = (document.getElementById('statusSearchInput')?.value || '').trim().toLowerCase();
+      const resultContainer = document.getElementById('statusSearchResult');
+      if (!resultContainer) return;
+
+      if (!q) {
+        resultContainer.innerHTML = '<div style="color: #DC2626; text-align: center; padding: 14px; font-weight: 600;">Please enter a Team Name, Leader Phone, or Roll number to search.</div>';
+        return;
+      }
+
+      resultContainer.innerHTML = '<div style="text-align: center; padding: 20px; color: var(--text-muted);">Searching verified campus registrations...</div>';
+
+      try {
+        const res = await fetch('/api/registrations');
+        if (!res.ok) throw new Error('API request failed');
+        const data = await res.json();
+        const teams = data.registrations || [];
+
+        const match = teams.find(function(t) {
+          const tName = (t.team_name || '').toLowerCase();
+          const tLeader = (t.leader_name || '').toLowerCase();
+          const tRoll = (t.leader_roll || '').toLowerCase();
+          const tPhone = (t.leader_phone || '').replace(/\s+/g, '');
+          const tId = (t.reg_id || '').toLowerCase();
+          const qClean = q.replace(/\s+/g, '');
+
+          return tName.includes(q) || tLeader.includes(q) || tRoll.includes(q) || tPhone.includes(qClean) || tId.includes(q);
+        });
+
+        if (match) {
+          resultContainer.innerHTML = `
+            <div style="background: #F0FDF4; border: 1.5px solid #86EFAC; border-radius: var(--radius-md); padding: 18px 20px;">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; gap: 10px; flex-wrap: wrap;">
+                <div>
+                  <span style="background: #DCFCE7; color: #15803D; font-weight: 700; font-size: 0.72rem; padding: 3px 8px; border-radius: var(--radius-sm); text-transform: uppercase; letter-spacing: 0.05em;">
+                    ✅ Registration Confirmed
+                  </span>
+                  <h4 style="font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; color: #166534; margin: 6px 0 2px;">
+                    ${match.team_name}
+                  </h4>
+                  <div style="font-size: 0.8rem; color: #15803D; font-weight: 600;">
+                    ${match.dept || 'Engineering'} &bull; ${match.leader_year || '3rd Year'} &bull; GITAM Bengaluru
+                  </div>
+                </div>
+                <div style="text-align: right;">
+                  <span style="font-family: var(--font-mono); font-size: 0.94rem; font-weight: 800; color: var(--primary-green); background: #FFFFFF; padding: 4px 10px; border-radius: var(--radius-sm); border: 1px solid #86EFAC; display: inline-block;">
+                    ${match.reg_id || 'SIH26-CONFIRMED'}
+                  </span>
+                </div>
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.82rem; background: #FFFFFF; padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid #BBF7D0; margin-bottom: 14px;">
+                <div><strong>Track:</strong> ${match.track || 'Hardware / Software'}</div>
+                <div><strong>Team Leader:</strong> ${match.leader_name}</div>
+                <div><strong>Total Members:</strong> ${match.member_count || 6} Members</div>
+                <div><strong>Roll No:</strong> ${match.leader_roll || 'N/A'}</div>
+                <div style="grid-column: 1 / -1;"><strong>Problem Statement:</strong> ${match.problem_title || 'Government SIH Challenge'}</div>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <span style="font-size: 0.76rem; color: #166534;">
+                  Status: Approved for Campus Evaluation Round
+                </span>
+                <button type="button" onclick="window.print()" class="btn btn-outline btn-sm" style="font-weight: 700; background: #FFFFFF;">
+                  🖨️ Print Confirmation Slip
+                </button>
+              </div>
+            </div>
+          `;
+        } else {
+          resultContainer.innerHTML = `
+            <div style="background: #FEF2F2; border: 1.5px solid #FECACA; border-radius: var(--radius-md); padding: 18px 20px; text-align: center;">
+              <div style="font-size: 1.4rem; margin-bottom: 6px;">⚠️</div>
+              <h4 style="font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: #991B1B; margin-bottom: 6px;">
+                No Registered Team Found
+              </h4>
+              <p style="font-size: 0.84rem; color: #7F1D1D; margin: 0 0 14px;">
+                We could not find any active team matching "<strong>${q}</strong>". Please check for typos or register your team below.
+              </p>
+              <a href="#registerSection" onclick="toggleStatusLookupModal(false)" class="btn btn-primary btn-sm" style="font-weight: 700;">
+                Register Team Now &rarr;
+              </a>
+            </div>
+          `;
+        }
+      } catch (err) {
+        resultContainer.innerHTML = '<div style="color: #DC2626; text-align: center; padding: 14px;">Error checking registration status. Please try again.</div>';
+      }
+    }
 
     // Countdown Timer Logic (24-Hour Code Freeze)
     (function initCountdown() {
@@ -986,49 +1140,6 @@
         }
       } catch (err) {
         console.warn('Could not fetch announcements:', err);
-      }
-    }
-
-    function renderAnnouncements(items) {
-      const listEl = document.getElementById('updatesFeedList');
-      if (!listEl) return;
-      if (!items || items.length === 0) {
-        listEl.innerHTML = '<div style="padding: 20px; text-align: center; color: var(--text-muted);">No arena announcements yet. Check back during the hackathon.</div>';
-        return;
-      }
-
-      listEl.innerHTML = items.map(item => {
-        let catIcon = '📢';
-        if (item.category === 'Evaluation') catIcon = '⚖️';
-        if (item.category === 'Logistics') catIcon = '⚙️';
-        if (item.category === 'Helpdesk') catIcon = '🛟';
-        if (item.category === 'Milestones') catIcon = '🏁';
-
-        const timeStr = item.timestamp ? new Date(item.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Live';
-
-        return `
-          <div class="update-feed-item" data-category="${item.category}">
-            <div class="update-item-icon">${catIcon}</div>
-            <div class="update-item-content">
-              <div class="update-item-header">
-                <span class="update-item-title">${item.title}</span>
-                <span class="update-item-time">${timeStr}</span>
-              </div>
-              <div class="update-item-msg">${item.message}</div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function filterUpdates(cat) {
-      document.querySelectorAll('.updates-pill-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-update-filter') === cat);
-      });
-      if (cat === 'all') {
-        renderAnnouncements(cachedAnnouncements);
-      } else {
-        renderAnnouncements(cachedAnnouncements.filter(a => a.category === cat));
       }
     }
 

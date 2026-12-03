@@ -43,7 +43,8 @@
           <li><a href="#prizesSection" class="comp-nav-link">Prizes</a></li>
           <li><a href="#momentsSection" class="comp-nav-link">Moments</a></li>
           <li><a href="#scheduleSection" class="comp-nav-link">Schedule</a></li>
-          <li><a href="#registerSection" class="comp-nav-link">Registration</a></li>
+          <li><a href="#registerSection" class="comp-nav-link" id="navRegLink">Registration</a></li>
+          <li id="navHelpdeskItem" style="display: none;"><a href="report.html" class="comp-nav-link">Helpdesk</a></li>
           <li><a href="#faqSection" class="comp-nav-link">FAQ</a></li>
         </ul>
       </nav>
@@ -87,6 +88,9 @@
             <a href="#registerSection" class="btn-hero-primary" id="btnHeroRegister">
               Registration Details &rarr;
             </a>
+            <a href="report.html" class="btn-hero-helpdesk" id="btnHeroHelpdesk" style="display: none;">
+              Event Helpdesk &rarr;
+            </a>
             <a href="#prizesSection" class="btn-hero-secondary">
               Prizes &amp; Pathway &rarr;
             </a>
@@ -96,8 +100,8 @@
         <!-- Hero Right Countdown & Quick Ops -->
         <div class="hero-countdown-box">
           <div class="countdown-head">
-            <span class="countdown-title">Competition Countdown</span>
-            <span class="badge" style="background: #FEF3C7; color: #B45309; font-size: 0.7rem; font-weight: 700;">Dates N/A</span>
+            <span class="countdown-title" id="countdownTitle">Competition Countdown</span>
+            <span class="badge" id="countdownBadge" style="background: #FEF3C7; color: #B45309; font-size: 0.7rem; font-weight: 700;">Dates N/A</span>
           </div>
 
           <div class="countdown-digits-grid">
@@ -132,13 +136,13 @@
 
           <div style="background: var(--bg-surface); border: 1.5px solid var(--border-color); border-radius: var(--radius-sm); padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
             <div>
-              <span style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; display: block;">Registration Status</span>
-              <span style="font-size: 0.84rem; font-weight: 700; color: #B45309; display: flex; align-items: center; gap: 6px;">
-                <span style="width: 8px; height: 8px; border-radius: 50%; background: #F59E0B; display: inline-block;"></span>
+              <span style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; display: block;">Current Phase</span>
+              <span id="heroRegStatusText" style="font-size: 0.84rem; font-weight: 700; color: #B45309; display: flex; align-items: center; gap: 6px;">
+                <span id="heroRegStatusDot" style="width: 8px; height: 8px; border-radius: 50%; background: #F59E0B; display: inline-block;"></span>
                 Not Started Yet &bull; Opening Soon
               </span>
             </div>
-            <span style="font-size: 0.74rem; font-weight: 700; color: var(--text-muted); background: var(--bg-subtle); padding: 5px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+            <span id="heroRegStatusPill" style="font-size: 0.74rem; font-weight: 700; color: var(--text-muted); background: var(--bg-subtle); padding: 5px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
               To Be Announced
             </span>
           </div>
@@ -454,8 +458,8 @@
     <section class="portal-section" id="registerSection">
       <div class="portal-section-head">
         <span class="section-eyebrow">GITAM Internal Registration</span>
-        <h2 class="section-heading">Team Registration &mdash; Opening Soon</h2>
-        <p class="section-subtext">
+        <h2 class="section-heading" id="regSectionHeading">Team Registration &mdash; Opening Soon</h2>
+        <p class="section-subtext" id="regSectionSubtext">
           Registrations have not started yet. Dates and the team registration portal will be announced soon for GITAM Bengaluru students.
         </p>
       </div>
@@ -484,19 +488,71 @@
         </div>
       </div>
 
-      <div class="registration-card" style="text-align: center; padding: 36px 24px;">
-        <span style="display: inline-block; font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; background: #FEF3C7; color: #B45309; padding: 4px 12px; border-radius: var(--radius-full); margin-bottom: 12px;">
+      <div class="registration-card" id="preLaunchNoticeCard" style="text-align: center; padding: 36px 24px;">
+        <span id="phaseNoticeBadge" style="display: inline-block; font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; background: #FEF3C7; color: #B45309; padding: 4px 12px; border-radius: var(--radius-full); margin-bottom: 12px;">
           Registrations Not Started Yet
         </span>
-        <h3 style="font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; color: var(--text-main); margin-bottom: 8px;">
+        <h3 id="phaseNoticeTitle" style="font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; color: var(--text-main); margin-bottom: 8px;">
           Team Registrations Will Be Announced Later
         </h3>
-        <p style="font-size: 0.9rem; color: var(--text-secondary); max-width: 580px; margin: 0 auto; line-height: 1.55;">
+        <p id="phaseNoticeDesc" style="font-size: 0.9rem; color: var(--text-secondary); max-width: 580px; margin: 0 auto; line-height: 1.55;">
           In the meantime, students can form teams of 3&ndash;6 members, explore official Government problem statements on <a href="https://www.sih.gov.in/" target="_blank" rel="noopener noreferrer" style="color: var(--primary-green); font-weight: 700;">sih.gov.in</a>, and download the official SIH Idea PPT Template above to prepare early.
         </p>
       </div>
 
-      <div class="registration-card" style="display: none;">
+      <!-- Round 1 Idea PPT & Final Top 50 PPT Submission Card -->
+      <div class="registration-card" id="pptSubmissionCard" style="display: none;">
+        <div style="margin-bottom: 18px;">
+          <span id="pptPhaseBadge" style="display: inline-block; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; background: var(--primary-green-light); color: var(--primary-green); padding: 4px 12px; border-radius: var(--radius-full); margin-bottom: 8px;">
+            Round 1 Selection
+          </span>
+          <h3 id="pptPhaseTitle" style="font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; color: var(--text-main); margin-bottom: 6px;">
+            Submit Round 1 Idea PPT
+          </h3>
+          <p id="pptPhaseDesc" style="font-size: 0.88rem; color: var(--text-secondary); margin: 0;">
+            Registrations have closed. Upload your team's Idea Presentation PPT link (Google Drive / OneDrive / GitHub) for Round 1 shortlisting.
+          </p>
+        </div>
+
+        <form id="pptSubmissionForm" onsubmit="submitPpt(event)">
+          <input type="hidden" id="pptRoundType" value="round1">
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="pptRegId">Team Registration ID <span class="required">*</span></label>
+              <input type="text" id="pptRegId" class="form-input" placeholder="e.g. SIH27-A32D" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pptTeamName">Team Name <span class="required">*</span></label>
+              <input type="text" id="pptTeamName" class="form-input" placeholder="e.g. PixelPioneers GITAM" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pptLink">Presentation PPT Link (Public View Access) <span class="required">*</span></label>
+            <input type="url" id="pptLink" class="form-input" placeholder="https://drive.google.com/file/d/..." required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pptRemarks">Notes / Summary (Optional)</label>
+            <input type="text" id="pptRemarks" class="form-input" placeholder="Any short note for the evaluation jury">
+          </div>
+          <div style="display: flex; justify-content: flex-end; margin-top: 10px;">
+            <button type="submit" class="btn btn-primary" id="btnSubmitPpt">Submit PPT for Evaluation &rarr;</button>
+          </div>
+        </form>
+
+        <div id="pptSuccessCard" style="display: none; text-align: center; padding: 20px 10px;">
+          <span style="display: inline-block; background: #DCFCE7; color: #166534; font-weight: 700; font-size: 0.76rem; padding: 4px 12px; border-radius: var(--radius-full); margin-bottom: 10px;">
+            PPT Submission Recorded
+          </span>
+          <h4 style="font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; color: var(--primary-green); margin-bottom: 6px;">
+            Your Presentation Has Been Submitted!
+          </h4>
+          <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 12px;">
+            Submission Reference ID: <strong id="confirmedPptId" style="font-family: var(--font-mono); color: var(--text-main);">PPT-000000</strong>
+          </p>
+        </div>
+      </div>
+
+      <div class="registration-card" id="teamRegistrationCard" style="display: none;">
         <!-- Progress Steps -->
         <div class="reg-steps-nav">
           <button class="reg-step-btn active" id="stepBtn1" onclick="showRegStep(1)">
@@ -691,7 +747,7 @@
             <a id="btnShareWhatsApp" href="#" target="_blank" rel="noopener noreferrer" class="btn" style="background: #25D366; color: #FFFFFF; font-weight: 700; border: none; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
               Share on WhatsApp
             </a>
-            <a href="report.html" class="btn btn-primary">Go to Support Desk &rarr;</a>
+            <a href="report.html" class="btn btn-primary" id="btnSuccessHelpdesk" style="display: none;">Go to Support Desk &rarr;</a>
           </div>
         </div>
       </div>
@@ -757,8 +813,10 @@
         Venture Development Centre (VDC) &bull; GITAM Deemed to be University, Bengaluru
       </p>
       <div style="display: flex; justify-content: center; gap: 16px; margin-top: 16px; font-size: 0.82rem;">
-        <a href="report.html" style="color: var(--primary-green); font-weight: 600; text-decoration: none;">Support Desk</a>
-        <span style="color: var(--border-color);">&bull;</span>
+        <span id="footerHelpdeskWrap" style="display: none;">
+          <a href="report.html" style="color: var(--primary-green); font-weight: 600; text-decoration: none;">Support Desk</a>
+          <span style="color: var(--border-color); margin-left: 16px;">&bull;</span>
+        </span>
         <a href="admin.html" style="color: var(--primary-green); font-weight: 600; text-decoration: none;">Command Center</a>
         <span style="color: var(--border-color);">&bull;</span>
         <a href="#prizesSection" style="color: var(--primary-green); font-weight: 600; text-decoration: none;">Campus Prizes</a>
@@ -918,13 +976,217 @@
       }
     }
 
-    // Countdown Timer Logic (Paused at 00:00:00:00 until event dates are announced)
-    (function initCountdown() {
-      ['cdDays', 'cdHours', 'cdMins', 'cdSecs'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = '00';
-      });
-    })();
+    // Automated 5-Phase Lifecycle Engine
+    // Phases: pre_launch -> registration_open -> round1_ppt -> event_live -> final_ppt -> event_ended
+    function resolveEventPhase(nowMs) {
+      const sched = (window.SIH_CONFIG && window.SIH_CONFIG.EVENT_SCHEDULE) || {};
+      const parse = (v) => (v ? Date.parse(v) : NaN);
+
+      const regStart = parse(sched.registrationStart);
+      const regEnd = parse(sched.registrationEnd);
+      const r1End = parse(sched.round1PptEnd);
+      const evStart = parse(sched.eventStart);
+      const finalStart = parse(sched.finalPptStart);
+      const evEnd = parse(sched.eventEnd);
+
+      if (Number.isNaN(regStart) || nowMs < regStart) {
+        return { phase: 'pre_launch', targetMs: Number.isNaN(regStart) ? null : regStart };
+      }
+      if (!Number.isNaN(regEnd) && nowMs < regEnd) {
+        return { phase: 'registration_open', targetMs: regEnd };
+      }
+      if (!Number.isNaN(evStart) && nowMs < evStart) {
+        const target = (!Number.isNaN(r1End) && nowMs < r1End) ? r1End : evStart;
+        return { phase: 'round1_ppt', targetMs: target };
+      }
+      if (!Number.isNaN(evStart) && nowMs >= evStart && (Number.isNaN(evEnd) || nowMs <= evEnd)) {
+        if (!Number.isNaN(finalStart) && nowMs >= finalStart) {
+          return { phase: 'final_ppt', targetMs: Number.isNaN(evEnd) ? null : evEnd };
+        }
+        return { phase: 'event_live', targetMs: Number.isNaN(evEnd) ? null : evEnd };
+      }
+      if (!Number.isNaN(evEnd) && nowMs > evEnd) {
+        return { phase: 'event_ended', targetMs: null };
+      }
+      return { phase: 'pre_launch', targetMs: null };
+    }
+
+    function applyEventPhase() {
+      const nowMs = Date.now();
+      const { phase, targetMs } = resolveEventPhase(nowMs);
+
+      const cdTitle = document.getElementById('countdownTitle');
+      const cdBadge = document.getElementById('countdownBadge');
+      const statusDot = document.getElementById('heroRegStatusDot');
+      const statusText = document.getElementById('heroRegStatusText');
+      const statusPill = document.getElementById('heroRegStatusPill');
+      const btnHeroReg = document.getElementById('btnHeroRegister');
+      const btnHeroHelp = document.getElementById('btnHeroHelpdesk');
+      const navHelp = document.getElementById('navHelpdeskItem');
+      const footerHelp = document.getElementById('footerHelpdeskWrap');
+      const btnSuccessHelp = document.getElementById('btnSuccessHelpdesk');
+
+      const regHeading = document.getElementById('regSectionHeading');
+      const regSub = document.getElementById('regSectionSubtext');
+      const preCard = document.getElementById('preLaunchNoticeCard');
+      const regCard = document.getElementById('teamRegistrationCard');
+      const pptCard = document.getElementById('pptSubmissionCard');
+      const noticeBadge = document.getElementById('phaseNoticeBadge');
+      const noticeTitle = document.getElementById('phaseNoticeTitle');
+      const noticeDesc = document.getElementById('phaseNoticeDesc');
+
+      const pptBadge = document.getElementById('pptPhaseBadge');
+      const pptTitle = document.getElementById('pptPhaseTitle');
+      const pptDesc = document.getElementById('pptPhaseDesc');
+      const pptRoundInput = document.getElementById('pptRoundType');
+      const pptBtn = document.getElementById('btnSubmitPpt');
+
+      // Helpdesk is strictly visible ONLY on event day (event_live or final_ppt)
+      const isEventDay = (phase === 'event_live' || phase === 'final_ppt');
+      if (navHelp) navHelp.style.display = isEventDay ? '' : 'none';
+      if (btnHeroHelp) btnHeroHelp.style.display = isEventDay ? 'inline-flex' : 'none';
+      if (footerHelp) footerHelp.style.display = isEventDay ? 'inline' : 'none';
+      if (btnSuccessHelp) btnSuccessHelp.style.display = isEventDay ? 'inline-flex' : 'none';
+
+      // Reset cards
+      if (preCard) preCard.style.display = 'none';
+      if (regCard) regCard.style.display = 'none';
+      if (pptCard) pptCard.style.display = 'none';
+
+      if (phase === 'pre_launch') {
+        if (cdTitle) cdTitle.textContent = targetMs ? 'Registration Opens In' : 'Competition Countdown';
+        if (cdBadge) cdBadge.textContent = targetMs ? 'Opening Soon' : 'Dates N/A';
+        if (preCard) preCard.style.display = 'block';
+      } else if (phase === 'registration_open') {
+        if (cdTitle) cdTitle.textContent = 'Registration Closes In';
+        if (cdBadge) { cdBadge.textContent = 'Registration Live'; cdBadge.style.background = '#DCFCE7'; cdBadge.style.color = '#166534'; }
+        if (statusDot) statusDot.style.background = '#10B981';
+        if (statusText) { statusText.style.color = 'var(--primary-green)'; statusText.lastChild.textContent = ' Registrations Open'; }
+        if (statusPill) statusPill.textContent = 'Register Now';
+        if (btnHeroReg) btnHeroReg.innerHTML = 'Register GITAM Team &rarr;';
+        if (regHeading) regHeading.textContent = 'Register Your GITAM Team';
+        if (regSub) regSub.textContent = 'Team registrations are open for GITAM Deemed to be University, Bengaluru Campus.';
+        if (regCard) regCard.style.display = 'block';
+      } else if (phase === 'round1_ppt') {
+        if (cdTitle) cdTitle.textContent = 'Round 1 PPT Deadline';
+        if (cdBadge) { cdBadge.textContent = 'Round 1 Selection'; cdBadge.style.background = '#DBEAFE'; cdBadge.style.color = '#1E40AF'; }
+        if (statusDot) statusDot.style.background = '#2563EB';
+        if (statusText) { statusText.style.color = '#1E40AF'; statusText.lastChild.textContent = ' Registration Closed • Round 1 PPT Open'; }
+        if (statusPill) statusPill.textContent = 'Submit Idea PPT';
+        if (btnHeroReg) btnHeroReg.innerHTML = 'Submit Round 1 PPT &rarr;';
+        if (regHeading) regHeading.textContent = 'Round 1 Idea PPT Submission';
+        if (regSub) regSub.textContent = 'Registrations are closed. Submit your Idea Presentation PPT for Round 1 selection.';
+        if (pptRoundInput) pptRoundInput.value = 'round1';
+        if (pptBadge) pptBadge.textContent = 'Round 1 Selection';
+        if (pptTitle) pptTitle.textContent = 'Submit Round 1 Idea PPT';
+        if (pptDesc) pptDesc.textContent = 'Registrations have closed. Submit your team\'s Idea Presentation PPT link for Round 1 shortlisting.';
+        if (pptBtn) pptBtn.innerHTML = 'Submit Round 1 PPT &rarr;';
+        if (pptCard) pptCard.style.display = 'block';
+      } else if (phase === 'event_live') {
+        if (cdTitle) cdTitle.textContent = '24H Hackathon Ends In';
+        if (cdBadge) { cdBadge.textContent = 'Event Live'; cdBadge.style.background = '#DCFCE7'; cdBadge.style.color = '#166534'; }
+        if (statusDot) statusDot.style.background = '#10B981';
+        if (statusText) { statusText.style.color = 'var(--primary-green)'; statusText.lastChild.textContent = ' Hackathon In Progress • Helpdesk Active'; }
+        if (statusPill) statusPill.textContent = '24H Live';
+        if (btnHeroReg) { btnHeroReg.href = 'report.html'; btnHeroReg.innerHTML = 'Open Event Helpdesk &rarr;'; }
+        if (regHeading) regHeading.textContent = 'Hackathon In Progress';
+        if (regSub) regSub.textContent = 'Registrations are closed. Use the Event Helpdesk for table support. Top 50 PPT submission opens in the final hours.';
+        if (noticeBadge) noticeBadge.textContent = 'Event Day Live';
+        if (noticeTitle) noticeTitle.textContent = 'Registrations Closed — Hackathon Underway';
+        if (noticeDesc) noticeDesc.textContent = 'Need technical, power, or mentor support at your table? Visit the Event Helpdesk. The Final Top 50 PPT submission window will open during the last hours before code freeze.';
+        if (preCard) preCard.style.display = 'block';
+      } else if (phase === 'final_ppt') {
+        if (cdTitle) cdTitle.textContent = 'Final Top 50 PPT & Code Freeze';
+        if (cdBadge) { cdBadge.textContent = 'Final Hours • Top 50'; cdBadge.style.background = '#FEE2E2'; cdBadge.style.color = '#991B1B'; }
+        if (statusDot) statusDot.style.background = '#DC2626';
+        if (statusText) { statusText.style.color = '#991B1B'; statusText.lastChild.textContent = ' Final Hours • Submit Top 50 PPT'; }
+        if (statusPill) statusPill.textContent = 'Submit Final PPT';
+        if (btnHeroReg) btnHeroReg.innerHTML = 'Submit Top 50 PPT &rarr;';
+        if (regHeading) regHeading.textContent = 'Final Top 50 Pitch PPT Submission';
+        if (regSub) regSub.textContent = 'Final submission window is open! Submit your final PPT before the event timer ends to qualify for Top 50 selection.';
+        if (pptRoundInput) pptRoundInput.value = 'final_top50';
+        if (pptBadge) pptBadge.textContent = 'Top 50 Shortlisting • Final Hours';
+        if (pptTitle) pptTitle.textContent = 'Submit Final Pitch PPT for Top 50';
+        if (pptDesc) pptDesc.textContent = 'Submit your final hackathon presentation PPT link before the event ends to be evaluated for Top 50 selection.';
+        if (pptBtn) pptBtn.innerHTML = 'Submit Top 50 PPT &rarr;';
+        if (pptCard) pptCard.style.display = 'block';
+      } else {
+        if (cdTitle) cdTitle.textContent = 'Hackathon Concluded';
+        if (cdBadge) cdBadge.textContent = 'Completed';
+        if (statusText) { statusText.lastChild.textContent = ' Event Concluded'; }
+        if (statusPill) statusPill.textContent = 'Closed';
+        if (noticeBadge) noticeBadge.textContent = 'Event Concluded';
+        if (noticeTitle) noticeTitle.textContent = 'SIH 2027 Campus Edition Has Concluded';
+        if (noticeDesc) noticeDesc.textContent = 'Thank you to all participating teams. Top 50 results and next steps will be shared by VDC.';
+        if (preCard) preCard.style.display = 'block';
+      }
+
+      // Render countdown digits
+      const setDigits = (d, h, m, s) => {
+        const elD = document.getElementById('cdDays');
+        const elH = document.getElementById('cdHours');
+        const elM = document.getElementById('cdMins');
+        const elS = document.getElementById('cdSecs');
+        if (elD) elD.textContent = String(d).padStart(2, '0');
+        if (elH) elH.textContent = String(h).padStart(2, '0');
+        if (elM) elM.textContent = String(m).padStart(2, '0');
+        if (elS) elS.textContent = String(s).padStart(2, '0');
+      };
+
+      if (!targetMs || targetMs <= nowMs) {
+        setDigits(0, 0, 0, 0);
+      } else {
+        const totalSecs = Math.floor((targetMs - nowMs) / 1000);
+        const days = Math.floor(totalSecs / 86400);
+        const hours = Math.floor((totalSecs % 86400) / 3600);
+        const mins = Math.floor((totalSecs % 3600) / 60);
+        const secs = totalSecs % 60;
+        setDigits(days, hours, mins, secs);
+      }
+    }
+
+    applyEventPhase();
+    setInterval(applyEventPhase, 1000);
+
+    async function submitPpt(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSubmitPpt');
+      btn.disabled = true;
+      const origText = btn.textContent;
+      btn.textContent = 'Submitting PPT...';
+
+      const payload = {
+        regId: document.getElementById('pptRegId').value.trim(),
+        teamName: document.getElementById('pptTeamName').value.trim(),
+        roundType: document.getElementById('pptRoundType').value,
+        pptLink: document.getElementById('pptLink').value.trim(),
+        remarks: document.getElementById('pptRemarks').value.trim()
+      };
+
+      try {
+        const res = await fetch('/api/ppt-submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          document.getElementById('pptSubmissionForm').style.display = 'none';
+          document.getElementById('confirmedPptId').textContent = data.submission.submission_id;
+          document.getElementById('pptSuccessCard').style.display = 'block';
+          if (window.ui && window.ui.toast) {
+            window.ui.toast('Presentation submitted successfully!', 'success');
+          }
+        } else {
+          alert('Submission error: ' + (data.error || 'Please check your inputs'));
+        }
+      } catch (err) {
+        alert('PPT submission service is currently unavailable. Please try again later.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origText;
+      }
+    }
     // Campus Moments Tap-to-Zoom Lightbox & FAQ Toggle
     document.getElementById('momentsStrip')?.addEventListener('click', (e) => {
       const card = e.target.closest('.moment-card');

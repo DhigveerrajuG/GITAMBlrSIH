@@ -345,6 +345,13 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
             self.send_json(200, {"registrations": registrations, "count": len(registrations)})
             return
 
+        # PPT submissions list
+        if path == '/api/ppt-submissions':
+            round_type = query.get('round', [''])[0].strip() or None
+            submissions = db.list_ppt_submissions(round_type=round_type)
+            self.send_json(200, {"submissions": submissions, "count": len(submissions)})
+            return
+
         # Superadmin: List users / roster
         if path == '/api/admin/users':
             session = self.get_auth_session()
@@ -592,6 +599,30 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
                 self.send_json(201, {"success": True, "registration": registration})
             except Exception as e:
                 self.send_error_json(500, f"Registration failed: {str(e)}")
+            return
+
+        # PPT Submission (Round 1 Idea PPT & Final Top 50 Pitch PPT)
+        if path == '/api/ppt-submit':
+            reg_id = (body.get('regId') or body.get('reg_id', '')).strip()[:40]
+            team_name = (body.get('teamName') or body.get('team_name', '')).strip()[:100]
+            round_type = (body.get('roundType') or body.get('round_type', 'round1')).strip()[:30]
+            ppt_link = (body.get('pptLink') or body.get('ppt_link', '')).strip()[:400]
+            remarks = (body.get('remarks', '')).strip()[:500]
+
+            if round_type not in ('round1', 'final_top50'):
+                self.send_error_json(400, "Invalid roundType. Must be 'round1' or 'final_top50'.")
+                return
+
+            if not reg_id or not team_name or not ppt_link:
+                self.send_error_json(400, "Missing required fields: regId, teamName, and pptLink are mandatory.")
+                return
+
+            try:
+                submission = db.create_ppt_submission(reg_id, team_name, round_type, ppt_link, remarks)
+                sse_manager.broadcast("ppt_submitted", submission)
+                self.send_json(201, {"success": True, "submission": submission})
+            except Exception as e:
+                self.send_error_json(500, f"PPT submission failed: {str(e)}")
             return
 
         # Post live announcement (Organizers / Mentors)

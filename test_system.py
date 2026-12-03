@@ -258,7 +258,24 @@ def run_tests():
     assert status == 200 and "avg_response_minutes" in res
     print(f"✅ 19. SLA & Analytics metrics verified: {res['sla_compliance_pct']}% SLA compliance")
 
-    print("\n🎉 ALL 19 VERIFICATION TESTS PASSED SUCCESSFULLY! 🎉\n")
+    # 20. PPT Submission API (Round 1 & Final Top 50)
+    ppt_payload = {
+        "regId": reg_id,
+        "teamName": "ByteCrafters Test",
+        "roundType": "round1",
+        "pptLink": "https://drive.google.com/file/d/test123/view",
+        "remarks": "Round 1 Idea PPT"
+    }
+    status, res, _ = http_req(f"{base_url}/api/ppt-submit", method='POST', data=ppt_payload)
+    assert status == 201 and res.get('success'), f"PPT submit failed: {res}"
+    sub_id = res['submission']['submission_id']
+    assert sub_id.startswith("PPT-"), f"Unexpected submission_id: {sub_id}"
+
+    status, res, _ = http_req(f"{base_url}/api/ppt-submissions?round=round1")
+    assert status == 200 and len(res.get('submissions', [])) > 0
+    print(f"✅ 20. PPT submission & retrieval verified: {sub_id} ({len(res['submissions'])} Round 1 submissions)")
+
+    print("\n🎉 ALL 20 VERIFICATION TESTS PASSED SUCCESSFULLY! 🎉\n")
 
 if __name__ == '__main__':
     # Start server in thread if not already running

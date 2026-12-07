@@ -188,6 +188,21 @@ def init_db():
         """)
         cursor.execute("CREATE INDEX IF NOT EXISTS idx_announcements_timestamp ON announcements(timestamp);")
 
+        # PPT Submissions table (Round 1 Idea PPT & Final Top 50 Pitch PPT)
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS ppt_submissions (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                submission_id TEXT UNIQUE NOT NULL,
+                reg_id TEXT NOT NULL,
+                team_name TEXT NOT NULL,
+                round_type TEXT NOT NULL,
+                ppt_link TEXT NOT NULL,
+                remarks TEXT DEFAULT '',
+                submitted_at TEXT NOT NULL
+            );
+        """)
+        cursor.execute("CREATE INDEX IF NOT EXISTS idx_ppt_round ON ppt_submissions(round_type);")
+
         conn.commit()
 
     # Seed default users, announcements, and migrate legacy JSON if needed
@@ -835,6 +850,49 @@ def create_announcement(title: str, message: str, category: str = 'General', pri
             "priority": priority,
             "timestamp": now
         }
+
+def create_ppt_submission(reg_id: str, team_name: str, round_type: str, ppt_link: str, remarks: str = '') -> Dict[str, Any]:
+    """Store a Round 1 Idea PPT or Final Top 50 Pitch PPT submission."""
+    with get_connection() as conn:
+        cursor = conn.cursor()
+        now = datetime.now(timezone.utc).isoformat()
+        sub_id = f"PPT-{secrets.token_hex(3).upper()}"
+        cursor.execute("""
+            INSERT INTO ppt_submissions (
+                submission_id, reg_id, team_name, round_type, ppt_link, remarks, submitted_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?)
+        """, (sub_id, reg_id.strip(), team_name.strip(), round_type.strip(), ppt_link.strip(), remarks.strip(), now))
+        conn.commit()
+        return {
+            "submission_id": sub_id,
+            "reg_id": reg_id.strip(),
+            "team_name": team_name.strip(),
+            "round_type": round_type.strip(),
+            "ppt_link": ppt_link.strip(),
+            "remarks": remarks.strip(),
+            "submitted_at": now
+        }
+
+def list_ppt_submissions(round_type: Optional[str] = None, limit: int = 5000) -> List[Dict[str, Any]]:
+    """List submitted PPTs, optionally filtered by round_type ('round1' or 'final_top50')."""
+    with get_connection() as conn:
+        cursor = conn.cursor()
+        if round_type:
+            cursor.execute("""
+                SELECT submission_id, reg_id, team_name, round_type, ppt_link, remarks, submitted_at
+                FROM ppt_submissions
+                WHERE round_type = ?
+                ORDER BY id DESC
+                LIMIT ?;
+            """, (round_type, limit))
+        else:
+            cursor.execute("""
+                SELECT submission_id, reg_id, team_name, round_type, ppt_link, remarks, submitted_at
+                FROM ppt_submissions
+                ORDER BY id DESC
+                LIMIT ?;
+            """, (limit,))
+        return [dict(r) for r in cursor.fetchall()]
 
 if __name__ == '__main__':
     print("[DB] Initializing database...")

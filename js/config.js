@@ -53,5 +53,16 @@ window.SIH_CONFIG = {
     SUPERADMIN: 'superadmin',
     VOLUNTEER: 'volunteer',
     MENTOR: 'mentor'
+  },
+
+  // Automated 5-Phase Event Lifecycle Schedule (ISO 8601 timestamps, e.g. '2027-02-10T09:00:00+05:30')
+  // Leave null when dates are not yet announced (keeps portal in pre_launch mode with 00:00:00:00).
+  EVENT_SCHEDULE: {
+    registrationStart: null,  // Phase 1: Registration opens & registration timer runs
+    registrationEnd: null,    // Phase 2: Registration closes -> Round 1 Idea PPT submission opens
+    round1PptEnd: null,       // Deadline for Round 1 Idea PPT selection
+    eventStart: null,         // Phase 3: Event day starts -> Helpdesk appears & 24h event timer runs
+    finalPptStart: null,      // Phase 4: Last few hours before eventEnd -> Final Top 50 PPT submit opens
+    eventEnd: null            // End of 24-hour hackathon
   }
 };

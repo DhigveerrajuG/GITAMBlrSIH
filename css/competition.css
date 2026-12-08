@@ -121,6 +121,7 @@
     display: flex;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
     scrollbar-width: none;
     gap: 6px;
     padding-bottom: 2px;
@@ -133,8 +134,12 @@
     background: var(--bg-subtle);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-full);
-    padding: 6px 12px;
-    font-size: 0.8rem;
+    padding: 8px 14px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.82rem;
+    touch-action: manipulation;
   }
 }
 
@@ -1505,8 +1510,8 @@
 }
 
 .moments-nav-btn {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-full);
   border: 1.5px solid var(--border-color);
   background: #FFFFFF;
@@ -1517,6 +1522,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  touch-action: manipulation;
   transition: all 0.2s ease;
 }
 
@@ -1533,6 +1539,7 @@
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
   padding-bottom: 10px;
   scrollbar-width: thin;
   scrollbar-color: rgba(0, 115, 102, 0.3) transparent;
@@ -1640,9 +1647,13 @@
   z-index: 10000;
   background: rgba(15, 23, 42, 0.85);
   backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 16px;
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+  overscroll-behavior: contain;
+  overflow-y: auto;
 }
 
 .moment-lightbox.active {
@@ -1662,6 +1673,7 @@
 .moment-lightbox-img {
   width: 100%;
   max-height: 70vh;
+  max-height: 70dvh;
   object-fit: contain;
   background: #0F172A;
   display: block;
@@ -1679,15 +1691,16 @@
   position: absolute;
   top: 12px;
   right: 12px;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-full);
   border: none;
-  background: rgba(15, 23, 42, 0.75);
+  background: rgba(15, 23, 42, 0.78);
   color: #FFFFFF;
-  font-size: 1.2rem;
+  font-size: 1.35rem;
   font-weight: 700;
   cursor: pointer;
+  touch-action: manipulation;
   display: inline-flex;
   align-items: center;
   justify-content: center;

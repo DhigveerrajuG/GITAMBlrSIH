@@ -845,19 +845,10 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
 def run():
     db.init_db()
     ThreadingHTTPServer.allow_reuse_address = True
-    server_address = ('', PORT)
+    host = os.environ.get('HOST', '0.0.0.0')
+    server_address = (host, PORT)
     httpd = ThreadingHTTPServer(server_address, SupportDeskHandler)
-    print(f"""
-============================================================
-🚀 SIH Support Desk Server 2.5 (Python Native)
-============================================================
-📡 Port: {PORT}
-💻 Participant Portal: http://localhost:{PORT}/
-🛡️ Command Console:    http://localhost:{PORT}/admin.html
-⚡ API Health:          http://localhost:{PORT}/api/health
-📦 Zero external dependencies | SQLite WAL mode | RBAC
-============================================================
-""")
+    print(f"SIH 2027 Support Desk Server listening on {host}:{PORT}")
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

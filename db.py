@@ -205,10 +205,8 @@ def init_db():
 
         conn.commit()
 
-    # Seed default users, announcements, and migrate legacy JSON if needed
+    # Seed baseline staff accounts
     seed_default_users()
-    seed_default_announcements()
-    migrate_legacy_data()
 
 def seed_default_announcements():
     """Ensure baseline announcements exist for the live ticker and updates feed."""

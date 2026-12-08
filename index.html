@@ -1374,7 +1374,6 @@
           if (waBtn) waBtn.href = `https://api.whatsapp.com/send?text=${shareMsg}`;
 
           if (successCard) successCard.style.display = 'block';
-          updateRegistrationCounter();
           if (window.ui && window.ui.toast) {
             window.ui.toast('Team registration confirmed!', 'success');
           }
@@ -1393,34 +1392,13 @@
       window.print();
     }
 
-    // Broadcast Feed Loader
-    let cachedAnnouncements = [];
-    async function loadAnnouncements() {
-      try {
-        const res = await fetch('/api/announcements');
-        if (res.ok) {
-          const data = await res.json();
-          cachedAnnouncements = data.announcements || [];
-          renderAnnouncements(cachedAnnouncements);
-          if (cachedAnnouncements.length > 0) {
-            const tickerEl = document.getElementById('tickerMessage');
-            if (tickerEl) tickerEl.textContent = cachedAnnouncements[0].title + ': ' + cachedAnnouncements[0].message;
-          }
-        }
-      } catch (err) {
-        console.warn('Could not fetch announcements:', err);
-      }
-    }
-
-    // Connect to Server-Sent Events (SSE)
+    // Connect to Server-Sent Events (SSE) for live broadcast updates
     (function connectSSE() {
       try {
         const evtSource = new EventSource('/api/events');
         evtSource.addEventListener('announcement_created', (e) => {
           try {
             const newAnn = JSON.parse(e.data);
-            cachedAnnouncements.unshift(newAnn);
-            renderAnnouncements(cachedAnnouncements);
             const tickerEl = document.getElementById('tickerMessage');
             if (tickerEl) tickerEl.textContent = newAnn.title + ': ' + newAnn.message;
             if (window.ui && window.ui.toast) {
@@ -1428,45 +1406,14 @@
             }
           } catch (err) {}
         });
-        evtSource.addEventListener('team_registered', (e) => {
-          try {
-            const reg = JSON.parse(e.data);
-            updateRegistrationCounter();
-            if (window.ui && window.ui.toast) {
-              window.ui.toast(`Team ${reg.team_name} from GITAM Bengaluru just registered!`, 'info');
-            }
-          } catch (err) {}
-        });
       } catch (err) {}
     })();
 
-    // Pre-announcement mode: registrations & schedule TBA
-
-    
     function scrollMoments(direction) {
       const strip = document.getElementById('momentsStrip');
       if (!strip) return;
       const step = Math.min(320, strip.clientWidth * 0.8);
       strip.scrollBy({ left: direction * step, behavior: 'smooth' });
-    }
-
-    // Real-Time Campus Registration Counter
-    async function updateRegistrationCounter() {
-      try {
-        const res = await fetch('/api/registrations');
-        if (!res.ok) return;
-        const data = await res.json();
-        const count = data.count !== undefined ? data.count : (data.registrations || []).length;
-        const countEl = document.getElementById('regCountNum');
-        const badgeEl = document.getElementById('regSlotsRemaining');
-
-        if (countEl) countEl.textContent = count;
-        if (badgeEl) {
-          badgeEl.textContent = `${count} Teams Enrolled`;
-        }
-      } catch (err) {
-        console.warn('Could not update registration counter', err);
-      }
     }
 
 

@@ -630,24 +630,36 @@
   align-items: center;
   gap: 24px;
   flex-wrap: wrap;
+  max-width: 100%;
+  overflow: hidden;
   box-shadow: 0 8px 30px rgba(0, 115, 102, 0.15);
+}
+
+.gov-ps-banner > div {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .gov-ps-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   background: var(--gitam-beige);
   color: var(--primary-green-dark);
   font-family: var(--font-sans);
   font-weight: 800;
-  font-size: 0.96rem;
-  padding: 14px 26px;
+  font-size: 0.94rem;
+  padding: 14px 22px;
   border-radius: var(--radius-md);
   text-decoration: none;
+  text-align: center;
+  line-height: 1.35;
+  max-width: 100%;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
   transition: all var(--transition-fast);
-  white-space: nowrap;
+  white-space: normal;
+  word-break: break-word;
 }
 
 .gov-ps-btn:hover {
@@ -1381,19 +1393,48 @@
     font-size: 0.75rem;
   }
 
-  /* Government PS Banner & Past Prizes */
+  /* Government PS Banner & Mobile Overflow Guards */
+  .app-shell,
+  .comp-hero,
+  .comp-hero-grid > *,
+  .track-podium-card,
+  .phase-step,
+  .mandate-banner,
+  .pathway-callout,
+  .surface-card--notice,
+  .registration-card {
+    min-width: 0;
+    max-width: 100%;
+  }
+
   .gov-ps-banner {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
     padding: 20px 16px;
     gap: 16px;
   }
 
-  .gov-ps-btn {
+  .gov-ps-banner > div {
     width: 100%;
+    min-width: 0;
+  }
+
+  .gov-ps-btn,
+  .gov-ps-banner .btn,
+  .mandate-banner .btn,
+  .pathway-callout .btn,
+  .btn-track-cta,
+  .btn-hero-primary,
+  .btn-hero-secondary,
+  .btn-hero-helpdesk {
+    width: 100%;
+    max-width: 100%;
+    white-space: normal !important;
+    word-break: break-word;
     justify-content: center;
     min-height: 46px;
     text-align: center;
+    line-height: 1.35;
   }
 
   .past-prizes-box {

@@ -95,6 +95,9 @@ html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -109,6 +112,8 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
   padding-left: var(--safe-left);
   padding-right: var(--safe-right);
   transition: background var(--transition-normal), color var(--transition-normal);

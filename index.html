@@ -132,15 +132,15 @@
             </div>
           </div>
 
-          <div style="background: var(--bg-surface); border: 1.5px solid var(--border-color); border-radius: var(--radius-sm); padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <div class="hero-phase-bar">
             <div>
-              <span style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; display: block;">Current Phase</span>
-              <span id="heroRegStatusText" style="font-size: 0.84rem; font-weight: 700; color: #B45309; display: flex; align-items: center; gap: 6px;">
-                <span id="heroRegStatusDot" style="width: 8px; height: 8px; border-radius: 50%; background: #F59E0B; display: inline-block;"></span>
+              <span class="hero-phase-label">Current Phase</span>
+              <span id="heroRegStatusText" class="hero-phase-text">
+                <span id="heroRegStatusDot" class="hero-phase-dot"></span>
                 Not Started Yet &bull; Opening Soon
               </span>
             </div>
-            <span id="heroRegStatusPill" style="font-size: 0.74rem; font-weight: 700; color: var(--text-muted); background: var(--bg-subtle); padding: 5px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+            <span id="heroRegStatusPill" class="hero-phase-pill">
               To Be Announced
             </span>
           </div>
@@ -195,46 +195,22 @@
         <!-- Hardware Track Card -->
         <div class="track-podium-card hardware">
           <div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-              <span class="prize-rank-badge" style="background: #FEF3C7; color: #B45309; margin: 0;">
-                Hardware Track
-              </span>
-              <span style="font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: #B45309;">
-                Prize Pool N/A
-              </span>
+            <div class="track-header-row">
+              <span class="status-pill status-pill--tba">Hardware Track</span>
+              <span class="track-pool-tag track-pool-tag--hw">Prize Pool: N/A</span>
             </div>
 
-            <h3 style="font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; color: var(--text-main); margin-bottom: 8px;">
-              Hardware &amp; Embedded Systems
-            </h3>
-            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 20px;">
+            <h3 class="track-title">Hardware &amp; Embedded Systems</h3>
+            <p class="track-desc">
               Physical electronic computing, IoT sensor nodes, robotics, biomedical devices, and microcontrollers (ESP32, STM32, Arduino).
             </p>
 
-            <!-- Winner Tier -->
-            <div class="track-podium-tier winner">
-              <div>
-                <span style="font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #B45309; display: block;">
-                  1st Place &bull; Winner
-                </span>
-                <strong style="font-size: 0.96rem; color: var(--text-main);">Hardware Champion</strong>
-              </div>
-              <div class="tier-amount" style="font-size: 0.95rem;">N/A</div>
+            <div class="prize-tba-box">
+              <span class="prize-tba-label">Winner &amp; Runner-Up Prizes</span>
+              <span class="status-pill status-pill--tba">To Be Announced</span>
             </div>
 
-            <!-- Runner-Up Tier -->
-            <div class="track-podium-tier runner">
-              <div>
-                <span style="font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #475569; display: block;">
-                  2nd Place &bull; Runner-Up
-                </span>
-                <strong style="font-size: 0.96rem; color: var(--text-main);">Hardware Runner-Up</strong>
-              </div>
-              <div class="tier-amount" style="font-size: 0.95rem;">N/A</div>
-            </div>
-
-            <ul class="prize-perks-list" style="margin-top: 18px;">
-              <li><strong>Cash Prize (To Be Announced)</strong></li>
+            <ul class="prize-perks-list" style="margin-top: 16px;">
               <li><strong>Outside Campus Hackathon Nomination</strong></li>
               <li>Opportunity for National SIH Selection</li>
               <li>VDC Hardware Lab 104 component sponsorship</li>
@@ -242,7 +218,7 @@
             </ul>
           </div>
 
-          <a href="#registerSection" onclick="preselectTrack('Hardware')" class="btn btn-outline" style="width: 100%; font-weight: 700; margin-top: 18px; text-align: center; justify-content: center;">
+          <a href="#registerSection" onclick="preselectTrack('Hardware')" class="btn btn-outline btn-track-cta">
             Hardware Track (Opening Soon) &rarr;
           </a>
         </div>
@@ -250,46 +226,22 @@
         <!-- Software Track Card -->
         <div class="track-podium-card software">
           <div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-              <span class="prize-rank-badge" style="background: var(--primary-green-light); color: var(--primary-green); margin: 0;">
-                Software Track
-              </span>
-              <span style="font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--primary-green);">
-                Prize Pool N/A
-              </span>
+            <div class="track-header-row">
+              <span class="status-pill status-pill--live">Software Track</span>
+              <span class="track-pool-tag track-pool-tag--sw">Prize Pool: N/A</span>
             </div>
 
-            <h3 style="font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; color: var(--text-main); margin-bottom: 8px;">
-              Software, AI &amp; Cloud Platforms
-            </h3>
-            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 20px;">
+            <h3 class="track-title">Software, AI &amp; Cloud Platforms</h3>
+            <p class="track-desc">
               Full-stack applications, mobile clients, AI/ML models, cybersecurity defenses, API services, and decentralized networks.
             </p>
 
-            <!-- Winner Tier -->
-            <div class="track-podium-tier winner">
-              <div>
-                <span style="font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #B45309; display: block;">
-                  1st Place &bull; Winner
-                </span>
-                <strong style="font-size: 0.96rem; color: var(--text-main);">Software Champion</strong>
-              </div>
-              <div class="tier-amount" style="font-size: 0.95rem;">N/A</div>
+            <div class="prize-tba-box">
+              <span class="prize-tba-label">Winner &amp; Runner-Up Prizes</span>
+              <span class="status-pill status-pill--tba">To Be Announced</span>
             </div>
 
-            <!-- Runner-Up Tier -->
-            <div class="track-podium-tier runner">
-              <div>
-                <span style="font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #475569; display: block;">
-                  2nd Place &bull; Runner-Up
-                </span>
-                <strong style="font-size: 0.96rem; color: var(--text-main);">Software Runner-Up</strong>
-              </div>
-              <div class="tier-amount" style="font-size: 0.95rem;">N/A</div>
-            </div>
-
-            <ul class="prize-perks-list" style="margin-top: 18px;">
-              <li><strong>Cash Prize (To Be Announced)</strong></li>
+            <ul class="prize-perks-list" style="margin-top: 16px;">
               <li><strong>Outside Campus Hackathon Nomination</strong></li>
               <li>Opportunity for National SIH Selection</li>
               <li>VDC Pre-Incubation Cohort &amp; Startup Desk</li>
@@ -297,22 +249,18 @@
             </ul>
           </div>
 
-          <a href="#registerSection" onclick="preselectTrack('Software')" class="btn btn-primary" style="width: 100%; font-weight: 700; margin-top: 18px; text-align: center; justify-content: center;">
+          <a href="#registerSection" onclick="preselectTrack('Software')" class="btn btn-primary btn-track-cta">
             Software Track (Opening Soon) &rarr;
           </a>
         </div>
       </div>
 
       <!-- Top 50 National Pathway Callout -->
-      <div style="background: var(--bg-subtle); border: 1.5px solid var(--border-color); border-radius: var(--radius-lg); padding: 24px 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
-        <div style="max-width: 720px;">
-          <div style="font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary-green); margin-bottom: 4px;">
-            National SIH 2027 Pathway
-          </div>
-          <h4 style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; color: var(--text-main); margin-bottom: 6px;">
-            Top 50 Teams Selected for Outside Campus Hackathon
-          </h4>
-          <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5; margin: 0;">
+      <div class="pathway-callout">
+        <div>
+          <div class="pathway-eyebrow">National SIH 2027 Pathway</div>
+          <h4 class="pathway-title">Top 50 Teams Selected for Outside Campus Hackathon</h4>
+          <p class="pathway-desc">
             Beyond the cash prizes, the <strong>Top 50 teams</strong> from this internal hackathon are officially selected and endorsed by VDC to compete in outside campus hackathons, providing a direct opportunity for selection to the National Smart India Hackathon finals.
           </p>
         </div>
@@ -504,26 +452,22 @@
       </div>
 
       <!-- Pre-Registration Mandates & Check Status Quick Action -->
-      <div style="background: #FFFFFF; border: 1.5px solid var(--border-color); border-left: 5px solid var(--primary-green); border-radius: var(--radius-md); padding: 18px 22px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0, 115, 102, 0.04);">
-        <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
-          <div style="max-width: 760px;">
-            <div style="font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary-green); margin-bottom: 4px;">
-              Team Composition &amp; Eligibility Mandate
-            </div>
-            <div style="font-size: 0.88rem; color: var(--text-main); line-height: 1.6;">
-              &bull; <strong>Eligibility:</strong> Strictly open to currently enrolled GITAM Bengaluru students (all engineering &amp; management branches).<br>
-              &bull; <strong>Team Size (3 to 6 Members):</strong> Internal campus round accepts teams of <strong>3 to 6 members</strong>. However, <strong>exactly 6 members with at least 1 female teammate</strong> are strictly required to be eligible for the <strong>Top 50 National SIH nomination</strong>.<br>
-              &bull; <strong>Official PPT Format:</strong> Teams must pitch their solutions using the official SIH slide structure.
-            </div>
+      <div class="mandate-banner">
+        <div>
+          <div class="pathway-eyebrow">Team Composition &amp; Eligibility Mandate</div>
+          <div class="mandate-list">
+            &bull; <strong>Eligibility:</strong> Strictly open to currently enrolled GITAM Bengaluru students (all engineering &amp; management branches).<br>
+            &bull; <strong>Team Size (3 to 6 Members):</strong> Internal campus round accepts teams of <strong>3 to 6 members</strong>. However, <strong>exactly 6 members with at least 1 female teammate</strong> are strictly required to be eligible for the <strong>Top 50 National SIH nomination</strong>.<br>
+            &bull; <strong>Official PPT Format:</strong> Teams must pitch their solutions using the official SIH slide structure.
           </div>
-          <div style="display: flex; flex-direction: column; gap: 8px; flex-shrink: 0;">
-            <button type="button" onclick="toggleStatusLookupModal(true)" class="btn btn-outline btn-sm" style="font-weight: 700; white-space: nowrap; padding: 10px 16px;">
-              Check Registration Status
-            </button>
-            <a href="resources/SIH2027_Idea_Presentation_Template_GITAM.pptx" download="SIH2027_Idea_Presentation_Template_GITAM.pptx" class="btn btn-primary btn-sm" style="font-weight: 700; white-space: nowrap; padding: 10px 16px; text-decoration: none; justify-content: center;">
-              Download SIH PPT Template
-            </a>
-          </div>
+        </div>
+        <div class="mandate-actions">
+          <button type="button" onclick="toggleStatusLookupModal(true)" class="btn btn-outline btn-sm">
+            Check Registration Status
+          </button>
+          <a href="resources/SIH2027_Idea_Presentation_Template_GITAM.pptx" download="SIH2027_Idea_Presentation_Template_GITAM.pptx" class="btn btn-primary btn-sm">
+            Download SIH PPT Template
+          </a>
         </div>
       </div>
 
@@ -847,18 +791,18 @@
     </section>
 
     <!-- Attribution Footer -->
-    <footer class="app-footer" style="padding-top: 48px; border-top: 1.5px solid var(--border-color); text-align: center;">
-      <p style="font-size: 0.92rem; color: var(--text-main); font-weight: 600;">
+    <footer class="app-footer">
+      <p class="footer-title">
         Venture Development Centre (VDC) &bull; GITAM Deemed to be University, Bengaluru
       </p>
-      <div style="display: flex; justify-content: center; gap: 16px; margin-top: 16px; font-size: 0.82rem;">
+      <div class="footer-links-row">
         <span id="footerHelpdeskWrap" style="display: none;">
-          <a href="report.html" style="color: var(--primary-green); font-weight: 600; text-decoration: none;">Support Desk</a>
-          <span style="color: var(--border-color); margin-left: 16px;">&bull;</span>
+          <a href="report.html" class="footer-link">Support Desk</a>
+          <span class="footer-sep" style="margin-left: 16px;">&bull;</span>
         </span>
-        <a href="admin.html" style="color: var(--primary-green); font-weight: 600; text-decoration: none;">Command Center</a>
-        <span style="color: var(--border-color);">&bull;</span>
-        <a href="#prizesSection" style="color: var(--primary-green); font-weight: 600; text-decoration: none;">Campus Prizes</a>
+        <a href="admin.html" class="footer-link">Command Center</a>
+        <span class="footer-sep">&bull;</span>
+        <a href="#prizesSection" class="footer-link">Campus Prizes</a>
       </div>
     </footer>
 
@@ -1520,6 +1464,27 @@
       }
     }
 
+
+
+    // Active Section Highlight on Navigation Links
+    (function initActiveNavObserver() {
+      const navLinks = Array.from(document.querySelectorAll('.comp-nav-link[href^="#"]'));
+      const sections = navLinks
+        .map(link => document.querySelector(link.getAttribute('href')))
+        .filter(Boolean);
+      if (!('IntersectionObserver' in window) || sections.length === 0) return;
+
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = '#' + entry.target.id;
+            navLinks.forEach(l => l.classList.toggle('is-active', l.getAttribute('href') === id));
+          }
+        });
+      }, { rootMargin: '-30% 0px -55% 0px', threshold: 0.01 });
+
+      sections.forEach(sec => obs.observe(sec));
+    })();
 
     // PWA Service Worker Registration for Offline Resilience
     if ('serviceWorker' in navigator) {

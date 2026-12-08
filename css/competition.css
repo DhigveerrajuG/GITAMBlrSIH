@@ -668,20 +668,6 @@
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
 
-.prizes-grid-hero {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-bottom: 28px;
-  align-items: stretch;
-}
-
-@media (max-width: 900px) {
-  .prizes-grid-hero {
-    grid-template-columns: 1fr;
-  }
-}
-
 .prize-card {
   background: #FFFFFF;
   border: 2px solid var(--border-color);
@@ -863,43 +849,6 @@
   margin-top: 3px;
 }
 
-/* Previous Prizes Comparison Table */
-.past-prizes-box {
-  background: #FFFFFF;
-  border: 1.5px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  padding: 24px;
-  box-shadow: 0 4px 16px rgba(0, 115, 102, 0.04);
-}
-
-.past-prizes-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.88rem;
-}
-
-.past-prizes-table th {
-  text-align: left;
-  padding: 12px 14px;
-  background: var(--bg-subtle);
-  color: var(--text-secondary);
-  font-weight: 700;
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border-bottom: 1.5px solid var(--border-color);
-}
-
-.past-prizes-table td {
-  padding: 14px;
-  border-bottom: 1px solid var(--border-color);
-  color: var(--text-main);
-}
-
-.past-prizes-table tr:last-child td {
-  border-bottom: none;
-}
-
 /* ===================== HALL OF FAME: PREVIOUS WINNERS ===================== */
 .hof-tabs {
   display: flex;
@@ -1018,11 +967,6 @@
 }
 
 /* ===================== PROBLEM STATEMENTS & TRACKS ===================== */
-.tracks-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 20px;
-}
 
 .track-card {
   background: #FFFFFF;
@@ -1242,24 +1186,9 @@
     align-items: stretch !important;
   }
 
-  .tracks-grid {
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 28px !important;
-    align-items: stretch !important;
-  }
-
-  .scale-metrics-grid {
-    grid-template-columns: repeat(6, 1fr) !important;
-    gap: 16px !important;
-  }
-
   .comp-hero-title {
     font-size: 2.85rem;
     line-height: 1.18;
-  }
-
-  .past-prizes-box {
-    padding: 32px 36px;
   }
 
   .gov-ps-banner {
@@ -1269,10 +1198,6 @@
 
 /* 2. Tablet & Medium Screens (769px – 1023px) */
 @media (min-width: 769px) and (max-width: 1023px) {
-  .scale-metrics-grid {
-    grid-template-columns: repeat(3, 1fr) !important;
-    gap: 14px !important;
-  }
 
   .comp-hero-grid {
     grid-template-columns: 1fr;
@@ -1365,10 +1290,6 @@
 
   /* Prizes & Tracks 1-column Stack on Mobile */
   .prizes-two-track-grid,
-  .tracks-grid {
-    grid-template-columns: 1fr !important;
-    gap: 18px !important;
-  }
 
   .prize-track-card,
   .track-card {
@@ -1376,22 +1297,6 @@
   }
 
   /* Metrics 2-column Grid */
-  .scale-metrics-grid {
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 10px !important;
-  }
-
-  .scale-metric-card {
-    padding: 16px 10px;
-  }
-
-  .scale-metric-val {
-    font-size: 1.5rem;
-  }
-
-  .scale-metric-lbl {
-    font-size: 0.75rem;
-  }
 
   /* Government PS Banner & Mobile Overflow Guards */
   .app-shell,
@@ -1437,20 +1342,8 @@
     line-height: 1.35;
   }
 
-  .past-prizes-box {
-    padding: 20px 16px;
-  }
-
-  .past-prizes-stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-
   /* Smooth Touch Momentum Scrolling */
-  .reg-steps-nav,
-  .schedule-track-tabs,
-  .update-filter-pills,
-  .gallery-filter-bar {
+  .reg-steps-nav {
     -webkit-overflow-scrolling: touch;
     overflow-x: auto;
     scrollbar-width: none;
@@ -1458,10 +1351,7 @@
     touch-action: pan-x;
   }
 
-  .reg-steps-nav::-webkit-scrollbar,
-  .schedule-track-tabs::-webkit-scrollbar,
-  .update-filter-pills::-webkit-scrollbar,
-  .gallery-filter-bar::-webkit-scrollbar {
+  .reg-steps-nav::-webkit-scrollbar {
     display: none;
   }
 
@@ -1517,18 +1407,9 @@
     font-size: 1.15rem;
   }
 
-  .scale-metrics-grid {
-    grid-template-columns: 1fr !important;
-    gap: 8px !important;
-  }
-
   .hero-quick-details {
     grid-template-columns: 1fr;
     gap: 6px;
-  }
-
-  .past-prizes-stats-grid {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -1612,7 +1493,7 @@
 
 .moment-img-wrap {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   background: var(--bg-subtle);
   overflow: hidden;
   position: relative;
@@ -2182,4 +2063,299 @@
 
 .footer-sep {
   color: var(--border-color);
+}
+
+/* ==========================================================================
+   Additional Semantic Classes (Modal, Banner, Registration & PPT Cards)
+   ========================================================================== */
+.gov-ps-content {
+  max-width: 680px;
+}
+
+.gov-ps-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.gov-ps-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.gov-ps-desc {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  opacity: 0.95;
+  margin: 0;
+}
+
+.gov-ps-code {
+  color: #FDE68A;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.gov-ps-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gov-ps-tpl-btn {
+  background: #FFFFFF;
+  color: var(--primary-green-dark);
+  font-weight: 700;
+  border: none;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  font-size: 0.88rem;
+  padding: 10px 16px;
+}
+
+.btn-pathway-cta {
+  font-weight: 700;
+}
+
+.reg-step-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 16px;
+}
+
+.reg-step-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.reg-step-note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.reg-actions-end {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.reg-actions-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.reg-ownership-note {
+  background: var(--bg-subtle);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.reg-success-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--primary-green);
+  margin-bottom: 6px;
+}
+
+.reg-success-desc {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  max-width: 520px;
+  margin: 0 auto 14px;
+}
+
+.reg-id-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 700;
+  display: block;
+}
+
+.reg-id-hint {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-bottom: 22px;
+}
+
+.reg-success-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-whatsapp {
+  background: #25D366;
+  color: #FFFFFF;
+  font-weight: 700;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+.ppt-head {
+  margin-bottom: 18px;
+}
+
+.ppt-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.ppt-desc {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.ppt-success-box {
+  text-align: center;
+  padding: 20px 10px;
+}
+
+.ppt-success-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--primary-green);
+  margin-bottom: 6px;
+}
+
+.ppt-success-sub {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.status-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.status-modal-card {
+  background: #FFFFFF;
+  border-radius: var(--radius-lg);
+  max-width: 620px;
+  width: 100%;
+  max-height: 90dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  border: 1.5px solid var(--border-color);
+}
+
+.status-modal-header {
+  padding: 16px 20px;
+  border-bottom: 1.5px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-subtle);
+}
+
+.status-modal-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.status-modal-sub {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.status-modal-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--text-muted);
+  line-height: 1;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+}
+
+.status-modal-body {
+  padding: 20px;
+}
+
+.status-search-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.status-search-input {
+  flex: 1 1 220px;
+}
+
+.status-search-btn {
+  padding: 0 20px;
+  font-weight: 700;
+  min-height: 48px;
+  touch-action: manipulation;
+}
+
+.status-search-result {
+  min-height: 90px;
+}
+
+.status-empty-msg {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 24px 10px;
+  font-size: 0.875rem;
 }

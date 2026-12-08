@@ -57,7 +57,7 @@
       <div class="ticker-text" id="tickerMessage">
         SIH 2027 Campus Edition details &mdash; registration dates, prize pool, and 24-hour schedule &mdash; will be announced soon.
       </div>
-      <a href="#scheduleSection" class="ticker-btn">View Updates &darr;</a>
+      <a href="#registerSection" class="ticker-btn" id="tickerActionBtn" style="display: none;">Register Now &darr;</a>
     </div>
 
     <!-- Hero Section (Strictly for GITAM Bengaluru Students & 24 Hours) -->
@@ -99,7 +99,7 @@
         <div class="hero-countdown-box">
           <div class="countdown-head">
             <span class="countdown-title" id="countdownTitle">Competition Countdown</span>
-            <span class="badge" id="countdownBadge" style="background: #FEF3C7; color: #B45309; font-size: 0.7rem; font-weight: 700;">Dates N/A</span>
+            <span class="status-pill status-pill--tba" id="countdownBadge">Dates N/A</span>
           </div>
 
           <div class="countdown-digits-grid">
@@ -265,31 +265,27 @@
           </p>
         </div>
         <div>
-          <a href="#registerSection" class="btn btn-primary" style="font-weight: 700; white-space: nowrap;">
+          <a href="#registerSection" class="btn btn-primary btn-pathway-cta">
             Registration Updates &rarr;
           </a>
         </div>
       </div>
 
       <!-- Government Problem Statements Banner -->
-      <div class="gov-ps-banner" style="margin-top: 20px;">
-        <div style="max-width: 680px;">
-          <div style="font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; background: rgba(255, 255, 255, 0.2); padding: 4px 12px; border-radius: var(--radius-full); display: inline-block; margin-bottom: 10px;">
-            Official SIH Guidelines
-          </div>
-          <h3 style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 800; margin-bottom: 8px;">
-            Problem Statements are Given Only by the Government
-          </h3>
-          <p style="font-size: 0.92rem; line-height: 1.55; opacity: 0.95; margin: 0;">
-            All challenge problem statements are published exclusively by ministries, departments, and PSUs on the official <strong>Smart India Hackathon</strong> government portal (<code style="color: #FDE68A; background: rgba(0,0,0,0.2); padding: 2px 6px; border-radius: 4px;">sih.gov.in</code>). 
+      <div class="gov-ps-banner">
+        <div class="gov-ps-content">
+          <div class="gov-ps-eyebrow">Official SIH Guidelines</div>
+          <h3 class="gov-ps-title">Problem Statements are Given Only by the Government</h3>
+          <p class="gov-ps-desc">
+            All challenge problem statements are published exclusively by ministries, departments, and PSUs on the official <strong>Smart India Hackathon</strong> government portal (<code class="gov-ps-code">sih.gov.in</code>).
             Student teams must select a verified problem statement from either the Hardware or Software category directly from the Government website.
           </p>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 10px;">
-          <a href="https://www.sih.gov.in/" target="_blank" rel="noopener noreferrer" class="gov-ps-btn" style="text-align: center; justify-content: center;">
+        <div class="gov-ps-actions">
+          <a href="https://www.sih.gov.in/" target="_blank" rel="noopener noreferrer" class="gov-ps-btn">
             View Official Problem Statements on sih.gov.in &nearr;
           </a>
-          <a href="resources/SIH2027_Idea_Presentation_Template_GITAM.pptx" download="SIH2027_Idea_Presentation_Template_GITAM.pptx" class="btn btn-outline" style="background: #FFFFFF; color: var(--primary-green-dark); font-weight: 700; border: none; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.15); font-size: 0.88rem; padding: 10px 16px;">
+          <a href="resources/SIH2027_Idea_Presentation_Template_GITAM.pptx" download="SIH2027_Idea_Presentation_Template_GITAM.pptx" class="btn btn-outline gov-ps-tpl-btn">
             Download Official SIH Idea PPT Template (.pptx)
           </a>
         </div>
@@ -429,13 +425,11 @@
         <span class="status-pill status-pill--tba" style="margin-bottom: 12px;">
           Schedule Not Scheduled Yet
         </span>
-        <h3 style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; color: var(--text-main); margin-bottom: 8px;">
-          24-Hour Timeline Will Be Announced Later
-        </h3>
-        <p style="font-size: 0.9rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto 18px; line-height: 1.55;">
+        <h3 class="notice-title">24-Hour Timeline Will Be Announced Later</h3>
+        <p class="notice-desc">
           Check-in timings, mentoring rounds, code freeze, and finale demo slots will be published here once the SIH 2027 campus dates are finalized.
         </p>
-        <div style="background: var(--bg-subtle); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 0.82rem; color: var(--text-secondary); display: inline-block; text-align: left;">
+        <div class="meals-callout">
           <strong>Notice on Meals:</strong> There will be no logistics for meals provided by the organizers. Participants are advised to make their own arrangements.
         </div>
       </div>
@@ -462,7 +456,7 @@
           </div>
         </div>
         <div class="mandate-actions">
-          <button type="button" onclick="toggleStatusLookupModal(true)" class="btn btn-outline btn-sm">
+          <button type="button" id="btnCheckRegStatus" onclick="toggleStatusLookupModal(true)" class="btn btn-outline btn-sm" style="display: none;">
             Check Registration Status
           </button>
           <a href="resources/SIH2027_Idea_Presentation_Template_GITAM.pptx" download="SIH2027_Idea_Presentation_Template_GITAM.pptx" class="btn btn-primary btn-sm">
@@ -471,28 +465,26 @@
         </div>
       </div>
 
-      <div class="registration-card" id="preLaunchNoticeCard" style="text-align: center; padding: 36px 24px;">
+      <div class="surface-card--notice" id="preLaunchNoticeCard">
         <span id="phaseNoticeBadge" class="status-pill status-pill--tba" style="margin-bottom: 12px;">
           Registrations Not Started Yet
         </span>
-        <h3 id="phaseNoticeTitle" style="font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; color: var(--text-main); margin-bottom: 8px;">
+        <h3 id="phaseNoticeTitle" class="notice-title">
           Team Registrations Will Be Announced Later
         </h3>
-        <p id="phaseNoticeDesc" style="font-size: 0.9rem; color: var(--text-secondary); max-width: 580px; margin: 0 auto; line-height: 1.55;">
+        <p id="phaseNoticeDesc" class="notice-desc">
           In the meantime, students can form teams of 3&ndash;6 members, explore official Government problem statements on <a href="https://www.sih.gov.in/" target="_blank" rel="noopener noreferrer" style="color: var(--primary-green); font-weight: 700;">sih.gov.in</a>, and download the official SIH Idea PPT Template above to prepare early.
         </p>
       </div>
 
       <!-- Round 1 Idea PPT & Final Top 50 PPT Submission Card -->
       <div class="registration-card" id="pptSubmissionCard" style="display: none;">
-        <div style="margin-bottom: 18px;">
-          <span id="pptPhaseBadge" style="display: inline-block; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; background: var(--primary-green-light); color: var(--primary-green); padding: 4px 12px; border-radius: var(--radius-full); margin-bottom: 8px;">
+        <div class="ppt-head">
+          <span id="pptPhaseBadge" class="status-pill status-pill--live" style="margin-bottom: 8px;">
             Round 1 Selection
           </span>
-          <h3 id="pptPhaseTitle" style="font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; color: var(--text-main); margin-bottom: 6px;">
-            Submit Round 1 Idea PPT
-          </h3>
-          <p id="pptPhaseDesc" style="font-size: 0.88rem; color: var(--text-secondary); margin: 0;">
+          <h3 id="pptPhaseTitle" class="ppt-title">Submit Round 1 Idea PPT</h3>
+          <p id="pptPhaseDesc" class="ppt-desc">
             Registrations have closed. Upload your team's Idea Presentation PPT link (Google Drive / OneDrive / GitHub) for Round 1 shortlisting.
           </p>
         </div>
@@ -517,7 +509,7 @@
             <label class="form-label" for="pptRemarks">Notes / Summary (Optional)</label>
             <input type="text" id="pptRemarks" class="form-input" placeholder="Any short note for the evaluation jury">
           </div>
-          <div style="display: flex; justify-content: flex-end; margin-top: 10px;">
+          <div class="reg-actions-end">
             <button type="submit" class="btn btn-primary" id="btnSubmitPpt">Submit PPT for Evaluation &rarr;</button>
           </div>
         </form>
@@ -556,7 +548,7 @@
         <form id="teamRegistrationForm" onsubmit="submitRegistration(event)">
           <!-- Step 1: Team & Leader -->
           <div id="regStep1" class="reg-step-content">
-            <h4 style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 16px;">
+            <h4 class="reg-step-title">
               Step 1: Team &amp; Leader Information
             </h4>
 
@@ -637,7 +629,7 @@
               </select>
             </div>
 
-            <div style="display: flex; justify-content: flex-end; margin-top: 10px;">
+            <div class="reg-actions-end">
               <button type="button" class="btn btn-primary" onclick="validateStep1AndNext()">
                 Proceed to Team Members &rarr;
               </button>
@@ -646,18 +638,14 @@
 
           <!-- Step 2: Team Members -->
           <div id="regStep2" class="reg-step-content" style="display: none;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-              <h4 style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--text-main);">
-                Step 2: Team Members Information
-              </h4>
-              <span style="font-size: 0.8rem; color: var(--text-muted);">
-                Cross-department members encouraged
-              </span>
+            <div class="reg-step-head">
+              <h4 class="reg-step-title" style="margin-bottom: 0;">Step 2: Team Members Information</h4>
+              <span class="reg-step-note">Cross-department members encouraged</span>
             </div>
 
             <div class="team-members-list" id="memberRowsContainer"></div>
 
-            <div style="display: flex; justify-content: space-between; margin-top: 16px;">
+            <div class="reg-actions-between">
               <button type="button" class="btn btn-outline" onclick="showRegStep(1)">
                 &larr; Back
               </button>
@@ -669,7 +657,7 @@
 
           <!-- Step 3: Track & Idea Abstract -->
           <div id="regStep3" class="reg-step-content" style="display: none;">
-            <h4 style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 16px;">
+            <h4 class="reg-step-title">
               Step 3: Government Problem Statement &amp; Abstract
             </h4>
 
@@ -691,11 +679,11 @@
               <input type="url" id="regGithub" class="form-input" placeholder="https://github.com/your-team/gitam-sih-prototype">
             </div>
 
-            <div style="background: var(--bg-subtle); border-radius: var(--radius-sm); padding: 12px 16px; margin-bottom: 20px; font-size: 0.82rem; color: var(--text-secondary);">
+            <div class="reg-ownership-note">
               <strong>Student Ownership &amp; National Selection:</strong> All intellectual property remains 100% with your student team. Top 50 teams are nominated for external hackathon rounds as an opportunity for selecting for nationals!
             </div>
 
-            <div style="display: flex; justify-content: space-between;">
+            <div class="reg-actions-between">
               <button type="button" class="btn btn-outline" onclick="showRegStep(2)">
                 &larr; Back
               </button>
@@ -709,25 +697,23 @@
         <!-- Success Confirmation Modal / Card -->
         <div id="regSuccessCard" class="reg-success-card" style="display: none;">
           <div class="reg-badge-icon"></div>
-          <h3 style="font-family: var(--font-display); font-size: 1.45rem; font-weight: 800; color: var(--primary-green); margin-bottom: 6px;">
-            Registration Confirmed!
-          </h3>
-          <p style="font-size: 0.94rem; color: var(--text-secondary); max-width: 520px; margin: 0 auto 14px;">
+          <h3 class="reg-success-title">Registration Confirmed!</h3>
+          <p class="reg-success-desc">
             Your team has been entered into the <strong>GITAM Bengaluru Internal SIH 2027</strong> participant database.
           </p>
 
           <div class="reg-id-box">
-            <span style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; display: block;">Official Team ID</span>
+            <span class="reg-id-label">Official Team ID</span>
             <span class="reg-id-val" id="confirmedRegId">SIH27-G001</span>
           </div>
 
-          <div style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 22px;">
+          <div class="reg-id-hint">
             Table allocation and access passes will be delivered to your official GITAM student email prior to kickoff.
           </div>
 
-          <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+          <div class="reg-success-actions">
             <button type="button" class="btn btn-outline" onclick="printRegistrationReceipt()">Print Confirmation</button>
-            <a id="btnShareWhatsApp" href="#" target="_blank" rel="noopener noreferrer" class="btn" style="background: #25D366; color: #FFFFFF; font-weight: 700; border: none; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
+            <a id="btnShareWhatsApp" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
               Share on WhatsApp
             </a>
             <a href="report.html" class="btn btn-primary" id="btnSuccessHelpdesk" style="display: none;">Go to Support Desk &rarr;</a>
@@ -800,9 +786,9 @@
           <a href="report.html" class="footer-link">Support Desk</a>
           <span class="footer-sep" style="margin-left: 16px;">&bull;</span>
         </span>
-        <a href="admin.html" class="footer-link">Command Center</a>
-        <span class="footer-sep">&bull;</span>
         <a href="#prizesSection" class="footer-link">Campus Prizes</a>
+        <span class="footer-sep">&bull;</span>
+        <a href="#faqSection" class="footer-link">FAQ</a>
       </div>
     </footer>
 
@@ -823,26 +809,24 @@
     </div>
 
     <!-- Registration Status Lookup Modal -->
-    <div class="modal-backdrop" id="statusLookupModal" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 9999; align-items: center; justify-content: center; padding: 16px; padding-bottom: max(16px, env(safe-area-inset-bottom)); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;" onclick="if(event.target===this) toggleStatusLookupModal(false)">
-      <div style="background: #FFFFFF; border-radius: var(--radius-lg); max-width: 620px; width: 100%; max-height: 90dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; box-shadow: 0 10px 40px rgba(0,0,0,0.25); border: 1.5px solid var(--border-color);">
-        <div style="padding: 16px 20px; border-bottom: 1.5px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; background: var(--bg-subtle);">
-          <div style="display: flex; align-items: center; gap: 10px;">
-            <div>
-              <h3 style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; color: var(--text-main); margin: 0;">Check Registration Status</h3>
-              <p style="font-size: 0.76rem; color: var(--text-muted); margin: 0;">Instant lookup for verified GITAM Bengaluru campus teams</p>
-            </div>
+    <div class="modal-backdrop status-modal-backdrop" id="statusLookupModal" style="display: none;" onclick="if(event.target===this) toggleStatusLookupModal(false)">
+      <div class="status-modal-card">
+        <div class="status-modal-header">
+          <div>
+            <h3 class="status-modal-title">Check Registration Status</h3>
+            <p class="status-modal-sub">Instant lookup for verified GITAM Bengaluru campus teams</p>
           </div>
-          <button type="button" onclick="toggleStatusLookupModal(false)" aria-label="Close modal" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-muted); line-height: 1; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; touch-action: manipulation;">&times;</button>
+          <button type="button" class="status-modal-close" onclick="toggleStatusLookupModal(false)" aria-label="Close modal">&times;</button>
         </div>
-        <div style="padding: 20px;">
-          <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
-            <input type="search" id="statusSearchInput" class="form-input" enterkeyhint="search" placeholder="Enter Team Name, Leader WhatsApp or Roll No..." onkeyup="if(event.key==='Enter') executeStatusLookup()" style="flex: 1 1 220px;">
-            <button type="button" class="btn btn-primary" onclick="executeStatusLookup()" style="padding: 0 20px; font-weight: 700; white-space: nowrap; min-height: 48px; touch-action: manipulation;">
+        <div class="status-modal-body">
+          <div class="status-search-row">
+            <input type="search" id="statusSearchInput" class="form-input status-search-input" enterkeyhint="search" placeholder="Enter Team Name, Leader WhatsApp or Roll No..." onkeyup="if(event.key==='Enter') executeStatusLookup()">
+            <button type="button" class="btn btn-primary status-search-btn" onclick="executeStatusLookup()">
               Search
             </button>
           </div>
-          <div id="statusSearchResult" style="min-height: 90px;">
-            <div style="text-align: center; color: var(--text-muted); padding: 24px 10px; font-size: 0.88rem;">
+          <div id="statusSearchResult" class="status-search-result">
+            <div class="status-empty-msg">
               Type your registered Team Name or Team Leader's WhatsApp / Roll number above and click <strong>Search</strong>.
             </div>
           </div>
@@ -1023,6 +1007,34 @@
       const pptDesc = document.getElementById('pptPhaseDesc');
       const pptRoundInput = document.getElementById('pptRoundType');
       const pptBtn = document.getElementById('btnSubmitPpt');
+
+      // Status lookup button is visible once registrations open (hidden in pre_launch)
+      const btnCheckReg = document.getElementById('btnCheckRegStatus');
+      if (btnCheckReg) btnCheckReg.style.display = (phase === 'pre_launch') ? 'none' : 'inline-flex';
+
+      // Phase-aware top broadcast ticker action button
+      const tickerBtn = document.getElementById('tickerActionBtn');
+      if (tickerBtn) {
+        if (phase === 'pre_launch' || phase === 'event_ended') {
+          tickerBtn.style.display = 'none';
+        } else if (phase === 'registration_open') {
+          tickerBtn.style.display = 'inline-flex';
+          tickerBtn.href = '#registerSection';
+          tickerBtn.innerHTML = 'Register Now &darr;';
+        } else if (phase === 'round1_ppt') {
+          tickerBtn.style.display = 'inline-flex';
+          tickerBtn.href = '#registerSection';
+          tickerBtn.innerHTML = 'Submit PPT &darr;';
+        } else if (phase === 'event_live') {
+          tickerBtn.style.display = 'inline-flex';
+          tickerBtn.href = 'report.html';
+          tickerBtn.innerHTML = 'Helpdesk &rarr;';
+        } else if (phase === 'final_ppt') {
+          tickerBtn.style.display = 'inline-flex';
+          tickerBtn.href = '#registerSection';
+          tickerBtn.innerHTML = 'Top 50 PPT &darr;';
+        }
+      }
 
       // Helpdesk is strictly visible ONLY on event day (event_live or final_ppt)
       const isEventDay = (phase === 'event_live' || phase === 'final_ppt');

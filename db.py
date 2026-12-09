@@ -208,27 +208,41 @@ def init_db():
     seed_default_users()
 
 def seed_default_users():
-    """Ensure baseline superadmin, volunteers, and mentors exist."""
-    default_accounts = [
-        ("Organizer Lead", "SIH-OWNER-2027", "superadmin", "Command Center", "System"),
-        ("Organizer Lead Legacy", "SIH-OWNER-2026", "superadmin", "Command Center", "System"),
-        ("Floor Volunteer Alex", "VOL-ALEX-2027", "volunteer", "Hall A & B", "System"),
-        ("Floor Volunteer Alex Legacy", "VOL-ALEX-2026", "volunteer", "Hall A & B", "System"),
-        ("Floor Volunteer Priya", "VOL-PRIYA-2027", "volunteer", "Hall C & Hardware", "System"),
-        ("Mentor Dr. Ramesh", "MNT-RAMESH-2027", "mentor", "Hardware & IoT Lab", "System"),
-        ("Mentor Sarah", "MNT-SARAH-2027", "mentor", "Software & Cloud", "System")
-    ]
+    """Ensure baseline superadmin exists from SIH_ADMIN_KEY env var (or generated once on first boot)."""
+    admin_key = os.environ.get('SIH_ADMIN_KEY', '').strip()
+    volunteer_key = os.environ.get('SIH_VOLUNTEER_KEY', '').strip()
 
     with get_connection() as conn:
         cursor = conn.cursor()
         now = datetime.now(timezone.utc).isoformat()
-        for name, key, role, dept, creator in default_accounts:
-            k_hash = hash_key(key)
-            prefix = key[:7] + '...' if len(key) > 7 else key
+
+        cursor.execute("SELECT COUNT(*) as count FROM users WHERE role = 'superadmin' AND active = 1;")
+        has_superadmin = cursor.fetchone()['count'] > 0
+
+        if admin_key:
+            k_hash = hash_key(admin_key)
+            prefix = admin_key[:7] + '...' if len(admin_key) > 7 else admin_key
             cursor.execute("""
                 INSERT OR IGNORE INTO users (name, key_hash, key_prefix, role, active, department, created_by, created_at)
-                VALUES (?, ?, ?, ?, 1, ?, ?, ?)
-            """, (name, k_hash, prefix, role, dept, creator, now))
+                VALUES (?, ?, ?, 'superadmin', 1, 'Command Center', 'System', ?)
+            """, ('Organizer Lead', k_hash, prefix, now))
+        elif not has_superadmin:
+            generated_key = f"SIH-ADMIN-{secrets.token_hex(4).upper()}"
+            k_hash = hash_key(generated_key)
+            cursor.execute("""
+                INSERT INTO users (name, key_hash, key_prefix, role, active, department, created_by, created_at)
+                VALUES (?, ?, ?, 'superadmin', 1, 'Command Center', 'System', ?)
+            """, ('Organizer Lead', k_hash, generated_key[:7] + '...', now))
+            print(f"[AUTH] Initial Superadmin key generated: {generated_key} (set SIH_ADMIN_KEY env var in production)")
+
+        if volunteer_key:
+            v_hash = hash_key(volunteer_key)
+            v_prefix = volunteer_key[:7] + '...' if len(volunteer_key) > 7 else volunteer_key
+            cursor.execute("""
+                INSERT OR IGNORE INTO users (name, key_hash, key_prefix, role, active, department, created_by, created_at)
+                VALUES (?, ?, ?, 'volunteer', 1, 'Hall A & B', 'System', ?)
+            """, ('Floor Volunteer', v_hash, v_prefix, now))
+
         conn.commit()
 
 # ================= AUTHENTICATION & SESSIONS =================
@@ -745,7 +759,7 @@ def create_registration(
         }
 
 def list_registrations(limit: int = 5000) -> List[Dict[str, Any]]:
-    """List all event registrations."""
+    """List all event registrations (organizer-only full view)."""
     with get_connection() as conn:
         cursor = conn.cursor()
         cursor.execute("""
@@ -756,6 +770,30 @@ def list_registrations(limit: int = 5000) -> List[Dict[str, Any]]:
             LIMIT ?;
         """, (limit,))
         return [dict(r) for r in cursor.fetchall()]
+
+def check_registration_public(query_str: str) -> Optional[Dict[str, Any]]:
+    """Public non-PII registration status lookup by Team ID, Team Name, or Phone."""
+    q = (query_str or '').strip().lower()
+    if not q or len(q) < 2:
+        return None
+    q_clean = q.replace(' ', '')
+    with get_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute("""
+            SELECT reg_id, team_name, leader_name, member_count, track, problem_title, created_at
+            FROM registrations
+            WHERE LOWER(reg_id) = ?
+               OR LOWER(team_name) LIKE ?
+               OR REPLACE(LOWER(leader_phone), ' ', '') = ?
+            ORDER BY id DESC
+            LIMIT 1;
+        """, (q, f"%{q}%", q_clean))
+        row = cursor.fetchone()
+        if not row:
+            return None
+        res = dict(row)
+        res['status'] = 'Approved'
+        return res
 
 def list_announcements(limit: int = 50) -> List[Dict[str, Any]]:
     """Retrieve live competition announcements."""

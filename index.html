@@ -784,21 +784,10 @@
       resultContainer.innerHTML = '<div class="modal-empty-msg">Searching verified campus registrations...</div>';
 
       try {
-        const res = await fetch('/api/registrations');
+        const res = await fetch(`/api/registrations/check?q=${encodeURIComponent(q)}`);
         if (!res.ok) throw new Error('API request failed');
         const data = await res.json();
-        const teams = data.registrations || [];
-
-        const match = teams.find(function(t) {
-          const tName = (t.team_name || '').toLowerCase();
-          const tLeader = (t.leader_name || '').toLowerCase();
-          const tRoll = (t.leader_roll || '').toLowerCase();
-          const tPhone = (t.leader_phone || '').replace(/\s+/g, '');
-          const tId = (t.reg_id || '').toLowerCase();
-          const qClean = q.replace(/\s+/g, '');
-
-          return tName.includes(q) || tLeader.includes(q) || tRoll.includes(q) || tPhone.includes(qClean) || tId.includes(q);
-        });
+        const match = data.found ? data.registration : null;
 
         if (match) {
           resultContainer.innerHTML = `

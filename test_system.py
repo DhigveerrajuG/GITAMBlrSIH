@@ -3,12 +3,17 @@ test_system.py - End-to-End System & RBAC Verification Suite
 Tests all endpoints, security rules, and workflows for SIH Support Desk.
 """
 
+import os
 import urllib.request
 import urllib.error
 import json
 import threading
 import time
 import sys
+
+TEST_ADMIN_KEY = os.environ.setdefault('SIH_ADMIN_KEY', 'TEST-ADMIN-KEY-LOCAL')
+TEST_VOL_KEY = os.environ.setdefault('SIH_VOLUNTEER_KEY', 'TEST-VOL-KEY-LOCAL')
+
 from server import run
 
 def http_req(url, method='GET', data=None, headers=None):
@@ -129,7 +134,7 @@ def run_tests():
     print("✅ 6. Invalid key authentication correctly rejected (401)")
 
     # 7. Authentication - Floor Volunteer Login
-    status, res, _ = http_req(f"{base_url}/api/auth/login", method='POST', data={"key": "VOL-ALEX-2026"})
+    status, res, _ = http_req(f"{base_url}/api/auth/login", method='POST', data={"key": TEST_VOL_KEY})
     assert status == 200 and res.get('success'), "Volunteer login failed"
     vol_token = res['token']
     assert res['user']['role'] == 'volunteer'
@@ -155,7 +160,7 @@ def run_tests():
     print("✅ 9. RBAC restriction enforced: Volunteer blocked from Superadmin user management (403)")
 
     # 10. Authentication - Superadmin Login
-    status, res, _ = http_req(f"{base_url}/api/auth/login", method='POST', data={"key": "SIH-OWNER-2026"})
+    status, res, _ = http_req(f"{base_url}/api/auth/login", method='POST', data={"key": TEST_ADMIN_KEY})
     assert status == 200
     admin_token = res['token']
     assert res['user']['role'] == 'superadmin'
@@ -237,16 +242,23 @@ def run_tests():
     assert reg_id.startswith(("SIH27-", "SIH26-")), f"Unexpected reg_id: {reg_id}"
     print(f"✅ 17. Competition team registration passed: Generated {reg_id} for {res['registration']['team_name']}")
 
-    # 18. Registered Teams List API
+    # 18. Registered Teams List API (Auth Required) & Public Non-PII Lookup
     status, res, _ = http_req(f"{base_url}/api/registrations")
+    assert status == 401, f"Expected 401 for unauthenticated /api/registrations, got {status}"
+
+    status, res, _ = http_req(f"{base_url}/api/registrations/check?q={reg_id}")
+    assert status == 200 and res.get('found') and 'leader_email' not in res['registration'], f"Public lookup failed or leaked PII: {res}"
+
+    status, res, _ = http_req(f"{base_url}/api/registrations", headers={"Authorization": f"Bearer {admin_token}"})
     assert status == 200 and len(res.get('registrations', [])) > 0
-    print(f"✅ 18. Registered teams list verified: {len(res['registrations'])} registered teams retrieved")
+    print(f"✅ 18. Registered teams list (auth-protected) & public non-PII check verified: {len(res['registrations'])} teams")
 
     # 19. SLA & Analytics Metrics
     status, res, _ = http_req(f"{base_url}/api/analytics/sla")
     assert status == 200 and "avg_response_minutes" in res
     print(f"✅ 19. SLA & Analytics metrics verified: {res['sla_compliance_pct']}% SLA compliance")
 
+    # 20. PPT Submission API (Round 1 & Final Pitch) + Auth-Protected Retrieval
     # 20. PPT Submission API (Round 1 & Final Pitch)
     ppt_payload = {
         "regId": reg_id,
@@ -260,9 +272,12 @@ def run_tests():
     sub_id = res['submission']['submission_id']
     assert sub_id.startswith("PPT-"), f"Unexpected submission_id: {sub_id}"
 
-    status, res, _ = http_req(f"{base_url}/api/ppt-submissions?round=round1")
+    status, _, _ = http_req(f"{base_url}/api/ppt-submissions?round=round1")
+    assert status == 401, f"Expected 401 for unauthenticated /api/ppt-submissions, got {status}"
+
+    status, res, _ = http_req(f"{base_url}/api/ppt-submissions?round=round1", headers={"Authorization": f"Bearer {admin_token}"})
     assert status == 200 and len(res.get('submissions', [])) > 0
-    print(f"✅ 20. PPT submission & retrieval verified: {sub_id} ({len(res['submissions'])} Round 1 submissions)")
+    print(f"✅ 20. PPT submission & auth-protected retrieval verified: {sub_id} ({len(res['submissions'])} Round 1 submissions)")
 
     print("\n🎉 ALL 20 VERIFICATION TESTS PASSED SUCCESSFULLY! 🎉\n")
 

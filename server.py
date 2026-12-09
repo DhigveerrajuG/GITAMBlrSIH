@@ -28,6 +28,7 @@ from typing import Dict, Any, Optional
 import db
 
 PORT = int(os.environ.get('PORT', 8000))
+ALLOWED_ORIGIN = os.environ.get('ALLOWED_ORIGIN', '*').strip() or '*'
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # High-Performance In-Memory Static Asset Cache with Gzip Compression
@@ -141,7 +142,7 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
         sys.stderr.write(f"[{datetime.now().strftime('%H:%M:%S')}] {args[0]} {args[1]} -> {args[2]}\n")
 
     def send_cors_headers(self):
-        self.send_header('Access-Control-Allow-Origin', '*')
+        self.send_header('Access-Control-Allow-Origin', ALLOWED_ORIGIN)
         self.send_header('Access-Control-Allow-Methods', 'GET, POST, PATCH, DELETE, OPTIONS')
         self.send_header('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Device-Id')
         self.send_header('Access-Control-Max-Age', '86400')
@@ -378,14 +379,29 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
             self.send_json(200, {"announcements": announcements, "count": len(announcements)})
             return
 
-        # Registered teams list
+        # Public non-PII registration status lookup
+        if path == '/api/registrations/check':
+            q = query.get('q', [''])[0].strip()
+            match = db.check_registration_public(q)
+            self.send_json(200, {"found": bool(match), "registration": match})
+            return
+
+        # Registered teams list (Organizer auth required)
         if path == '/api/registrations':
+            session = self.get_auth_session()
+            if not session:
+                self.send_error_json(401, "Authentication required to view registered teams.")
+                return
             registrations = db.list_registrations()
             self.send_json(200, {"registrations": registrations, "count": len(registrations)})
             return
 
-        # PPT submissions list
+        # PPT submissions list (Organizer auth required)
         if path == '/api/ppt-submissions':
+            session = self.get_auth_session()
+            if not session:
+                self.send_error_json(401, "Authentication required to view PPT submissions.")
+                return
             round_type = query.get('round', [''])[0].strip() or None
             submissions = db.list_ppt_submissions(round_type=round_type)
             self.send_json(200, {"submissions": submissions, "count": len(submissions)})

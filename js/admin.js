@@ -612,7 +612,7 @@ class AdminConsole {
         debounce = setTimeout(() => {
           this.activeFilter.search = searchInput.value.trim();
           this.refreshTickets();
-        }, 250);
+        }, 280);
       });
     }
   }

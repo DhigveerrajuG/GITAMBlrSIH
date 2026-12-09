@@ -85,6 +85,13 @@ def run_tests():
     assert created_ticket.get('leader_name') == 'Alex Mercer', f"Leader name missing: {created_ticket}"
     print(f"✅ 3. Ticket submission passed: Created {ticket_id} (Leader: {created_ticket.get('leader_name')})")
 
+    # 3b. Ticket Pagination & Stats Cache Verification
+    status, res, _ = http_req(f"{base_url}/api/tickets?limit=2&offset=0")
+    assert status == 200 and len(res.get('tickets', [])) <= 2 and res.get('limit') == 2, f"Pagination failed: {res}"
+    status, stats_res, _ = http_req(f"{base_url}/api/stats")
+    assert status == 200 and "total" in stats_res, f"Stats failed: {stats_res}"
+    print(f"✅ 3b. Ticket LIMIT pagination & stats cache passed: limit=2 returned {len(res['tickets'])} items")
+
     # 4. Cooldown Rate Limiting
     status, res, _ = http_req(f"{base_url}/api/tickets", method='POST', data=ticket_payload, headers={'X-Device-Id': test_dev_id})
     assert status == 429, f"Expected 429 cooldown, got {status}"

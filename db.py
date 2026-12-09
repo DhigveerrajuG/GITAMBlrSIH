@@ -540,13 +540,14 @@ def lookup_by_leader(leader_str: str) -> Optional[Dict[str, str]]:
 
 def list_tickets(status: Optional[str] = None, venue: Optional[str] = None, category: Optional[str] = None,
                  priority: Optional[str] = None, search: Optional[str] = None,
-                 limit: int = 100, offset: int = 0) -> List[Dict[str, Any]]:
-    """Query tickets with flexible filtering, sorting (most recent first), and LIMIT pagination."""
-    query = """SELECT id, ticket_id, timestamp, team_name, team_no, category, issue, venue,
-                      status, priority, remarks, last_updated, handled_by, handler_role,
-                      device_fingerprint, track, leader_name
-               FROM tickets WHERE 1=1"""
-    params = []
+                 limit: int = 150, offset: int = 0) -> List[Dict[str, Any]]:
+    """Query tickets with flexible filtering, sorting (most recent first), and pagination."""
+    query = (
+        "SELECT id, ticket_id, timestamp, team_name, team_no, category, issue, venue, "
+        "status, priority, remarks, last_updated, handled_by, handler_role, "
+        "device_fingerprint, track, leader_name FROM tickets WHERE 1=1"
+    )
+    params: List[Any] = []
 
     if status and status.lower() != 'all':
         query += " AND status = ?"
@@ -566,7 +567,7 @@ def list_tickets(status: Optional[str] = None, venue: Optional[str] = None, cate
         params.extend([term, term, term, term, term, term])
 
     query += " ORDER BY id DESC LIMIT ? OFFSET ?"
-    params.extend([max(1, min(int(limit), 1000)), max(0, int(offset))])
+    params.extend([max(1, min(int(limit), 500)), max(0, int(offset))])
 
     with get_connection() as conn:
         cursor = conn.cursor()

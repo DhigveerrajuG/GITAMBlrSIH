@@ -34,10 +34,14 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 STATIC_CACHE: Dict[str, Dict[str, Any]] = {}
 CACHE_LOCK = threading.Lock()
 
-# Short 3s TTL cache for /api/stats and /api/analytics/sla under high concurrency
-API_TTL_CACHE: Dict[str, Dict[str, Any]] = {}
-API_TTL_LOCK = threading.Lock()
-API_CACHE_TTL_SECONDS = 3.0
+# Short 3s TTL Cache for Aggregate Stats & SLA Metrics under 150+ Team Load
+METRICS_CACHE: Dict[str, Dict[str, Any]] = {}
+METRICS_LOCK = threading.Lock()
+METRICS_TTL_SECONDS = 3.0
+
+def invalidate_metrics_cache():
+    with METRICS_LOCK:
+        METRICS_CACHE.clear()
 
 def get_cached_asset(file_path: str, mime_type: str) -> Optional[Dict[str, Any]]:
     """Return in-memory cached static asset with pre-compressed gzip payload and ETag."""
@@ -145,15 +149,14 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
     def send_json(self, status: int, data: Any):
         raw_body = json.dumps(data).encode('utf-8')
         accept_encoding = self.headers.get('Accept-Encoding', '') if hasattr(self, 'headers') and self.headers else ''
-        can_gzip = 'gzip' in accept_encoding.lower() and len(raw_body) >= 256
+        can_gzip = 'gzip' in accept_encoding and len(raw_body) > 512
 
-        body = gzip.compress(raw_body, compresslevel=5) if can_gzip else raw_body
+        body = gzip.compress(raw_body, compresslevel=6) if can_gzip else raw_body
 
         self.send_response(status)
         self.send_header('Content-Type', 'application/json; charset=utf-8')
         if can_gzip:
             self.send_header('Content-Encoding', 'gzip')
-        self.send_header('Vary', 'Accept-Encoding')
         self.send_header('Content-Length', str(len(body)))
         self.send_cors_headers()
         self.end_headers()
@@ -272,14 +275,17 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
             category_param = query.get('category', [None])[0]
             priority_param = query.get('priority', [None])[0]
             search_param = query.get('search', [None])[0]
+
+            limit_param = query.get('limit', ['150'])[0]
+            offset_param = query.get('offset', ['0'])[0]
             try:
-                limit_param = int(query.get('limit', ['100'])[0])
+                limit_val = max(1, min(int(limit_param), 500))
             except ValueError:
-                limit_param = 100
+                limit_val = 150
             try:
-                offset_param = int(query.get('offset', ['0'])[0])
+                offset_val = max(0, int(offset_param))
             except ValueError:
-                offset_param = 0
+                offset_val = 0
 
             tickets = db.list_tickets(
                 status=status_param,
@@ -287,35 +293,35 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
                 category=category_param,
                 priority=priority_param,
                 search=search_param,
-                limit=limit_param,
-                offset=offset_param
+                limit=limit_val,
+                offset=offset_val
             )
-            self.send_json(200, {"tickets": tickets, "count": len(tickets)})
+            self.send_json(200, {"tickets": tickets, "count": len(tickets), "limit": limit_val, "offset": offset_val})
             return
 
-        # Aggregate metrics (3s TTL cached)
+        # Aggregate metrics (3s TTL cache)
         if path == '/api/stats':
-            now_mono = time.monotonic()
-            with API_TTL_LOCK:
-                cached = API_TTL_CACHE.get('stats')
-                if cached and (now_mono - cached['ts']) < API_CACHE_TTL_SECONDS:
+            now_ts = time.monotonic()
+            with METRICS_LOCK:
+                cached = METRICS_CACHE.get('stats')
+                if cached and (now_ts - cached['ts']) < METRICS_TTL_SECONDS:
                     self.send_json(200, cached['data'])
                     return
             stats = db.get_stats()
-            with API_TTL_LOCK:
-                API_TTL_CACHE['stats'] = {'ts': now_mono, 'data': stats}
+            with METRICS_LOCK:
+                METRICS_CACHE['stats'] = {'ts': now_ts, 'data': stats}
             self.send_json(200, stats)
             return
 
-        # Advanced SLA & Analytics Metrics (3s TTL cached)
+        # Advanced SLA & Analytics Metrics (3s TTL cache)
         if path == '/api/analytics/sla':
-            now_mono = time.monotonic()
-            with API_TTL_LOCK:
-                cached = API_TTL_CACHE.get('sla')
-                if cached and (now_mono - cached['ts']) < API_CACHE_TTL_SECONDS:
+            now_ts = time.monotonic()
+            with METRICS_LOCK:
+                cached = METRICS_CACHE.get('sla')
+                if cached and (now_ts - cached['ts']) < METRICS_TTL_SECONDS:
                     self.send_json(200, cached['data'])
                     return
-            tickets = db.list_tickets(limit=1000)
+            tickets = db.list_tickets(limit=500)
             total = len(tickets)
             pending = sum(1 for t in tickets if t.get('status') == 'Pending')
             ongoing = sum(1 for t in tickets if t.get('status') == 'Ongoing')
@@ -351,8 +357,8 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
                 "target_response_minutes": 5.0,
                 "target_resolution_minutes": 30.0
             }
-            with API_TTL_LOCK:
-                API_TTL_CACHE['sla'] = {'ts': time.monotonic(), 'data': sla_payload}
+            with METRICS_LOCK:
+                METRICS_CACHE['sla'] = {'ts': time.monotonic(), 'data': sla_payload}
             self.send_json(200, sla_payload)
             return
 
@@ -583,6 +589,7 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
                     track=track,
                     leader_name=leader_name
                 )
+                invalidate_metrics_cache()
                 # Broadcast live event
                 sse_manager.broadcast("ticket_created", ticket)
                 self.send_json(201, {"success": True, "ticket": ticket})
@@ -775,6 +782,7 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
                     self.send_error_json(404, f"Ticket {ticket_id} not found.")
                     return
 
+                invalidate_metrics_cache()
                 # Broadcast live update to all connected volunteer/organizer dashboards
                 sse_manager.broadcast("ticket_updated", updated)
                 self.send_json(200, {"success": True, "ticket": updated})

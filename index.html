@@ -27,7 +27,7 @@
 <body>
   <div class="app-shell portal-hub">
 
-    <!-- Navigation Bar (Mobile-Optimized & Non-Fixed) -->
+    <!-- Navigation Bar -->
     <header class="comp-navbar">
       <a href="index.html" class="comp-brand">
         <img src="images/sih_logo_transparent.png" alt="SIH Logo" class="comp-brand-logo" onerror="this.style.display='none'">
@@ -49,7 +49,7 @@
       </nav>
     </header>
 
-    <!-- Real-Time Announcement Ticker Bar (Clean, no flashing dots) -->
+    <!-- Announcement Ticker Bar -->
     <div class="live-broadcast-ticker" id="broadcastTicker">
       <div class="ticker-tag">
         <span>Arena Broadcast</span>
@@ -180,7 +180,7 @@
       </div>
     </section>
 
-    <!-- Section: Cash Prizes (Upto ₹50,000 for Hardware & Software) -->
+    <!-- Section: Cash Prizes & Tracks -->
     <section class="portal-section" id="prizesSection">
       <div class="portal-section-head">
         <span class="section-eyebrow">Rewards &amp; Pathway</span>
@@ -1333,22 +1333,6 @@
       window.print();
     }
 
-    // Connect to Server-Sent Events (SSE) for live broadcast updates
-    (function connectSSE() {
-      try {
-        const evtSource = new EventSource('/api/events');
-        evtSource.addEventListener('announcement_created', (e) => {
-          try {
-            const newAnn = JSON.parse(e.data);
-            const tickerEl = document.getElementById('tickerMessage');
-            if (tickerEl) tickerEl.textContent = newAnn.title + ': ' + newAnn.message;
-            if (window.ui && window.ui.toast) {
-              window.ui.toast('New Announcement: ' + newAnn.title, 'info');
-            }
-          } catch (err) {}
-        });
-      } catch (err) {}
-    })();
 
     function scrollMoments(direction) {
       const strip = document.getElementById('momentsStrip');

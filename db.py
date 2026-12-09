@@ -188,7 +188,7 @@ def init_db():
         """)
         cursor.execute("CREATE INDEX IF NOT EXISTS idx_announcements_timestamp ON announcements(timestamp);")
 
-        # PPT Submissions table (Round 1 Idea PPT & Final Top 50 Pitch PPT)
+        # PPT Submissions table (Round 1 Idea PPT & Final Pitch PPT)
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS ppt_submissions (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -850,7 +850,7 @@ def create_announcement(title: str, message: str, category: str = 'General', pri
         }
 
 def create_ppt_submission(reg_id: str, team_name: str, round_type: str, ppt_link: str, remarks: str = '') -> Dict[str, Any]:
-    """Store a Round 1 Idea PPT or Final Top 50 Pitch PPT submission."""
+    """Store a Round 1 Idea PPT or Final Pitch PPT submission."""
     with get_connection() as conn:
         cursor = conn.cursor()
         now = datetime.now(timezone.utc).isoformat()
@@ -872,7 +872,7 @@ def create_ppt_submission(reg_id: str, team_name: str, round_type: str, ppt_link
         }
 
 def list_ppt_submissions(round_type: Optional[str] = None, limit: int = 5000) -> List[Dict[str, Any]]:
-    """List submitted PPTs, optionally filtered by round_type ('round1' or 'final_top50')."""
+    """List submitted PPTs, optionally filtered by round_type ('round1' or 'final_pitch')."""
     with get_connection() as conn:
         cursor = conn.cursor()
         if round_type:

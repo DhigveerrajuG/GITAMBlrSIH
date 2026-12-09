@@ -1550,17 +1550,6 @@
   justify-content: center;
 }
 
-.pathway-callout {
-  background: var(--bg-subtle);
-  border: 1.5px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  padding: 24px 28px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-}
 
 .pathway-eyebrow {
   font-family: var(--font-mono);
@@ -1572,21 +1561,7 @@
   margin-bottom: 4px;
 }
 
-.pathway-title {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: var(--text-main);
-  margin-bottom: 6px;
-}
 
-.pathway-desc {
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-  line-height: 1.55;
-  margin: 0;
-  max-width: 720px;
-}
 
 .mandate-banner {
   background: #FFFFFF;
@@ -1974,7 +1949,6 @@
 /* ==========================================================================
    Semantic Classes for Banners, Forms & Modals (Zero Inline Styles)
    ========================================================================== */
-.gov-ps-copy { max-width: 680px; }
 .gov-ps-eyebrow {
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -2027,7 +2001,6 @@
 .btn-pathway-cta { font-weight: 700; }
 
 .ppt-head { margin-bottom: 18px; }
-.ppt-form-actions { display: flex; justify-content: flex-end; margin-top: 10px; }
 .ppt-success-wrap { text-align: center; padding: 20px 10px; }
 .ppt-success-title {
   font-family: var(--font-display);
@@ -2046,15 +2019,6 @@
   color: var(--text-main);
   margin-bottom: 16px;
 }
-.reg-step-head-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-}
-.reg-step-hint { font-size: 0.8rem; color: var(--text-muted); }
-.reg-helper-text { font-size: 0.75rem; color: var(--text-muted); display: block; margin-top: 4px; }
-.reg-inline-link { color: var(--primary-green); font-weight: 700; }
 .reg-actions-end { display: flex; justify-content: flex-end; margin-top: 10px; }
 .reg-actions-between { display: flex; justify-content: space-between; margin-top: 16px; gap: 10px; flex-wrap: wrap; }
 .reg-ownership-note {
@@ -2066,14 +2030,6 @@
   color: var(--text-secondary);
 }
 .btn-reg-submit { font-weight: 700; padding: 12px 24px; }
-.reg-confirm-title {
-  font-family: var(--font-display);
-  font-size: 1.45rem;
-  font-weight: 800;
-  color: var(--primary-green);
-  margin-bottom: 6px;
-}
-.reg-confirm-desc { font-size: 0.94rem; color: var(--text-secondary); max-width: 520px; margin: 0 auto 14px; }
 .reg-id-label {
   font-size: 0.72rem;
   text-transform: uppercase;
@@ -2081,8 +2037,6 @@
   font-weight: 700;
   display: block;
 }
-.reg-confirm-sub { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 22px; }
-.reg-confirm-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
 .btn-whatsapp-share {
   background: #25D366;
   color: #FFFFFF;
@@ -2094,34 +2048,7 @@
   text-decoration: none;
 }
 
-.member-row-card {
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  padding: 14px;
-  margin-bottom: 12px;
-}
-.member-row-title { font-weight: 700; font-size: 0.84rem; color: var(--primary-green); margin-bottom: 8px; }
-.member-row-grid { margin-bottom: 8px; }
-.member-row-label { font-size: 0.78rem; }
-.member-row-subgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-.modal-backdrop-panel {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.65);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  z-index: 9999;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  padding-bottom: max(16px, env(safe-area-inset-bottom));
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
-}
 .modal-card {
   background: #FFFFFF;
   border-radius: var(--radius-lg);
@@ -2149,25 +2076,7 @@
   margin: 0;
 }
 .modal-sub { font-size: 0.76rem; color: var(--text-muted); margin: 0; }
-.modal-close-btn {
-  background: none;
-  border: none;
-  font-size: 1.5rem;
-  cursor: pointer;
-  color: var(--text-muted);
-  line-height: 1;
-  min-width: 44px;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  touch-action: manipulation;
-}
 .modal-body { padding: 20px; }
-.modal-search-row { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
-.modal-search-input { flex: 1 1 220px; }
-.modal-search-btn { padding: 0 20px; font-weight: 700; white-space: nowrap; min-height: 48px; touch-action: manipulation; }
-.modal-result-box { min-height: 90px; }
 .modal-empty-msg { text-align: center; color: var(--text-muted); padding: 24px 10px; font-size: 0.88rem; }
 .modal-err-msg { color: #DC2626; text-align: center; padding: 14px; font-weight: 600; }
 .lookup-card-ok { background: #F0FDF4; border: 1.5px solid #86EFAC; border-radius: var(--radius-md); padding: 18px 20px; }

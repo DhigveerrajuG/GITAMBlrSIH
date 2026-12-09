@@ -41,7 +41,7 @@
         <ul class="comp-nav-links">
           <li><a href="#prizesSection" class="comp-nav-link">Prizes</a></li>
           <li><a href="#momentsSection" class="comp-nav-link">Moments</a></li>
-          <li><a href="#scheduleSection" class="comp-nav-link">Schedule</a></li>
+          <li id="navScheduleItem" style="display: none;"><a href="#scheduleSection" class="comp-nav-link">Schedule</a></li>
           <li><a href="#registerSection" class="comp-nav-link" id="navRegLink">Registration</a></li>
           <li id="navHelpdeskItem" style="display: none;"><a href="report.html" class="comp-nav-link">Helpdesk</a></li>
           <li><a href="#faqSection" class="comp-nav-link">FAQ</a></li>
@@ -412,7 +412,7 @@
     </section>
 
 <!-- Section: 24-Hour Hackathon Schedule & Milestones -->
-    <section class="portal-section" id="scheduleSection">
+    <section class="portal-section" id="scheduleSection" style="display: none;">
       <div class="portal-section-head">
         <span class="section-eyebrow">Campus Roadmap</span>
         <h2 class="section-heading">24-Hour Continuous Hackathon Timeline</h2>
@@ -514,15 +514,11 @@
           </div>
         </form>
 
-        <div id="pptSuccessCard" style="display: none; text-align: center; padding: 20px 10px;">
-          <span style="display: inline-block; background: #DCFCE7; color: #166534; font-weight: 700; font-size: 0.76rem; padding: 4px 12px; border-radius: var(--radius-full); margin-bottom: 10px;">
-            PPT Submission Recorded
-          </span>
-          <h4 style="font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; color: var(--primary-green); margin-bottom: 6px;">
-            Your Presentation Has Been Submitted!
-          </h4>
-          <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 12px;">
-            Submission Reference ID: <strong id="confirmedPptId" style="font-family: var(--font-mono); color: var(--text-main);">PPT-000000</strong>
+        <div id="pptSuccessCard" class="ppt-success-wrap" style="display: none;">
+          <span class="status-pill status-pill--live">PPT Submission Recorded</span>
+          <h4 class="ppt-success-title" style="margin-top: 10px;">Your Presentation Has Been Submitted!</h4>
+          <p class="ppt-success-sub">
+            Submission Reference ID: <strong id="confirmedPptId" class="ppt-ref-code">PPT-000000</strong>
           </p>
         </div>
       </div>
@@ -836,6 +832,8 @@
 
   </div>
 
+  <button type="button" id="backToTopBtn" class="back-to-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Back to top">&uarr;</button>
+
   <script src="js/config.js"></script>
   <script src="js/ui-fx.js"></script>
   <script>
@@ -859,11 +857,11 @@
       if (!resultContainer) return;
 
       if (!q) {
-        resultContainer.innerHTML = '<div style="color: #DC2626; text-align: center; padding: 14px; font-weight: 600;">Please enter a Team Name, Leader Phone, or Roll number to search.</div>';
+        resultContainer.innerHTML = '<div class="modal-err-msg">Please enter a Team Name, Leader Phone, or Roll number to search.</div>';
         return;
       }
 
-      resultContainer.innerHTML = '<div style="text-align: center; padding: 20px; color: var(--text-muted);">Searching verified campus registrations...</div>';
+      resultContainer.innerHTML = '<div class="modal-empty-msg">Searching verified campus registrations...</div>';
 
       try {
         const res = await fetch('/api/registrations');
@@ -884,39 +882,31 @@
 
         if (match) {
           resultContainer.innerHTML = `
-            <div style="background: #F0FDF4; border: 1.5px solid #86EFAC; border-radius: var(--radius-md); padding: 18px 20px;">
-              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; gap: 10px; flex-wrap: wrap;">
+            <div class="lookup-card-ok">
+              <div class="lookup-card-head">
                 <div>
-                  <span style="background: #DCFCE7; color: #15803D; font-weight: 700; font-size: 0.72rem; padding: 3px 8px; border-radius: var(--radius-sm); text-transform: uppercase; letter-spacing: 0.05em;">
-                    Registration Confirmed
-                  </span>
-                  <h4 style="font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; color: #166534; margin: 6px 0 2px;">
-                    ${match.team_name}
-                  </h4>
-                  <div style="font-size: 0.8rem; color: #15803D; font-weight: 600;">
+                  <span class="status-pill status-pill--live">Registration Confirmed</span>
+                  <h4 class="lookup-team-title">${match.team_name}</h4>
+                  <div class="lookup-team-meta">
                     ${match.dept || 'Engineering'} &bull; ${match.leader_year || '3rd Year'} &bull; GITAM Bengaluru
                   </div>
                 </div>
-                <div style="text-align: right;">
-                  <span style="font-family: var(--font-mono); font-size: 0.94rem; font-weight: 800; color: var(--primary-green); background: #FFFFFF; padding: 4px 10px; border-radius: var(--radius-sm); border: 1px solid #86EFAC; display: inline-block;">
-                    ${match.reg_id || 'SIH27-CONFIRMED'}
-                  </span>
+                <div>
+                  <span class="lookup-id-badge">${match.reg_id || 'SIH27-CONFIRMED'}</span>
                 </div>
               </div>
 
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.82rem; background: #FFFFFF; padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid #BBF7D0; margin-bottom: 14px;">
+              <div class="lookup-details-grid">
                 <div><strong>Track:</strong> ${match.track || 'Hardware / Software'}</div>
                 <div><strong>Team Leader:</strong> ${match.leader_name}</div>
                 <div><strong>Total Members:</strong> ${match.member_count || 6} Members</div>
                 <div><strong>Roll No:</strong> ${match.leader_roll || 'N/A'}</div>
-                <div style="grid-column: 1 / -1;"><strong>Problem Statement:</strong> ${match.problem_title || 'Government SIH Challenge'}</div>
+                <div class="lookup-full-row"><strong>Problem Statement:</strong> ${match.problem_title || 'Government SIH Challenge'}</div>
               </div>
 
-              <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
-                <span style="font-size: 0.76rem; color: #166534;">
-                  Status: Approved for Campus Evaluation Round
-                </span>
-                <button type="button" onclick="window.print()" class="btn btn-outline btn-sm" style="font-weight: 700; background: #FFFFFF;">
+              <div class="lookup-card-foot">
+                <span class="lookup-status-note">Status: Approved for Campus Evaluation Round</span>
+                <button type="button" onclick="window.print()" class="btn btn-outline btn-sm lookup-print-btn">
                   Print Confirmation Slip
                 </button>
               </div>
@@ -924,22 +914,19 @@
           `;
         } else {
           resultContainer.innerHTML = `
-            <div style="background: #FEF2F2; border: 1.5px solid #FECACA; border-radius: var(--radius-md); padding: 18px 20px; text-align: center;">
-              <div style="font-size: 1.4rem; margin-bottom: 6px;"></div>
-              <h4 style="font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: #991B1B; margin-bottom: 6px;">
-                No Registered Team Found
-              </h4>
-              <p style="font-size: 0.84rem; color: #7F1D1D; margin: 0 0 14px;">
+            <div class="lookup-card-err">
+              <h4 class="lookup-err-title">No Registered Team Found</h4>
+              <p class="lookup-err-desc">
                 We could not find any active team matching "<strong>${q}</strong>". Please check for typos or register your team below.
               </p>
-              <a href="#registerSection" onclick="toggleStatusLookupModal(false)" class="btn btn-primary btn-sm" style="font-weight: 700;">
+              <a href="#registerSection" onclick="toggleStatusLookupModal(false)" class="btn btn-primary btn-sm btn-pathway-cta">
                 Register Team Now &rarr;
               </a>
             </div>
           `;
         }
       } catch (err) {
-        resultContainer.innerHTML = '<div style="color: #DC2626; text-align: center; padding: 14px;">Error checking registration status. Please try again.</div>';
+        resultContainer.innerHTML = '<div class="modal-err-msg">Error checking registration status. Please try again.</div>';
       }
     }
 
@@ -1010,6 +997,10 @@
 
       // Status lookup button is visible once registrations open (hidden in pre_launch)
       const btnCheckReg = document.getElementById('btnCheckRegStatus');
+      const schedSec = document.getElementById('scheduleSection');
+      const navSched = document.getElementById('navScheduleItem');
+      if (schedSec) schedSec.style.display = (phase === 'pre_launch') ? 'none' : 'block';
+      if (navSched) navSched.style.display = (phase === 'pre_launch') ? 'none' : '';
       if (btnCheckReg) btnCheckReg.style.display = (phase === 'pre_launch') ? 'none' : 'inline-flex';
 
       // Phase-aware top broadcast ticker action button
@@ -1448,6 +1439,15 @@
       }, { rootMargin: '-30% 0px -55% 0px', threshold: 0.01 });
 
       sections.forEach(sec => obs.observe(sec));
+    })();
+
+    // Back to Top Floating Button Visibility
+    (function initBackToTop() {
+      const btn = document.getElementById('backToTopBtn');
+      if (!btn) return;
+      const toggle = () => btn.classList.toggle('is-visible', window.scrollY > 500);
+      window.addEventListener('scroll', toggle, { passive: true });
+      toggle();
     })();
 
     // PWA Service Worker Registration for Offline Resilience

@@ -302,14 +302,6 @@ class AdminConsole {
           ${window.ui.escapeHtml(t.issue)}
         </div>
 
-        ${t.photo ? `
-          <div style="margin-top: 8px;">
-            <button type="button" class="btn btn-outline btn-sm btn-view-photo" data-photo="${t.photo}" data-id="${t.ticket_id}" style="display:inline-flex; align-items:center; gap:6px; padding:3px 10px; font-size:0.78rem;">
-              View Attached Photo
-            </button>
-          </div>
-        ` : ''}
-
         ${t.remarks ? `
           <div class="ticket-row-remarks">
             <span>Note:</span> <span>${window.ui.escapeHtml(t.remarks)}</span>
@@ -371,19 +363,6 @@ class AdminConsole {
     container.querySelectorAll('.btn-details').forEach(btn => {
       btn.addEventListener('click', () => {
         this.openResolutionModal(btn.dataset.id);
-      });
-    });
-
-    container.querySelectorAll('.btn-view-photo').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const photo = btn.getAttribute('data-photo');
-        const id = btn.getAttribute('data-id');
-        const img = document.getElementById('photoModalImg');
-        const title = document.getElementById('photoModalTitle');
-        if (img) img.src = photo;
-        if (title) title.textContent = `Attached Photo (#${id})`;
-        window.ui.openModal('photoViewModal');
       });
     });
   }
@@ -633,7 +612,7 @@ class AdminConsole {
         debounce = setTimeout(() => {
           this.activeFilter.search = searchInput.value.trim();
           this.refreshTickets();
-        }, 250);
+        }, 280);
       });
     }
   }

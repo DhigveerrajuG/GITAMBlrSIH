@@ -34,6 +34,15 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 STATIC_CACHE: Dict[str, Dict[str, Any]] = {}
 CACHE_LOCK = threading.Lock()
 
+# Short 3s TTL Cache for Aggregate Stats & SLA Metrics under 150+ Team Load
+METRICS_CACHE: Dict[str, Dict[str, Any]] = {}
+METRICS_LOCK = threading.Lock()
+METRICS_TTL_SECONDS = 3.0
+
+def invalidate_metrics_cache():
+    with METRICS_LOCK:
+        METRICS_CACHE.clear()
+
 def get_cached_asset(file_path: str, mime_type: str) -> Optional[Dict[str, Any]]:
     """Return in-memory cached static asset with pre-compressed gzip payload and ETag."""
     try:
@@ -140,7 +149,7 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
     def send_json(self, status: int, data: Any):
         raw_body = json.dumps(data).encode('utf-8')
         accept_encoding = self.headers.get('Accept-Encoding', '') if hasattr(self, 'headers') and self.headers else ''
-        can_gzip = 'gzip' in accept_encoding and len(raw_body) > 1024
+        can_gzip = 'gzip' in accept_encoding and len(raw_body) > 512
 
         body = gzip.compress(raw_body, compresslevel=6) if can_gzip else raw_body
 
@@ -267,25 +276,52 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
             priority_param = query.get('priority', [None])[0]
             search_param = query.get('search', [None])[0]
 
+            limit_param = query.get('limit', ['150'])[0]
+            offset_param = query.get('offset', ['0'])[0]
+            try:
+                limit_val = max(1, min(int(limit_param), 500))
+            except ValueError:
+                limit_val = 150
+            try:
+                offset_val = max(0, int(offset_param))
+            except ValueError:
+                offset_val = 0
+
             tickets = db.list_tickets(
                 status=status_param,
                 venue=venue_param,
                 category=category_param,
                 priority=priority_param,
-                search=search_param
+                search=search_param,
+                limit=limit_val,
+                offset=offset_val
             )
-            self.send_json(200, {"tickets": tickets, "count": len(tickets)})
+            self.send_json(200, {"tickets": tickets, "count": len(tickets), "limit": limit_val, "offset": offset_val})
             return
 
-        # Aggregate metrics
+        # Aggregate metrics (3s TTL cache)
         if path == '/api/stats':
+            now_ts = time.monotonic()
+            with METRICS_LOCK:
+                cached = METRICS_CACHE.get('stats')
+                if cached and (now_ts - cached['ts']) < METRICS_TTL_SECONDS:
+                    self.send_json(200, cached['data'])
+                    return
             stats = db.get_stats()
+            with METRICS_LOCK:
+                METRICS_CACHE['stats'] = {'ts': now_ts, 'data': stats}
             self.send_json(200, stats)
             return
 
-        # Advanced SLA & Analytics Metrics
+        # Advanced SLA & Analytics Metrics (3s TTL cache)
         if path == '/api/analytics/sla':
-            tickets = db.list_tickets()
+            now_ts = time.monotonic()
+            with METRICS_LOCK:
+                cached = METRICS_CACHE.get('sla')
+                if cached and (now_ts - cached['ts']) < METRICS_TTL_SECONDS:
+                    self.send_json(200, cached['data'])
+                    return
+            tickets = db.list_tickets(limit=500)
             total = len(tickets)
             pending = sum(1 for t in tickets if t.get('status') == 'Pending')
             ongoing = sum(1 for t in tickets if t.get('status') == 'Ongoing')
@@ -310,7 +346,7 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
             compliant = sum(1 for r in resolution_times if r <= 30.0)
             sla_pct = round((compliant / len(resolution_times)) * 100, 1) if resolution_times else 100.0
 
-            self.send_json(200, {
+            sla_payload = {
                 "total_tickets": total,
                 "pending": pending,
                 "ongoing": ongoing,
@@ -320,7 +356,10 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
                 "sla_compliance_pct": sla_pct,
                 "target_response_minutes": 5.0,
                 "target_resolution_minutes": 30.0
-            })
+            }
+            with METRICS_LOCK:
+                METRICS_CACHE['sla'] = {'ts': time.monotonic(), 'data': sla_payload}
+            self.send_json(200, sla_payload)
             return
 
         # Venue Heatmap Analytics
@@ -383,7 +422,7 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
             writer = csv.writer(output)
             writer.writerow([
                 "Ticket ID", "Timestamp", "Team Name", "Table", "Team Leader", "Venue",
-                "Category", "Priority", "Status", "Issue", "Has Photo", "Handled By",
+                "Category", "Priority", "Status", "Issue", "Handled By",
                 "Handler Role", "Remarks", "Last Updated"
             ])
             for t in tickets:
@@ -398,7 +437,6 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
                     t.get('priority', ''),
                     t.get('status', ''),
                     t.get('issue', ''),
-                    'Yes' if t.get('photo') else 'No',
                     t.get('handled_by', ''),
                     t.get('handler_role', ''),
                     t.get('remarks', ''),
@@ -534,10 +572,6 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
             venue = (body.get('venue', '')).strip()[:100]
             priority = body.get('priority', 'Normal')
             track = body.get('track', 'general')
-            photo = (body.get('photo', '')).strip()
-            # Safety limit for photo data (max 2MB base64)
-            if len(photo) > 2 * 1024 * 1024:
-                photo = photo[:2 * 1024 * 1024]
 
             if not team_name or not team_no or not category or not issue or not venue:
                 self.send_error_json(400, "Missing required fields: teamName, teamNo, category, issue, and venue are mandatory.")
@@ -553,9 +587,9 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
                     priority=priority,
                     device_id=rate_key,
                     track=track,
-                    leader_name=leader_name,
-                    photo=photo
+                    leader_name=leader_name
                 )
+                invalidate_metrics_cache()
                 # Broadcast live event
                 sse_manager.broadcast("ticket_created", ticket)
                 self.send_json(201, {"success": True, "ticket": ticket})
@@ -748,6 +782,7 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
                     self.send_error_json(404, f"Ticket {ticket_id} not found.")
                     return
 
+                invalidate_metrics_cache()
                 # Broadcast live update to all connected volunteer/organizer dashboards
                 sse_manager.broadcast("ticket_updated", updated)
                 self.send_json(200, {"success": True, "ticket": updated})

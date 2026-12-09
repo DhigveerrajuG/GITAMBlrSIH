@@ -404,8 +404,8 @@ KNOWN_TEAMS_MAP = {
     # "1": {"team_name": "Team Name", "leader_name": "Leader Name", "venue": "Main Arena — Hall A"},
 }
 
-def create_ticket(team_name: str, team_no: str, category: str, issue: str, venue: str, priority: str = 'Normal', device_id: str = '', track: str = 'software', leader_name: str = '', photo: str = '') -> Dict[str, Any]:
-    """Insert a new ticket with track, leader, and photo awareness."""
+def create_ticket(team_name: str, team_no: str, category: str, issue: str, venue: str, priority: str = 'Normal', device_id: str = '', track: str = 'software', leader_name: str = '') -> Dict[str, Any]:
+    """Insert a new ticket with track and leader awareness."""
     ticket_id = get_next_ticket_id()
     now_iso = datetime.now(timezone.utc).isoformat()
 
@@ -422,10 +422,10 @@ def create_ticket(team_name: str, team_no: str, category: str, issue: str, venue
         cursor.execute("""
             INSERT INTO tickets (
                 ticket_id, timestamp, team_name, team_no, category, issue, venue,
-                status, priority, remarks, last_updated, handled_by, handler_role, device_fingerprint, track, leader_name, photo
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, 'Pending', ?, '', ?, '', '', ?, ?, ?, ?)
+                status, priority, remarks, last_updated, handled_by, handler_role, device_fingerprint, track, leader_name
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, 'Pending', ?, '', ?, '', '', ?, ?, ?)
         """, (ticket_id, now_iso, team_name.strip(), team_no.strip(), category.strip(),
-              issue.strip(), venue.strip(), priority, now_iso, device_id, track, leader_name.strip(), photo.strip()))
+              issue.strip(), venue.strip(), priority, now_iso, device_id, track, leader_name.strip()))
         conn.commit()
 
     if device_id:
@@ -539,10 +539,15 @@ def lookup_by_leader(leader_str: str) -> Optional[Dict[str, str]]:
     return None
 
 def list_tickets(status: Optional[str] = None, venue: Optional[str] = None, category: Optional[str] = None,
-                 priority: Optional[str] = None, search: Optional[str] = None) -> List[Dict[str, Any]]:
-    """Query tickets with flexible filtering and sorting (most recent first)."""
-    query = "SELECT * FROM tickets WHERE 1=1"
-    params = []
+                 priority: Optional[str] = None, search: Optional[str] = None,
+                 limit: int = 150, offset: int = 0) -> List[Dict[str, Any]]:
+    """Query tickets with flexible filtering, sorting (most recent first), and pagination."""
+    query = (
+        "SELECT id, ticket_id, timestamp, team_name, team_no, category, issue, venue, "
+        "status, priority, remarks, last_updated, handled_by, handler_role, "
+        "device_fingerprint, track, leader_name FROM tickets WHERE 1=1"
+    )
+    params: List[Any] = []
 
     if status and status.lower() != 'all':
         query += " AND status = ?"
@@ -561,7 +566,8 @@ def list_tickets(status: Optional[str] = None, venue: Optional[str] = None, cate
         query += " AND (ticket_id LIKE ? OR team_name LIKE ? OR team_no LIKE ? OR issue LIKE ? OR remarks LIKE ? OR handled_by LIKE ?)"
         params.extend([term, term, term, term, term, term])
 
-    query += " ORDER BY id DESC"
+    query += " ORDER BY id DESC LIMIT ? OFFSET ?"
+    params.extend([max(1, min(int(limit), 500)), max(0, int(offset))])
 
     with get_connection() as conn:
         cursor = conn.cursor()

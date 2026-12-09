@@ -109,22 +109,6 @@
           <textarea id="issue" class="form-textarea" rows="3" placeholder="Briefly describe the problem..." required></textarea>
         </div>
 
-        <!-- Optional Photo or Screenshot Attachment -->
-        <div class="form-group" style="margin-bottom: 22px;">
-          <label class="form-label" for="photoInput">
-            Photo or Screenshot <span style="font-size:0.8rem; font-weight:normal; color:var(--text-muted);">(Optional — damaged socket, component error, or Wi-Fi screen)</span>
-          </label>
-          <input type="file" id="photoInput" accept="image/*" class="form-input" style="padding: 9px 12px; font-size: 0.88rem; cursor: pointer;">
-          <div id="photoPreviewContainer" style="display:none; margin-top: 10px; align-items: center; gap: 12px; padding: 10px 14px; background: var(--bg-subtle); border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
-            <img id="photoPreviewImg" src="" alt="Issue Preview" style="width: 54px; height: 54px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
-            <div style="flex: 1; min-width: 0;">
-              <div id="photoPreviewName" style="font-size: 0.82rem; font-weight: 600; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></div>
-              <div id="photoPreviewSize" style="font-size: 0.74rem; color: var(--text-muted);"></div>
-            </div>
-            <button type="button" id="btnRemovePhoto" class="btn btn-outline btn-sm" style="padding: 4px 10px; font-size: 0.78rem;">Remove</button>
-          </div>
-        </div>
-
         <!-- Submit Button -->
         <button type="submit" class="btn btn-primary" id="submitTicketBtn" style="width:100%; margin-top:12px; min-height:48px; font-size:1.02rem; font-weight:600;">Submit Request</button>
 

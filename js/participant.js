@@ -16,7 +16,6 @@ class ParticipantPortal {
     this.restoreSavedData();
     this.bindAutofill();
     this.bindResetButton();
-    this.bindPhotoInput();
     this.bindForm();
     this.bindScrollToForm();
     this.checkCooldown();
@@ -355,7 +354,7 @@ class ParticipantPortal {
         performTableLookup(e.target.value);
       } else {
         clearTimeout(this.autofillDebounce);
-        this.autofillDebounce = setTimeout(() => performTableLookup(e.target.value), 200);
+        this.autofillDebounce = setTimeout(() => performTableLookup(e.target.value), 280);
       }
     });
 
@@ -372,7 +371,7 @@ class ParticipantPortal {
         performTeamLookup(e.target.value);
       } else {
         clearTimeout(this.autofillDebounce);
-        this.autofillDebounce = setTimeout(() => performTeamLookup(e.target.value), 200);
+        this.autofillDebounce = setTimeout(() => performTeamLookup(e.target.value), 280);
       }
     });
 
@@ -390,7 +389,7 @@ class ParticipantPortal {
           performLeaderLookup(e.target.value);
         } else {
           clearTimeout(this.autofillDebounce);
-          this.autofillDebounce = setTimeout(() => performLeaderLookup(e.target.value), 200);
+          this.autofillDebounce = setTimeout(() => performLeaderLookup(e.target.value), 280);
         }
       });
 
@@ -410,7 +409,6 @@ class ParticipantPortal {
 
     resetBtn.addEventListener('click', () => {
       form.reset();
-      this.clearPhoto();
       if (notice) notice.style.display = 'none';
       if (successCard) successCard.style.display = 'none';
 
@@ -422,87 +420,6 @@ class ParticipantPortal {
       window.ui.showToast('Form cleared.', 'info');
       document.getElementById('teamNo')?.focus();
     });
-  }
-
-  bindPhotoInput() {
-    const input = document.getElementById('photoInput');
-    const previewContainer = document.getElementById('photoPreviewContainer');
-    const previewImg = document.getElementById('photoPreviewImg');
-    const previewName = document.getElementById('photoPreviewName');
-    const previewSize = document.getElementById('photoPreviewSize');
-    const removeBtn = document.getElementById('btnRemovePhoto');
-
-    this.currentPhotoData = '';
-    if (!input) return;
-
-    input.addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) {
-        this.clearPhoto();
-        return;
-      }
-
-      if (!file.type.startsWith('image/')) {
-        window.ui.showToast('Please select an image file (PNG/JPEG).', 'error');
-        this.clearPhoto();
-        return;
-      }
-
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const maxDim = 800;
-          let width = img.width;
-          let height = img.height;
-
-          if (width > maxDim || height > maxDim) {
-            if (width > height) {
-              height = Math.round((height * maxDim) / width);
-              width = maxDim;
-            } else {
-              width = Math.round((width * maxDim) / height);
-              height = maxDim;
-            }
-          }
-
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, width, height);
-
-          const compressed = canvas.toDataURL('image/jpeg', 0.75);
-          this.currentPhotoData = compressed;
-
-          if (previewImg) previewImg.src = compressed;
-          if (previewName) previewName.textContent = file.name;
-          if (previewSize) {
-            const kb = Math.round((compressed.length * 0.75) / 1024);
-            previewSize.textContent = `${kb} KB (Ready to upload)`;
-          }
-          if (previewContainer) previewContainer.style.display = 'flex';
-        };
-        img.src = event.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    if (removeBtn) {
-      removeBtn.addEventListener('click', () => {
-        this.clearPhoto();
-      });
-    }
-  }
-
-  clearPhoto() {
-    this.currentPhotoData = '';
-    const input = document.getElementById('photoInput');
-    const previewContainer = document.getElementById('photoPreviewContainer');
-    const previewImg = document.getElementById('photoPreviewImg');
-    if (input) input.value = '';
-    if (previewImg) previewImg.src = '';
-    if (previewContainer) previewContainer.style.display = 'none';
   }
 
   restoreSavedData() {
@@ -648,15 +565,13 @@ class ParticipantPortal {
           venue,
           category,
           issue,
-          photo: this.currentPhotoData || '',
           track: 'general'
         });
 
         window.ui.showToast(`Request submitted! Ticket: ${res.ticket.ticket_id}`, 'success');
         if (window.sound) window.sound.playSuccess();
 
-        // Clear photo & issue description
-        this.clearPhoto();
+        // Clear issue description
         document.getElementById('issue').value = '';
 
         this.activeTicketId = res.ticket.ticket_id;

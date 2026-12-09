@@ -85,24 +85,6 @@ def run_tests():
     assert created_ticket.get('leader_name') == 'Alex Mercer', f"Leader name missing: {created_ticket}"
     print(f"✅ 3. Ticket submission passed: Created {ticket_id} (Leader: {created_ticket.get('leader_name')})")
 
-    # 3b. Ticket Submission with Photo Attachment
-    test_dev_id_photo = f"test-device-photo-{int(time.time() * 1000)}"
-    fake_photo_data = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP"
-    photo_ticket_payload = {
-        "teamName": "ByteForce",
-        "teamNo": "Table 2",
-        "leaderName": "Priya Patel",
-        "category": "Power & Electricity",
-        "issue": "Damaged power strip with sparked socket",
-        "venue": "Main Arena — Hall A",
-        "photo": fake_photo_data,
-        "deviceId": test_dev_id_photo
-    }
-    status, res, _ = http_req(f"{base_url}/api/tickets", method='POST', data=photo_ticket_payload, headers={'X-Device-Id': test_dev_id_photo})
-    assert status == 201, f"Photo ticket submission failed: {res}"
-    assert res['ticket'].get('photo') == fake_photo_data, "Photo not saved in ticket"
-    print(f"✅ 3b. Photo attachment ticket submission passed: Created {res['ticket']['ticket_id']} with photo")
-
     # 4. Cooldown Rate Limiting
     status, res, _ = http_req(f"{base_url}/api/tickets", method='POST', data=ticket_payload, headers={'X-Device-Id': test_dev_id})
     assert status == 429, f"Expected 429 cooldown, got {status}"

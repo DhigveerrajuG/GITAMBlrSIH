@@ -258,7 +258,7 @@ def run_tests():
     assert status == 200 and "avg_response_minutes" in res
     print(f"✅ 19. SLA & Analytics metrics verified: {res['sla_compliance_pct']}% SLA compliance")
 
-    # 20. PPT Submission API (Round 1 & Final Top 50)
+    # 20. PPT Submission API (Round 1 & Final Pitch)
     ppt_payload = {
         "regId": reg_id,
         "teamName": "ByteCrafters Test",

@@ -601,7 +601,7 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
                 self.send_error_json(500, f"Registration failed: {str(e)}")
             return
 
-        # PPT Submission (Round 1 Idea PPT & Final Top 50 Pitch PPT)
+        # PPT Submission (Round 1 Idea PPT & Final Pitch PPT)
         if path == '/api/ppt-submit':
             reg_id = (body.get('regId') or body.get('reg_id', '')).strip()[:40]
             team_name = (body.get('teamName') or body.get('team_name', '')).strip()[:100]
@@ -609,8 +609,8 @@ class SupportDeskHandler(BaseHTTPRequestHandler):
             ppt_link = (body.get('pptLink') or body.get('ppt_link', '')).strip()[:400]
             remarks = (body.get('remarks', '')).strip()[:500]
 
-            if round_type not in ('round1', 'final_top50'):
-                self.send_error_json(400, "Invalid roundType. Must be 'round1' or 'final_top50'.")
+            if round_type not in ('round1', 'final_pitch'):
+                self.send_error_json(400, "Invalid roundType. Must be 'round1' or 'final_pitch'.")
                 return
 
             if not reg_id or not team_name or not ppt_link:

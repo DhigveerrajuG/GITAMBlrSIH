@@ -62,7 +62,7 @@ window.SIH_CONFIG = {
     registrationEnd: null,    // Phase 2: Registration closes -> Round 1 Idea PPT submission opens
     round1PptEnd: null,       // Deadline for Round 1 Idea PPT selection
     eventStart: null,         // Phase 3: Event day starts -> Helpdesk appears & 24h event timer runs
-    finalPptStart: null,      // Phase 4: Last few hours before eventEnd -> Final Top 50 PPT submit opens
+    finalPptStart: null,      // Phase 4: Last few hours before eventEnd -> Final Pitch PPT submit opens
     eventEnd: null            // End of 24-hour hackathon
   }
 };

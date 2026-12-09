@@ -22,7 +22,6 @@ from typing import Optional, Dict, Any, List, Tuple
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, 'data')
 DB_PATH = os.path.join(DATA_DIR, 'support_desk.db')
-LEGACY_JSON_PATH = os.path.join(DATA_DIR, 'database.json')
 
 # Thread-local storage for isolated connection-per-thread pattern
 _thread_local = threading.local()
@@ -188,7 +187,7 @@ def init_db():
         """)
         cursor.execute("CREATE INDEX IF NOT EXISTS idx_announcements_timestamp ON announcements(timestamp);")
 
-        # PPT Submissions table (Round 1 Idea PPT & Final Top 50 Pitch PPT)
+        # PPT Submissions table (Round 1 Idea PPT & Final Pitch PPT)
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS ppt_submissions (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -207,27 +206,6 @@ def init_db():
 
     # Seed baseline staff accounts
     seed_default_users()
-
-def seed_default_announcements():
-    """Ensure baseline announcements exist for the live ticker and updates feed."""
-    default_announcements = [
-        ("Round 1 Evaluation Underway", "Jury panel visiting Hall A & B starting at 02:00 PM. Have architecture slides & live git repo ready.", "Evaluation", "High"),
-        ("Hardware Lab 104 Stocked", "New batch of ESP32-S3 boards, relay modules, and logic analyzers available for checkout.", "Logistics", "Normal"),
-        ("Wi-Fi AP Optimization", "High-density 5GHz Arena network refreshed. Team SSID 'SIH-GITAM-5G' with zero port throttle.", "Helpdesk", "Normal"),
-        ("VDC Incubation Pitch Slot Allotment", "Top 15 shortlisted teams will be invited to pitch before angel investors on Day 2.", "Milestones", "High"),
-        ("Hardware Lab 104 Diagnostic Desk Open", "Oscilloscopes, logic analyzers, and sensor calibration kits available for checkout with student ID.", "Logistics", "Normal")
-    ]
-    with get_connection() as conn:
-        cursor = conn.cursor()
-        cursor.execute("SELECT COUNT(*) as count FROM announcements;")
-        if cursor.fetchone()['count'] == 0:
-            now = datetime.now(timezone.utc).isoformat()
-            for title, msg, cat, prio in default_announcements:
-                cursor.execute("""
-                    INSERT INTO announcements (title, message, category, priority, timestamp)
-                    VALUES (?, ?, ?, ?, ?)
-                """, (title, msg, cat, prio, now))
-            conn.commit()
 
 def seed_default_users():
     """Ensure baseline superadmin, volunteers, and mentors exist."""
@@ -252,50 +230,6 @@ def seed_default_users():
                 VALUES (?, ?, ?, ?, 1, ?, ?, ?)
             """, (name, k_hash, prefix, role, dept, creator, now))
         conn.commit()
-
-def migrate_legacy_data():
-    """Migrate complaints from legacy database.json if tickets table is empty."""
-    if not os.path.exists(LEGACY_JSON_PATH):
-        return
-
-    with get_connection() as conn:
-        cursor = conn.cursor()
-        cursor.execute("SELECT COUNT(*) as count FROM tickets;")
-        count = cursor.fetchone()['count']
-        if count > 0:
-            return  # Already populated
-
-        try:
-            with open(LEGACY_JSON_PATH, 'r', encoding='utf-8') as f:
-                data = json.load(f)
-            complaints = data.get('complaints', [])
-            for c in complaints:
-                cursor.execute("""
-                    INSERT OR IGNORE INTO tickets (
-                        ticket_id, timestamp, team_name, team_no, category,
-                        issue, venue, status, priority, remarks, last_updated,
-                        handled_by, handler_role, device_fingerprint
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                """, (
-                    c.get('ticketId'),
-                    c.get('timestamp') or datetime.now(timezone.utc).isoformat(),
-                    c.get('teamName', 'Team'),
-                    c.get('teamNo', 'Table 0'),
-                    c.get('category', 'General Support'),
-                    c.get('issue', ''),
-                    c.get('venue', 'Main Arena, Hall A'),
-                    c.get('status', 'Pending'),
-                    c.get('priority', 'Normal'),
-                    c.get('remarks', ''),
-                    c.get('lastUpdated') or datetime.now(timezone.utc).isoformat(),
-                    c.get('handledBy', ''),
-                    'volunteer' if c.get('handledBy') else '',
-                    'legacy-migration'
-                ))
-            conn.commit()
-            print(f"[DB] Successfully migrated {len(complaints)} legacy tickets.")
-        except Exception as e:
-            print(f"[DB] Warning: Legacy migration failed: {e}")
 
 # ================= AUTHENTICATION & SESSIONS =================
 
@@ -850,7 +784,7 @@ def create_announcement(title: str, message: str, category: str = 'General', pri
         }
 
 def create_ppt_submission(reg_id: str, team_name: str, round_type: str, ppt_link: str, remarks: str = '') -> Dict[str, Any]:
-    """Store a Round 1 Idea PPT or Final Top 50 Pitch PPT submission."""
+    """Store a Round 1 Idea PPT or Final Pitch PPT submission."""
     with get_connection() as conn:
         cursor = conn.cursor()
         now = datetime.now(timezone.utc).isoformat()
@@ -872,7 +806,7 @@ def create_ppt_submission(reg_id: str, team_name: str, round_type: str, ppt_link
         }
 
 def list_ppt_submissions(round_type: Optional[str] = None, limit: int = 5000) -> List[Dict[str, Any]]:
-    """List submitted PPTs, optionally filtered by round_type ('round1' or 'final_top50')."""
+    """List submitted PPTs, optionally filtered by round_type ('round1' or 'final_pitch')."""
     with get_connection() as conn:
         cursor = conn.cursor()
         if round_type:
